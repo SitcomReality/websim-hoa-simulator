@@ -13,6 +13,13 @@
     overflow: hidden; 
 }
 
+/* NIGHT: dark sky for dark mode: aurora blues, deep blues/purples */
+[data-theme="dark"] .street-view-container {
+    background: linear-gradient(180deg, #22283a 0%, #21242c 60%, #14151c 100%);
+    border-color: #232843;
+}
+
+/* Animated cloud sweeps by, same as before */
 .street-view-container .animated-cloud {
     position: absolute;
     top: 2%;
@@ -37,19 +44,38 @@
         left: 110%; 
         top: 2%;
     }
+    50% {
+        left: -10%;
+        top: 9%;
+    }
     100% {
-        left: -10%; 
-        top: 2%; 
+        left: 110%;
+        top: 2%;
     }
 }
 
 .street-view-container::after { 
-    content: "☀️";
+    content: "";
+    /* sun/moon handled as inline SVG in the React component, so we don't use ::after/::before */
+}
+
+.sky-orb-wrapper {
     position: absolute;
-    top: 15px;
-    right: 30px;
-    font-size: 24px;
-    filter: drop-shadow(0 0 10px rgba(255, 255, 255, 0.8));
+    top: 21px;
+    right: 40px;
+    z-index: 4;
+    width: 34px;
+    height: 34px;
+    /* pointer-events: none; */
+}
+
+.sky-orb {
+    font-size: 32px;
+    transition: filter 0.4s;
+    filter: drop-shadow(0 0 9px #fffda0);
+}
+.sky-orb.night {
+    filter: drop-shadow(0 0 16px #bbb9e3);
 }
 
 .street-view {
@@ -75,6 +101,10 @@
     background-image: linear-gradient(to bottom, #888, #666);
     z-index: 1;
 }
+[data-theme="dark"] .street-view::after {
+    background-color: #212429;
+    background-image: linear-gradient(to bottom, #282c37, #161728);
+}
 
 .house-container {
     position: relative;
@@ -97,4 +127,9 @@
     margin-bottom: 10px;
     font-size: 0.9rem;
     box-shadow: var(--shadow);
+    color: #2c3e50;
+}
+[data-theme="dark"] .house-container > div {
+    background-color: rgba(40, 48, 67, 0.88);
+    color: #eee;
 }

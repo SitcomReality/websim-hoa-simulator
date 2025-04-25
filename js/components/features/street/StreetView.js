@@ -1,3 +1,4 @@
+import { useTheme } from '../../App.js';
 import House from './House.js';
 
 const CloudSVG = () =>
@@ -28,6 +29,25 @@ const CloudSVG = () =>
     })
   );
 
+// Crescent moon SVG for dark mode, simple, stylized
+const MoonSVG = () => React.createElement(
+  "svg", {
+    viewBox: "0 0 60 60",
+    width: "32",
+    height: "32",
+    xmlns: "http://www.w3.org/2000/svg",
+    style: { verticalAlign: 'middle' }
+  },
+  React.createElement("circle", {
+    cx: "30", cy: "30", r: "18",
+    fill: "#efeac7" // soft moonlight yellow
+  }),
+  React.createElement("path", {
+    d: "M42 12 A18 18 0 0 1 30 48 A17 17 0 0 0 42 12 Z",
+    fill: "#27283b" // night sky so crescent is visible
+  })
+);
+
 const StreetView = ({ houses }) => {
   return React.createElement(
     'div',
@@ -40,6 +60,19 @@ const StreetView = ({ houses }) => {
 
 const StreetViewWithCloud = ({ houses }) => {
   // The parent .street-view-container renders this (see App.js)
+  const theme = useTheme ? useTheme() : { dark: false };
+
+  // For the sun/moon
+  const sunOrMoon = theme.dark
+    ? React.createElement('div', {
+        className: 'sky-orb night',
+        title: 'Moon'
+      }, React.createElement(MoonSVG))
+    : React.createElement('div', {
+        className: 'sky-orb',
+        title: 'Sun'
+      }, '☀️');
+
   return React.createElement(
     React.Fragment,
     null,
@@ -47,6 +80,11 @@ const StreetViewWithCloud = ({ houses }) => {
       'div',
       { className: "animated-cloud" },
       React.createElement(CloudSVG, null)
+    ),
+    React.createElement(
+      'div',
+      { className: "sky-orb-wrapper" },
+      sunOrMoon
     ),
     React.createElement(StreetView, { houses })
   );

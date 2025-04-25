@@ -2,7 +2,6 @@
 
 /* Debate Panel / Message */
 .debate-panel {
-    /* Uses .content-block styles */
     border-radius: 10px;
 }
 
@@ -15,14 +14,25 @@
     /* border-left is set dynamically in the component */
 }
 
+[data-theme="dark"] .debate-message {
+    background-color: #232843;
+    color: var(--text-color);
+}
+
 /* Voting Panel / Option */
 .voting-option {
     background-color: var(--secondary-color) !important;
     border-radius: 8px !important;
-    padding: 1rem !important; /* Custom padding */
-    margin-bottom: 1rem !important; /* Space between options */
+    padding: 1rem !important;
+    margin-bottom: 1rem !important;
     border: 1px solid var(--border-color) !important;
     transition: all 0.2s ease;
+}
+
+[data-theme="dark"] .voting-option {
+    background-color: #232843 !important;
+    color: var(--text-color);
+    border: 1px solid var(--border-color) !important;
 }
 
 .voting-option:hover {

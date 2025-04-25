@@ -21,11 +21,18 @@
     border-bottom: 4px solid var(--accent-color);
 }
 
+/* Dark mode header */
+[data-theme="dark"] .header {
+    background-image: linear-gradient(to right, #283347, #274060);
+    color: var(--text-color);
+    border-bottom: 4px solid var(--accent-color);
+}
+
 .columns-container {
     display: flex;
     gap: 1rem;
     flex-grow: 1;
-    overflow-y: auto; /* Allow columns to scroll if needed */
+    overflow-y: auto;
 }
 
 .left-column,
@@ -33,10 +40,16 @@
     flex: 1;
     border-radius: 10px;
     padding: 0;
-    overflow-y: auto; /* Allow content within columns to scroll */
+    overflow-y: auto;
     display: flex;
     flex-direction: column;
     gap: 1rem;
+}
+
+/* Column backgrounds for dark mode */
+[data-theme="dark"] .left-column,
+[data-theme="dark"] .right-column {
+    background: transparent; /* Don't muddy the page – keep clean, cards get darkened */
 }
 
 .footer {
@@ -49,5 +62,12 @@
     text-align: center;
     flex-shrink: 0;
     margin-top: 1rem;
+    border-top: 4px solid var(--accent-color);
+}
+
+/* Dark mode footer */
+[data-theme="dark"] .footer {
+    background-image: linear-gradient(to right, #283347, #274060);
+    color: var(--text-color);
     border-top: 4px solid var(--accent-color);
 }

@@ -3,11 +3,18 @@
 .content-block {
     background-color: white;
     border-radius: 10px;
-    overflow: hidden; /* Ensures child elements respect border radius */
+    overflow: hidden;
     box-shadow: var(--card-shadow);
-    transition: box-shadow 0.3s ease;
+    transition: box-shadow 0.3s ease, background-color 0.2s;
     border: 1px solid var(--border-color);
-    height: fit-content; /* Allow blocks to size naturally */
+    height: fit-content;
+}
+
+/* Dark mode for content blocks */
+[data-theme="dark"] .content-block {
+    background: linear-gradient(127deg, #232843 70%, #283347 100%);
+    box-shadow: var(--card-shadow);
+    border: 1px solid var(--border-color);
 }
 
 .content-block:hover {
@@ -25,17 +32,28 @@
     align-items: center;
 }
 
+[data-theme="dark"] .content-block-header {
+    background-color: #232843;
+    color: var(--text-color);
+    border-bottom: 1px solid var(--border-color);
+}
+
 .content-block-body {
     padding: 1rem;
     background-color: white;
 }
 
+[data-theme="dark"] .content-block-body {
+    background-color: #202236;
+    color: var(--text-color);
+}
+
 /* Adjust padding for blocks where body padding is set to 0 */
 .content-block-body[style*="padding: 0"] {
-    padding: 0; /* Override if inline style exists */
+    padding: 0;
 }
 .content-block-body[style*="padding: 0;"] {
-    padding: 0; /* Override if inline style exists */
+    padding: 0;
 }
 .content-block-body[style*="padding: 0.5rem"] {
      padding: 0.5rem;

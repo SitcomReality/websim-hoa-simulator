@@ -4,10 +4,16 @@
 .homeowner-card {
     background-color: white;
     border-radius: 8px;
-    padding: 1rem !important; /* Override content-block-body padding */
-    margin-bottom: 0.8rem !important; /* Ensure margin within list */
+    padding: 1rem !important;
+    margin-bottom: 0.8rem !important;
     border: 1px solid var(--border-color) !important;
     transition: all 0.2s ease;
+}
+
+[data-theme="dark"] .homeowner-card {
+    background-color: #232843;
+    border: 1px solid var(--border-color);
+    color: var(--text-color);
 }
 
 .homeowner-card:hover {
@@ -16,48 +22,67 @@
 }
 
 .homeowner-card:last-child {
-    margin-bottom: 0 !important; /* Remove margin from last card */
+    margin-bottom: 0 !important;
 }
 
 /* Bylaws List / Item */
 .bylaw-item {
-    background-color: var(--secondary-color) !important; /* Lighter background for items */
+    background-color: var(--secondary-color) !important;
     border-radius: 8px !important;
-    padding: 0.8rem 1rem !important; /* Custom padding */
-    margin-bottom: 0.8rem !important; /* Space between bylaws */
+    padding: 0.8rem 1rem !important;
+    margin-bottom: 0.8rem !important;
+    border-left: 4px solid var(--info-color);
+}
+
+[data-theme="dark"] .bylaw-item {
+    background-color: #232843 !important;
+    color: var(--text-color);
     border-left: 4px solid var(--info-color);
 }
 
 .bylaw-item:last-child {
-    margin-bottom: 0 !important; /* Remove margin from last item */
+    margin-bottom: 0 !important;
 }
 
 /* Gossip Feed / Item */
 .gossip-feed-container {
-    /* Uses .content-block styles, specific item styles below */
     background-color: white;
     border-radius: 10px;
     box-shadow: var(--card-shadow);
     overflow: hidden;
 }
 
+[data-theme="dark"] .gossip-feed-container {
+    background-color: #232843;
+    color: var(--text-color);
+}
+
 .gossip-feed-header {
-    /* Uses .content-block-header styles */
     font-weight: bold;
     font-size: 1.1rem;
     padding: 0.8rem 1rem;
     background-color: var(--secondary-color);
     border-bottom: 1px solid var(--border-color);
-    display: flex; /* Added for consistency */
-    justify-content: space-between; /* Added for consistency */
-    align-items: center; /* Added for consistency */
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+[data-theme="dark"] .gossip-feed-header {
+    background-color: #283347;
+    color: var(--text-color);
 }
 
 .gossip-feed {
-    max-height: 250px; /* Limit height and enable scroll */
+    max-height: 250px;
     overflow-y: auto;
-    padding: 0; /* Remove padding from the container */
+    padding: 0;
     background-color: white;
+}
+
+[data-theme="dark"] .gossip-feed {
+    background-color: #232843;
+    color: var(--text-color);
 }
 
 .gossip-item {
@@ -66,13 +91,19 @@
     transition: background-color 0.2s ease;
 }
 
+[data-theme="dark"] .gossip-item {
+    background-color: #232843;
+    color: var(--text-color);
+}
+
 .gossip-item:hover {
     background-color: var(--secondary-color);
+}
+
+[data-theme="dark"] .gossip-item:hover {
+    background-color: #313e57;
 }
 
 .gossip-item:last-child {
     border-bottom: none;
 }
-
-/* Suggestion Box (uses .content-block styles) */
-/* No specific overrides needed currently */

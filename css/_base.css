@@ -16,14 +16,29 @@
     --shadow: 0 3px 6px rgba(0, 0, 0, 0.1);
     --card-shadow: 0 4px 8px rgba(0, 0, 0, 0.08);
     --font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+
+    /* Theme - night/sky/other variables also here (see below) */
 }
 
-* {
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
+/* Dark mode variables */
+[data-theme="dark"] {
+    --primary-color: #274060;
+    --secondary-color: #283347;
+    --accent-color: #fbbf24;
+    --text-color: #e9e7ef;
+    --border-color: #3e4a5a;
+    --success-color: #24cf8c;
+    --danger-color: #e04460;
+    --warning-color: #ffc15d;
+    --info-color: #5ac1f7;
+    --sky-color: #22283a;
+    --grass-color: #366330;
+    --road-color: #3f425a;
+    --shadow: 0 3px 6px rgba(0, 0, 0, 0.18);
+    --card-shadow: 0 6px 12px rgba(0,0,0,0.23);
 }
 
+/* Base backgrounds */
 body {
     font-family: var(--font-family);
     color: var(--text-color);
@@ -33,18 +48,9 @@ body {
     min-height: 100vh;
 }
 
-.container {
-    max-width: 1200px;
-    margin: 0 auto;
-    padding: 1rem;
-}
-
-.flex {
-    display: flex;
-}
-
-.flex-column {
-    flex-direction: column;
+[data-theme="dark"] body {
+    /* Lighter top, fade down */
+    background: linear-gradient(to bottom, #282e49 0%, #181c28 75%);
 }
 
 /* Custom scrollbar for a better look */
