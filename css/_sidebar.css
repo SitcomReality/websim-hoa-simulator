@@ -66,15 +66,34 @@
     border-left: 4px solid var(--info-color);
 }
 
-[data-theme="dark"] .bylaw-item span[style*="color: var(--primary-color)"] {
-    /* Section number */
-    color: var(--accent-color) !important;
+.bylaw-row {
+    display: flex;
+    align-items: flex-start;
+}
+.bylaw-section {
+    min-width: 24px;
+    margin-right: 8px;
+    font-weight: bold;
+    color: var(--primary-color);
+    font-size: 0.9rem;
+}
+.bylaw-text {
+    font-weight: 500;
+}
+.bylaw-meta {
+    font-size: 0.75rem;
+    color: #666;
+    margin-top: 5px;
+    display: flex;
+    align-items: center;
+}
+.bylaw-badge {
+    margin-left: 8px;
+    font-size: 0.65rem;
 }
 
-[data-theme="dark"] .bylaw-item div[style*="color: #666"],
-[data-theme="dark"] .gossip-item div[style*="color: #666"] {
-     /* Subtle text like 'Added on Day X' and 'Day X, TimeOfDay' */
-    color: rgb(165, 165, 165) !important;
+[data-theme="dark"] .bylaw-meta {
+    color: rgb(165, 165, 165);
 }
 
 .bylaw-item:last-child {
@@ -132,6 +151,29 @@
     /* Background set by parent */
     color: var(--text-color);
     border-bottom-color: var(--border-color);
+}
+
+.gossip-timestamp {
+    font-size: 0.75rem;
+    color: #666;
+    display: flex;
+    align-items: center;
+    margin-bottom: 4px;
+}
+.gossip-time {
+    margin-left: 5px;
+}
+.gossip-content {
+    font-weight: normal;
+    color: inherit;
+}
+.gossip-content.special {
+    font-weight: bold;
+    color: var(--accent-color);
+}
+
+[data-theme="dark"] .gossip-timestamp {
+    color: rgb(165, 165, 165);
 }
 
 .gossip-item:hover {

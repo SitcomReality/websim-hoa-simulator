@@ -1,34 +1,21 @@
+// Remove inline styles, use CSS classes for timestamp and content
 const GossipItem = ({ gossip }) => {
-  // Determine if this is morning/special message or regular gossip
-  const isSpecial = gossip.content.includes('Welcome') || 
-                    gossip.content.includes('begins') || 
+  const isSpecial = gossip.content.includes('Welcome') ||
+                    gossip.content.includes('begins') ||
                     gossip.content.includes('sun rises');
-  
+
   return React.createElement(
     'div',
-    { className: 'gossip-item' },
+    { className: `gossip-item ${isSpecial ? 'special' : ''}` },
     React.createElement(
       'div',
-      { 
-        style: { 
-          fontSize: '0.75rem', 
-          color: '#666',
-          display: 'flex',
-          alignItems: 'center',
-          marginBottom: '4px'
-        } 
-      },
+      { className: 'gossip-timestamp' },
       isSpecial ? '☀️' : '💬',
-      React.createElement('span', { style: { marginLeft: '5px' } }, 
-        `Day ${gossip.day}, ${gossip.time}`
-      )
+      React.createElement('span', { className: 'gossip-time' }, `Day ${gossip.day}, ${gossip.time}`)
     ),
     React.createElement(
       'div',
-      { style: { 
-        fontWeight: isSpecial ? 'bold' : 'normal',
-        color: isSpecial ? 'var(--accent-color)' : 'inherit'
-      }},
+      { className: isSpecial ? 'gossip-content special' : 'gossip-content' },
       gossip.content
     )
   );
