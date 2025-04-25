@@ -26,7 +26,7 @@ export const generateSpecialAbilities = (count = 1) => {
     },
     {
       name: 'Whataboutism',
-      description: 'Deflect criticism by pointing to someone else's worse violation.'
+      description: 'Deflect criticism by pointing to someone else\'s worse violation.'
     },
     {
       name: 'Circular Logic',
@@ -35,11 +35,14 @@ export const generateSpecialAbilities = (count = 1) => {
   ];
   
   // Randomly select 'count' abilities
-  const selectedIndices = new Set();
-  while (selectedIndices.size < Math.min(count, allAbilities.length)) {
-    selectedIndices.add(Math.floor(Math.random() * allAbilities.length));
+  const total = Math.min(count, allAbilities.length);
+  const indices = [];
+  while (indices.length < total) {
+    const n = Math.floor(Math.random() * allAbilities.length);
+    if (!indices.includes(n)) {
+      indices.push(n);
+    }
   }
   
-  return Array.from(selectedIndices).map(index => allAbilities[index]);
+  return indices.map(index => allAbilities[index]);
 };
-
