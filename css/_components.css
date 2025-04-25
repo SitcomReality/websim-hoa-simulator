@@ -24,6 +24,13 @@
     background-color: #314c70; /* Slightly lighter dark primary */
 }
 
+[data-theme="dark"] .btn, 
+[data-theme="dark"] button.btn, 
+[data-theme="dark"] input[type="button"].btn {
+    /* Use dark text color for primary buttons in dark mode for high contrast, except "active" (where .btn may also have inline bg color) */
+    color: #262731;
+    background-color: var(--primary-color);
+}
 
 .btn:disabled {
     background-color: #ccc;
@@ -83,7 +90,6 @@ select.input {
     padding-right: 2.5rem; /* Make space for arrow */
 }
 
-
 .input:focus,
 textarea.input:focus,
 select.input:focus {
@@ -98,7 +104,6 @@ select.input:focus {
     border-color: var(--accent-color);
     box-shadow: 0 0 0 2px rgba(251, 191, 36, 0.3); /* Accent color glow */
 }
-
 
 textarea.input {
     resize: vertical;
