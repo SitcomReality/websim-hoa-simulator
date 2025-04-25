@@ -1,5 +1,3 @@
-import * as React from 'react';
-
 const HouseWalls = ({ color, style }) => {
   // Different wall styles (siding, brick, etc.)
   const renderWalls = () => {

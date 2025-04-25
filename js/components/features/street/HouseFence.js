@@ -1,5 +1,3 @@
-import * as React from 'react';
-
 const HouseFence = ({ color, style }) => {
   switch (style) {
     case 'picket': {
@@ -41,4 +39,3 @@ const HouseFence = ({ color, style }) => {
 };
 
 export default HouseFence;
-

@@ -1,4 +1,6 @@
-import React, { useState } from 'react';
+// No React import needed - use global React
+// Keep useState import from React
+const { useState } = React;
 import { useGameState } from '../../../core/GameStateProvider.js';
 
 const SuggestionBox = () => {

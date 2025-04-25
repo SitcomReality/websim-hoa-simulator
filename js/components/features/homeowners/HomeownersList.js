@@ -1,4 +1,3 @@
-import React from 'react';
 import HomeownerCard from './HomeownerCard.js';
 
 const HomeownersList = ({ homeowners }) => {
@@ -24,4 +23,3 @@ const HomeownersList = ({ homeowners }) => {
 };
 
 export default HomeownersList;
-

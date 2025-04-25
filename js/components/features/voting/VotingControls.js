@@ -1,4 +1,6 @@
-import React, { useState } from 'react';
+// No React import needed - use global React
+// Destructure necessary hooks from global React
+const { useState } = React;
 import { useGameState } from '../../../core/GameStateProvider.js';
 
 const VotingControls = () => {

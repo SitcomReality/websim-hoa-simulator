@@ -1,4 +1,3 @@
-import React from 'react';
 import { useGameState } from '../../../core/GameStateProvider.js';
 import HomeownerGoals from '../homeowners/HomeownerGoals.js';
 import HomeownerHouseCustomization from './HomeownerHouseCustomization.js';
@@ -55,4 +54,3 @@ const TurnPanel = ({ currentHomeowner, turnNumber, totalTurns }) => {
 };
 
 export default TurnPanel;
-

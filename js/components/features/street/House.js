@@ -1,4 +1,3 @@
-import * as React from 'react';
 import { useGameState } from '../../../core/GameStateProvider.js';
 import HouseRoof from './HouseRoof.js';
 import HouseWalls from './HouseWalls.js';
@@ -66,4 +65,3 @@ const House = ({ house, position }) => {
 };
 
 export default House;
-

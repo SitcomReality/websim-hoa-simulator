@@ -1,4 +1,5 @@
-import React, { useState } from 'react';
+// No React import needed - use global React
+const { useState } = React;
 import BylawItem from './BylawItem.js';
 
 const BylawsList = ({ bylaws }) => {
@@ -33,4 +34,3 @@ const BylawsList = ({ bylaws }) => {
 };
 
 export default BylawsList;
-

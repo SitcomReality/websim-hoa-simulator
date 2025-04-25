@@ -1,5 +1,3 @@
-import React from 'react';
-
 const VotingOption = ({ option, votes, homeowners }) => {
   const items = votes.map((v, i) => {
     const h = homeowners.find(hm => hm.id === v.homeownerId);
@@ -24,4 +22,3 @@ const VotingOption = ({ option, votes, homeowners }) => {
 };
 
 export default VotingOption;
-

@@ -1,4 +1,3 @@
-import React from 'react';
 import { useGameState } from '../../../core/GameStateProvider.js';
 import DebateMessage from './DebateMessage.js';
 import DebateControls from './DebateControls.js';
@@ -46,4 +45,3 @@ const DebatePanel = ({ debateMessages, currentSpeaker }) => {
 };
 
 export default DebatePanel;
-

@@ -1,5 +1,3 @@
-import * as React from 'react';
-
 const HouseRoof = ({ color, style }) => {
   switch (style) {
     case 'gable':
@@ -14,4 +12,3 @@ const HouseRoof = ({ color, style }) => {
 };
 
 export default HouseRoof;
-

@@ -1,4 +1,3 @@
-import React from 'react';
 import { useGameState } from '../../../core/GameStateProvider.js';
 import VotingOption from './VotingOption.js';
 import VotingControls from './VotingControls.js';
@@ -34,4 +33,3 @@ const VotingPanel = ({ votingOptions, votesReceived }) => {
 };
 
 export default VotingPanel;
-

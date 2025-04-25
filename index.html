@@ -5,18 +5,19 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>HOA Simulator</title>
     <link rel="stylesheet" href="css/style.css">
-    <!-- Use Development versions for better error messages with Babel -->
+    <!-- Use Development versions for better error messages -->
     <script src="https://cdn.jsdelivr.net/npm/react@18/umd/react.development.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/react-dom@18/umd/react-dom.development.js"></script>
-    <!-- Add Babel Standalone for JSX transpilation -->
+    <!-- Add Babel Standalone for potential JSX or modern JS features -->
     <script src="https://cdn.jsdelivr.net/npm/@babel/standalone/babel.min.js"></script>
-    <!-- Remove importmap, do NOT use importmap with UMD, just rely on global React and ReactDOM -->
+    <!-- Do NOT use importmap, rely on global React and ReactDOM -->
 </head>
 <body>
     <div id="root"></div>
+    <!-- Use type="text/babel" for Babel transpilation and data-type="module" for ES module imports of local files -->
     <script type="text/babel" data-type="module">
-        // Use React and ReactDOM from global scope instead of importing
-        // Import local modules, but not React from "react"
+        // React and ReactDOM are globally available from the UMD scripts
+        // Import local modules using relative paths
         import App from './js/components/App.js';
         import GameStateProvider from './js/core/GameStateProvider.js';
 

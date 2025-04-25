@@ -1,4 +1,3 @@
-import React from 'react';
 import { useGameState } from '../../core/GameStateProvider.js';
 
 const Footer = () => {
@@ -47,4 +46,3 @@ const Footer = () => {
 };
 
 export default Footer;
-

@@ -1,5 +1,3 @@
-import * as React from 'react';
-
 const HomeownerGoals = ({ homeowner }) => {
   return React.createElement(
     'div',
@@ -52,4 +50,3 @@ const HomeownerGoals = ({ homeowner }) => {
 };
 
 export default HomeownerGoals;
-

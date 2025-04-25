@@ -1,4 +1,3 @@
-import * as React from 'react';
 import House from './House.js';
 
 const StreetView = ({ houses }) => {
@@ -12,4 +11,3 @@ const StreetView = ({ houses }) => {
 };
 
 export default StreetView;
-

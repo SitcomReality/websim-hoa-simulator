@@ -1,4 +1,3 @@
-import React from 'react';
 import { useGameState } from '../../core/GameStateProvider.js';
 import GossipFeed from '../features/gossip/GossipFeed.js';
 import SuggestionBox from '../features/suggestions/SuggestionBox.js';
@@ -19,4 +18,3 @@ const Sidebar = () => {
 };
 
 export default Sidebar;
-

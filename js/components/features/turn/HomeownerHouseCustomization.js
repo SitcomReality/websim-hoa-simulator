@@ -1,4 +1,3 @@
-import React from 'react';
 import { useGameState } from '../../../core/GameStateProvider.js';
 
 const HomeownerHouseCustomization = ({ homeowner }) => {

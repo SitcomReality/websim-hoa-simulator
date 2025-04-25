@@ -1,4 +1,5 @@
-import React, { useState } from 'react';
+// No React import needed - use global React
+const { useState } = React;
 import { useGameState } from '../../../core/GameStateProvider.js';
 import HomeownerGoals from './HomeownerGoals.js';
 
@@ -52,4 +53,3 @@ const HomeownerCard = ({ homeowner }) => {
 };
 
 export default HomeownerCard;
-

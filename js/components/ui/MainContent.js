@@ -1,4 +1,3 @@
-import React from 'react';
 import { useGameState } from '../../core/GameStateProvider.js';
 import StreetView from '../features/street/StreetView.js';
 import DebatePanel from '../features/debate/DebatePanel.js';
@@ -44,4 +43,3 @@ const MainContent = () => {
 };
 
 export default MainContent;
-

@@ -1,4 +1,4 @@
-import * as React from 'react';
+// No React import needed - use global React
 
 const YardItem = ({ type, x, y, color }) => {
   switch (type) {
@@ -37,4 +37,3 @@ const YardItem = ({ type, x, y, color }) => {
 };
 
 export default YardItem;
-

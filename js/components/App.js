@@ -1,3 +1,6 @@
+// No React import needed - use global React
+// Destructure necessary hooks from global React
+const { useEffect, useState } = React;
 import { useGameState } from '../core/GameStateProvider.js';
 import Header from './ui/Header.js';
 import Sidebar from './ui/Sidebar.js';
@@ -8,9 +11,9 @@ import GameSetup from './screens/GameSetup.js';
 
 const App = () => {
   const { gameState, initializeGame } = useGameState();
-  const [isLoading, setIsLoading] = React.useState(true);
+  const [isLoading, setIsLoading] = useState(true);
 
-  React.useEffect(() => {
+  useEffect(() => {
     const loadGame = async () => {
       setIsLoading(true);
       try {

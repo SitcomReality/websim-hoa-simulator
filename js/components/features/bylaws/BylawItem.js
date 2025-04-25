@@ -1,5 +1,3 @@
-import React from 'react';
-
 const BylawItem = ({ bylaw, index }) => {
   return React.createElement(
     'div',
@@ -24,4 +22,3 @@ const BylawItem = ({ bylaw, index }) => {
 };
 
 export default BylawItem;
-

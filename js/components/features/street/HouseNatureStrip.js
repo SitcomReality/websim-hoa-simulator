@@ -1,4 +1,3 @@
-import * as React from 'react';
 import YardItem from './YardItem.js';
 
 const HouseNatureStrip = ({ items, grassColor }) => {
@@ -13,4 +12,3 @@ const HouseNatureStrip = ({ items, grassColor }) => {
 };
 
 export default HouseNatureStrip;
-

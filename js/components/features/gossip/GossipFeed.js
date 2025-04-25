@@ -1,4 +1,3 @@
-import React from 'react';
 import GossipItem from './GossipItem.js';
 
 const GossipFeed = ({ gossips }) => {
@@ -23,5 +22,3 @@ const GossipFeed = ({ gossips }) => {
 };
 
 export default GossipFeed;
-
-

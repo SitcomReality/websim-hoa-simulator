@@ -1,3 +1,5 @@
+// No React import needed - use global React
+// Destructure necessary hooks from global React
 const { createContext, useContext, useState, useCallback } = React;
 import { generateHomeowners } from './generators/HomeownerGenerator.js';
 import { generateBylaws } from './generators/BylawGenerator.js';

@@ -1,4 +1,3 @@
-import * as React from 'react';
 import YardItem from './YardItem.js';
 
 const HouseGutter = ({ isRoadside, color, items }) => {
@@ -19,4 +18,3 @@ const HouseGutter = ({ isRoadside, color, items }) => {
 };
 
 export default HouseGutter;
-

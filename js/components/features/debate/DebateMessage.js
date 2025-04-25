@@ -1,5 +1,3 @@
-import React from 'react';
-
 const DebateMessage = ({ message, homeowner }) => {
   return React.createElement(
     'div',
@@ -23,4 +21,3 @@ const DebateMessage = ({ message, homeowner }) => {
 };
 
 export default DebateMessage;
-

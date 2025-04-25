@@ -1,5 +1,3 @@
-import * as React from 'react';
-
 const HouseWindows = ({ count, color, trimColor }) => {
   const windows = [];
   const w = 15;
@@ -23,4 +21,3 @@ const HouseWindows = ({ count, color, trimColor }) => {
 };
 
 export default HouseWindows;
-

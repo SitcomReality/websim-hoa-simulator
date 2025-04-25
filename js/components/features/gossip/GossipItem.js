@@ -1,5 +1,3 @@
-import React from 'react';
-
 const GossipItem = ({ gossip }) => {
   return React.createElement(
     'div',
@@ -18,5 +16,3 @@ const GossipItem = ({ gossip }) => {
 };
 
 export default GossipItem;
-
-

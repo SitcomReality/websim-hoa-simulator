@@ -1,5 +1,3 @@
-import * as React from 'react';
-
 const HouseDoor = ({ color, position }) => {
   const getX = () => {
     switch (position) {
@@ -16,4 +14,3 @@ const HouseDoor = ({ color, position }) => {
 };
 
 export default HouseDoor;
-
