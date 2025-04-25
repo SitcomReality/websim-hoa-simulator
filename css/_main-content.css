@@ -5,6 +5,14 @@
     border-radius: 10px;
 }
 
+[data-theme="dark"] .debate-panel h4 {
+    color: var(--text-color); /* Fix H4 in debate controls */
+}
+
+[data-theme="dark"] .debate-controls label {
+    color: var(--text-color); /* Fix label in debate controls */
+}
+
 .debate-message {
     background-color: var(--secondary-color);
     border-radius: 8px;
@@ -40,5 +48,42 @@
     box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
 }
 
+/* Voting Controls */
+[data-theme="dark"] .voting-controls {
+    background-color: #283347 !important; /* Match other dark secondary */
+    color: var(--text-color);
+}
+
+[data-theme="dark"] .voting-controls h4 {
+    color: var(--text-color);
+}
+[data-theme="dark"] .voting-controls label {
+    color: var(--text-color);
+}
+
 /* Turn Panel (uses .content-block styles) */
-/* No specific overrides needed currently */
+/* Fix h4 color */
+[data-theme="dark"] .content-block h4[style*="color: var(--primary-color)"] {
+    color: var(--accent-color) !important; /* Use accent for headers in dark mode */
+}
+
+/* Fix customization preview background and text */
+[data-theme="dark"] .customization-preview > div[style*="background-color: #f9f9f9"] {
+    background-color: #283347 !important; /* Match dark secondary */
+    color: var(--text-color) !important;
+}
+
+[data-theme="dark"] .turn-panel p[style*="color: #666"] {
+    /* Make subtle text lighter */
+    color: rgba(233, 231, 239, 0.7) !important;
+}
+
+/* Fix waiting state background */
+[data-theme="dark"] .content-block-body > div[style*="background-color: var(--secondary-color)"] {
+    background-color: #283347 !important; /* Darker secondary */
+}
+
+[data-theme="dark"] .content-block-body > div[style*="color: #666"] {
+     /* Make subtle text lighter */
+    color: rgba(233, 231, 239, 0.7) !important;
+}

@@ -1,13 +1,13 @@
 // No React import needed - use global React
 // Keep useState import from React
-const { useState } = React; 
+const { useState } = React;
 import { useGameState } from '../../../core/GameStateProvider.js';
 
 const SuggestionBox = () => {
   const { submitSuggestion } = useGameState();
-  const [suggestion, setSuggestion] = useState(''); 
-  const [influenceAmount, setInfluenceAmount] = useState(1); 
-  const [isAnonymous, setIsAnonymous] = useState(false); 
+  const [suggestion, setSuggestion] = useState('');
+  const [influenceAmount, setInfluenceAmount] = useState(1);
+  const [isAnonymous, setIsAnonymous] = useState(false);
   const { gameState } = useGameState();
 
   const handleSubmit = (e) => {
@@ -35,14 +35,14 @@ const SuggestionBox = () => {
       React.createElement(
         'div',
         { style: { display: 'flex', alignItems: 'center' } },
-        React.createElement('span', { 
-          style: { 
+        React.createElement('span', {
+          style: {
             marginRight: '8px',
             display: 'inline-flex',
             alignItems: 'center',
             justifyContent: 'center',
             fontSize: '1.1rem'
-          } 
+          }
         }, '📝'),
         'Suggestion Box'
       )
@@ -58,14 +58,13 @@ const SuggestionBox = () => {
           { style: { marginBottom: '15px' } },
           React.createElement(
             'label',
-            { 
-              htmlFor: 'suggestion', 
-              style: { 
-                display: 'block', 
+            {
+              htmlFor: 'suggestion',
+              style: {
+                display: 'block',
                 marginBottom: '8px',
-                color: 'var(--primary-color)',
                 fontWeight: '500'
-              } 
+              }
             },
             'Your Suggestion:'
           ),
@@ -85,26 +84,25 @@ const SuggestionBox = () => {
         ),
         React.createElement(
           'div',
-          { 
-            style: { 
-              marginBottom: '15px', 
-              display: 'flex', 
+          {
+            style: {
+              marginBottom: '15px',
+              display: 'flex',
               alignItems: 'center',
               padding: '8px',
               backgroundColor: 'var(--secondary-color)',
               borderRadius: '5px'
-            } 
+            }
           },
           React.createElement(
             'label',
-            { 
-              htmlFor: 'influenceAmount', 
-              style: { 
+            {
+              htmlFor: 'influenceAmount',
+              style: {
                 marginRight: '10px',
-                color: 'var(--primary-color)',
                 fontWeight: '500',
                 flex: 1
-              } 
+              }
             },
             'Influence Amount:'
           ),
@@ -124,22 +122,22 @@ const SuggestionBox = () => {
         ),
         React.createElement(
           'div',
-          { 
-            style: { 
+          {
+            style: {
               marginBottom: '15px',
               padding: '8px',
               backgroundColor: 'var(--secondary-color)',
               borderRadius: '5px'
-            } 
+            }
           },
           React.createElement(
             'label',
-            { 
-              style: { 
-                display: 'flex', 
+            {
+              style: {
+                display: 'flex',
                 alignItems: 'center',
                 cursor: 'pointer'
-              } 
+              }
             },
             React.createElement('input', {
               type: 'checkbox',
@@ -149,7 +147,7 @@ const SuggestionBox = () => {
             }),
             React.createElement(
               'span',
-              { style: { color: 'var(--primary-color)', fontWeight: '500' } },
+              { style: { fontWeight: '500' } },
               'Submit Anonymously'
             )
           )
@@ -169,15 +167,16 @@ const SuggestionBox = () => {
           ),
           React.createElement(
             'div',
-            { 
-              style: { 
-                fontSize: '0.85rem', 
-                padding: '8px', 
-                backgroundColor: 'rgba(52, 152, 219, 0.1)', 
+            {
+              style: {
+                fontSize: '0.85rem',
+                padding: '8px',
+                backgroundColor: 'rgba(52, 152, 219, 0.1)',
                 borderRadius: '5px',
                 display: 'flex',
-                alignItems: 'center'
-              } 
+                alignItems: 'center',
+                color: 'var(--info-color)'
+              }
             },
             React.createElement('span', { style: { marginRight: '5px' } }, '✨'),
             `Available Influence: ${gameState.playerInfluence}`

@@ -13,7 +13,33 @@
 [data-theme="dark"] .homeowner-card {
     background-color: #232843;
     border: 1px solid var(--border-color);
+    color: var(--text-color); /* Ensure base text is light */
+}
+
+[data-theme="dark"] .homeowner-card strong {
+    color: var(--text-color); /* Explicitly set strong tags to light */
+}
+
+[data-theme="dark"] .homeowner-card .btn {
+    /* Make the 'Details' button readable */
+    background-color: var(--secondary-color);
     color: var(--text-color);
+    border: 1px solid var(--primary-color);
+}
+[data-theme="dark"] .homeowner-card .btn[style*="background-color: var(--primary-color)"] {
+    /* Override inline style for the "Hide" state */
+    background-color: var(--primary-color) !important;
+    color: white !important; /* Keep white text when active */
+}
+
+[data-theme="dark"] .homeowner-card span[style*="color: #666"] {
+    /* Make subtle labels like 'Equity:' lighter */
+    color: rgba(233, 231, 239, 0.7); /* Lighter gray for dark mode */
+}
+
+[data-theme="dark"] .homeowner-card div[style*="background-color: var(--secondary-color)"] {
+     /* Special ability background */
+    background-color: #283347 !important; /* Darker secondary */
 }
 
 .homeowner-card:hover {
@@ -38,6 +64,16 @@
     background-color: #232843 !important;
     color: var(--text-color);
     border-left: 4px solid var(--info-color);
+}
+
+[data-theme="dark"] .bylaw-item span[style*="color: var(--primary-color)"] {
+    /* Section number */
+    color: var(--accent-color) !important;
+}
+
+[data-theme="dark"] .bylaw-item span[style*="color: #666"] {
+     /* Subtle text like 'Added on Day X' */
+    color: rgba(233, 231, 239, 0.7); /* Lighter gray */
 }
 
 .bylaw-item:last-child {
@@ -92,8 +128,14 @@
 }
 
 [data-theme="dark"] .gossip-item {
-    background-color: #232843;
+    /* Background set by parent */
     color: var(--text-color);
+    border-bottom-color: var(--border-color);
+}
+
+[data-theme="dark"] .gossip-item span[style*="color: #666"] {
+     /* Subtle text like date/time */
+    color: rgba(233, 231, 239, 0.7); /* Lighter gray */
 }
 
 .gossip-item:hover {
