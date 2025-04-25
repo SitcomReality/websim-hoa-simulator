@@ -8,7 +8,7 @@ import MainContent from './ui/MainContent.js';
 import Footer from './ui/Footer.js';
 import LoadingScreen from './ui/LoadingScreen.js';
 import GameSetup from './screens/GameSetup.js';
-import StreetView from './features/street/StreetView.js';
+import StreetViewWithCloud from './features/street/StreetView.js';
 
 const App = () => {
   const { gameState, initializeGame } = useGameState();
@@ -46,7 +46,7 @@ const App = () => {
     React.createElement(
       'div',
       { className: 'street-view-container' },
-      React.createElement(StreetView, { houses: houses })
+      React.createElement(StreetViewWithCloud, { houses: houses })
     ),
     React.createElement(
       'div',
