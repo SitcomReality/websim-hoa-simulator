@@ -144,3 +144,108 @@ textarea.input {
     background-color: var(--warning-color);
     color: #333; /* Keep darker text for warning badge */
 }
+
+/* Debate controls */
+.debate-controls {
+  margin-top: 15px;
+  padding: 10px;
+  background-color: #f5f5f5;
+  border-radius: 5px;
+}
+
+.debate-controls h4 {
+  margin-bottom: 10px;
+}
+
+.debate-controls-row {
+  display: flex;
+  align-items: center;
+  margin-top: 10px;
+}
+
+.debate-controls label {
+  margin-right: 10px;
+}
+
+.debate-controls input {
+  width: 60px;
+  margin-right: 10px;
+}
+
+.debate-influence-available {
+  font-size: 0.8rem;
+  margin-top: 5px;
+}
+
+/* Voting controls */
+.voting-controls {
+  margin-top: 15px;
+  padding: 10px;
+  background-color: #f5f5f5;
+  border-radius: 5px;
+}
+
+.voting-controls h4 {
+  margin-bottom: 10px;
+}
+
+.voting-control-group {
+  margin-bottom: 10px;
+}
+
+.voting-control-group label {
+  display: block;
+  margin-bottom: 5px;
+}
+
+.voting-influence-row {
+  margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+}
+
+.voting-influence-row label {
+  margin-right: 10px;
+}
+
+.voting-influence-row input {
+  width: 60px;
+}
+
+.voting-influence-available {
+  font-size: 0.8rem;
+  margin-top: 5px;
+}
+
+/* Gossip item */
+.gossip-item {
+  padding: 0.8rem 1rem;
+  border-bottom: 1px solid var(--border-color);
+  transition: background-color 0.2s ease;
+}
+
+.gossip-timestamp {
+  font-size: 0.75rem;
+  color: #666;
+  display: flex;
+  align-items: center;
+  margin-bottom: 4px;
+}
+
+[data-theme="dark"] .gossip-timestamp {
+  color: rgb(165, 165, 165);
+}
+
+.gossip-time {
+  margin-left: 5px;
+}
+
+.gossip-content {
+  font-weight: normal;
+  color: inherit;
+}
+
+.gossip-content.special {
+  font-weight: bold;
+  color: var(--accent-color);
+}

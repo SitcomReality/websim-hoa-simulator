@@ -15,14 +15,14 @@ const DebateControls = () => {
 
   return React.createElement(
     'div',
-    { className: "debate-controls", style: { marginTop: '15px', padding: '10px', backgroundColor: '#f5f5f5', borderRadius: '5px' } },
+    { className: "debate-controls" },
     React.createElement('h4', null, 'Influence the Debate'),
     React.createElement(
       'div',
-      { style: { display: 'flex', alignItems: 'center', marginTop: '10px' } },
+      { className: "debate-controls-row" },
       React.createElement(
         'label',
-        { htmlFor: "influenceAmount", style: { marginRight: '10px' } },
+        { htmlFor: "influenceAmount" },
         'Influence Amount:'
       ),
       React.createElement(
@@ -34,7 +34,6 @@ const DebateControls = () => {
           max: playerInfluence,
           value: influenceAmount,
           onChange: (e) => setInfluenceAmount(parseInt(e.target.value, 10)),
-          style: { width: '60px', marginRight: '10px' },
           className: "input"
         }
       ),
@@ -50,7 +49,7 @@ const DebateControls = () => {
     ),
     React.createElement(
       'div',
-      { style: { fontSize: '0.8rem', marginTop: '5px' } },
+      { className: "debate-influence-available" },
       `Available Influence: ${playerInfluence}`
     )
   );

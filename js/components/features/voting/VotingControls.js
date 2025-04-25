@@ -24,20 +24,17 @@ const VotingControls = () => {
 
   return React.createElement(
     'div',
-    {
-      className: 'voting-controls',
-      style: { marginTop: '15px', padding: '10px', backgroundColor: '#f5f5f5', borderRadius: '5px' } // CSS handles dark mode bg
-    },
-    React.createElement('h4', null, 'Influence Votes'), // CSS handles dark mode text
+    { className: 'voting-controls' },
+    React.createElement('h4', null, 'Influence Votes'),
     React.createElement(
       'div',
-      { style: { marginTop: '10px' } },
+      { className: 'voting-control-group' },
       React.createElement(
         'div',
-        { style: { marginBottom: '10px' } },
+        { className: 'voting-control-group' },
         React.createElement(
           'label',
-          { htmlFor: 'homeowner', style: { display: 'block', marginBottom: '5px' } }, // CSS handles dark mode text
+          { htmlFor: 'homeowner' },
           'Select Homeowner:'
         ),
         React.createElement(
@@ -46,7 +43,7 @@ const VotingControls = () => {
             id: 'homeowner',
             value: selectedHomeowner,
             onChange: e => setSelectedHomeowner(e.target.value),
-            className: 'input' // CSS handles dark mode select
+            className: 'input'
           },
           React.createElement('option', { value: '' }, '-- Select Homeowner --'),
           ...homeownerOptions
@@ -54,10 +51,10 @@ const VotingControls = () => {
       ),
       React.createElement(
         'div',
-        { style: { marginBottom: '10px' } },
+        { className: 'voting-control-group' },
         React.createElement(
           'label',
-          { htmlFor: 'option', style: { display: 'block', marginBottom: '5px' } }, // CSS handles dark mode text
+          { htmlFor: 'option' },
           'Select Option:'
         ),
         React.createElement(
@@ -66,7 +63,7 @@ const VotingControls = () => {
             id: 'option',
             value: selectedOption,
             onChange: e => setSelectedOption(e.target.value),
-            className: 'input' // CSS handles dark mode select
+            className: 'input'
           },
           React.createElement('option', { value: '' }, '-- Select Option --'),
           ...voteOptions
@@ -74,8 +71,8 @@ const VotingControls = () => {
       ),
       React.createElement(
         'div',
-        { style: { marginBottom: '10px', display: 'flex', alignItems: 'center' } },
-        React.createElement('label', { htmlFor: 'influenceAmount', style: { marginRight: '10px' } }, 'Influence Amount:'), // CSS handles dark mode text
+        { className: 'voting-influence-row' },
+        React.createElement('label', { htmlFor: 'influenceAmount' }, 'Influence Amount:'),
         React.createElement('input', {
           type: 'number',
           id: 'influenceAmount',
@@ -83,7 +80,6 @@ const VotingControls = () => {
           max: gameState.playerInfluence,
           value: influenceAmount,
           onChange: e => setInfluenceAmount(parseInt(e.target.value, 10)),
-          style: { width: '60px' },
           className: 'input'
         })
       ),
@@ -98,7 +94,7 @@ const VotingControls = () => {
       ),
       React.createElement(
         'div',
-        { style: { fontSize: '0.8rem', marginTop: '5px' } },
+        { className: 'voting-influence-available' },
         `Available Influence: ${gameState.playerInfluence}`
       )
     )

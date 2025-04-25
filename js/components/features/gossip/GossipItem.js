@@ -1,4 +1,3 @@
-// Remove inline styles, use CSS classes for timestamp and content
 const GossipItem = ({ gossip }) => {
   const isSpecial = gossip.content.includes('Welcome') ||
                     gossip.content.includes('begins') ||
@@ -22,3 +21,4 @@ const GossipItem = ({ gossip }) => {
 };
 
 export default GossipItem;
+

@@ -14,16 +14,8 @@ const TurnPanel = ({ currentHomeowner, turnNumber, totalTurns }) => {
         { className: "content-block-header" },
         React.createElement(
           'div',
-          { style: { display: 'flex', alignItems: 'center' } },
-          React.createElement('span', {
-            style: {
-              marginRight: '8px',
-              display: 'inline-flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              fontSize: '1.1rem'
-            }
-          }, '🏠'),
+          { className: "header-with-icon" },
+          React.createElement('span', { className: "header-icon" }, '🏠'),
           'House Customization'
         )
       ),
@@ -32,17 +24,10 @@ const TurnPanel = ({ currentHomeowner, turnNumber, totalTurns }) => {
         { className: "content-block-body" },
         React.createElement(
           'div',
-          {
-            style: {
-              padding: '2rem 1rem',
-              textAlign: 'center',
-              backgroundColor: 'var(--secondary-color)', // Will be overridden by CSS for dark mode
-              borderRadius: '8px'
-            }
-          },
-          React.createElement('div', { style: { fontSize: '2rem', marginBottom: '1rem' } }, '⏳'),
-          React.createElement('p', null, 'Waiting for the next homeowner to take their turn...'),
-          React.createElement('p', { style: { fontSize: '0.9rem', color: '#666', marginTop: '0.5rem' } }, // CSS will handle dark mode color
+          { className: "waiting-state" },
+          React.createElement('div', { className: "waiting-icon" }, '⏳'),
+          React.createElement('p', { className: "waiting-text" }, 'Waiting for the next homeowner to take their turn...'),
+          React.createElement('p', { className: "waiting-subtext" }, 
             'Homeowners take turns customizing their properties.'
           )
         )
@@ -58,29 +43,13 @@ const TurnPanel = ({ currentHomeowner, turnNumber, totalTurns }) => {
       { className: "content-block-header" },
       React.createElement(
         'div',
-        { style: { display: 'flex', alignItems: 'center' } },
-        React.createElement('span', {
-          style: {
-            marginRight: '8px',
-            display: 'inline-flex',
-            alignItems: 'center',
-            justifyContent: 'center',
-            fontSize: '1.1rem'
-          }
-        }, '🏠'),
+        { className: "header-with-icon" },
+        React.createElement('span', { className: "header-icon" }, '🏠'),
         'House Customization'
       ),
       React.createElement(
         'div',
-        {
-          style: {
-            fontSize: '0.8rem',
-            backgroundColor: 'var(--primary-color)',
-            color: 'white',
-            padding: '3px 8px',
-            borderRadius: '10px'
-          }
-        },
+        { className: "turn-counter" },
         `Turn ${turnNumber} of ${totalTurns}`
       )
     ),
@@ -89,37 +58,15 @@ const TurnPanel = ({ currentHomeowner, turnNumber, totalTurns }) => {
       { className: "content-block-body" },
       React.createElement(
         'div',
-        {
-          style: {
-            display: 'flex',
-            alignItems: 'center',
-            backgroundColor: 'var(--secondary-color)', // Will be overridden by CSS for dark mode
-            padding: '0.8rem',
-            borderRadius: '8px',
-            marginBottom: '1rem'
-          }
-        },
-        React.createElement('div', {
-          style: {
-            width: '40px',
-            height: '40px',
-            borderRadius: '50%',
-            backgroundColor: 'var(--accent-color)',
-            color: 'white',
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'center',
-            marginRight: '12px',
-            fontSize: '1.2rem'
-          }
-        }, '👤'),
+        { className: "turn-header" },
+        React.createElement('div', { className: "turn-avatar" }, '👤'),
         React.createElement(
           'div',
           null,
-          React.createElement('div', { style: { fontWeight: 'bold', fontSize: '1.1rem' } },
+          React.createElement('div', { className: "turn-title" },
             `${currentHomeowner.name}'s Turn`
           ),
-          React.createElement('div', { style: { fontSize: '0.85rem', color: '#666' } }, // CSS will handle dark mode color
+          React.createElement('div', { className: "turn-subtitle" }, 
             'This homeowner is customizing their property according to their goals.'
           )
         )
@@ -127,17 +74,9 @@ const TurnPanel = ({ currentHomeowner, turnNumber, totalTurns }) => {
 
       React.createElement(
         'div',
-        { style: { marginBottom: '1.5rem' } },
-        React.createElement('h4', {
-          style: {
-            fontSize: '0.9rem',
-            marginBottom: '8px',
-            color: 'var(--primary-color)', // Will be overridden by CSS for dark mode
-            display: 'flex',
-            alignItems: 'center'
-          }
-        },
-          React.createElement('span', { style: { marginRight: '5px' } }, '🎯'),
+        { className: "turn-section" },
+        React.createElement('h4', { className: "section-heading" },
+          React.createElement('span', { className: "section-heading-icon" }, '🎯'),
           'Homeowner Goals:'
         ),
         React.createElement(HomeownerGoals, { homeowner: currentHomeowner })
@@ -145,17 +84,9 @@ const TurnPanel = ({ currentHomeowner, turnNumber, totalTurns }) => {
 
       React.createElement(
         'div',
-        { style: { marginTop: '15px' } },
-        React.createElement('h4', {
-          style: {
-            fontSize: '0.9rem',
-            marginBottom: '8px',
-            color: 'var(--primary-color)', // Will be overridden by CSS for dark mode
-            display: 'flex',
-            alignItems: 'center'
-          }
-        },
-          React.createElement('span', { style: { marginRight: '5px' } }, '🔨'),
+        { className: "customization-preview" },
+        React.createElement('h4', { className: "section-heading" },
+          React.createElement('span', { className: "section-heading-icon" }, '🔨'),
           'Customization Preview:'
         ),
         React.createElement(HomeownerHouseCustomization, { homeowner: currentHomeowner })

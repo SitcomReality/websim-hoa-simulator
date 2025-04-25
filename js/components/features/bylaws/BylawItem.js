@@ -24,3 +24,4 @@ const BylawItem = ({ bylaw, index }) => {
 };
 
 export default BylawItem;
+

@@ -53,47 +53,45 @@
 
 /* Bylaws List / Item */
 .bylaw-item {
-    background-color: var(--secondary-color) !important;
-    border-radius: 8px !important;
-    padding: 0.8rem 1rem !important;
-    margin-bottom: 0.8rem !important;
-    border-left: 4px solid var(--info-color);
-}
-
-[data-theme="dark"] .bylaw-item {
-    background-color: #232843 !important;
-    color: var(--text-color);
-    border-left: 4px solid var(--info-color);
+  background-color: var(--secondary-color) !important;
+  border-radius: 8px !important;
+  padding: 0.8rem 1rem !important;
+  margin-bottom: 0.8rem !important;
+  border-left: 4px solid var(--info-color);
 }
 
 .bylaw-row {
-    display: flex;
-    align-items: flex-start;
+  display: flex;
+  align-items: flex-start;
 }
+
 .bylaw-section {
-    min-width: 24px;
-    margin-right: 8px;
-    font-weight: bold;
-    color: var(--primary-color);
-    font-size: 0.9rem;
+  min-width: 24px;
+  margin-right: 8px;
+  font-weight: bold;
+  color: var(--primary-color);
+  font-size: 0.9rem;
 }
+
 .bylaw-text {
-    font-weight: 500;
+  font-weight: 500;
 }
+
 .bylaw-meta {
-    font-size: 0.75rem;
-    color: #666;
-    margin-top: 5px;
-    display: flex;
-    align-items: center;
-}
-.bylaw-badge {
-    margin-left: 8px;
-    font-size: 0.65rem;
+  font-size: 0.75rem;
+  color: #666;
+  margin-top: 5px;
+  display: flex;
+  align-items: center;
 }
 
 [data-theme="dark"] .bylaw-meta {
-    color: rgb(165, 165, 165);
+  color: rgb(165, 165, 165);
+}
+
+.bylaw-badge {
+  margin-left: 8px;
+  font-size: 0.65rem;
 }
 
 .bylaw-item:last-child {
