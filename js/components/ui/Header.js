@@ -5,26 +5,46 @@ const Header = () => {
   const { gameState } = useGameState();
   const { currentDay, currentPhase, playerCredibility, playerInfluence } = gameState;
 
-  return (
-    <header className="header">
-      <div className="flex" style={{ justifyContent: 'space-between' }}>
-        <h1>HOA Simulator</h1>
-        <div className="flex">
-          <div style={{ marginRight: '20px' }}>
-            <strong>Day:</strong> {currentDay}
-          </div>
-          <div style={{ marginRight: '20px' }}>
-            <strong>Phase:</strong> {currentPhase}
-          </div>
-          <div style={{ marginRight: '20px' }}>
-            <strong>Credibility:</strong> {playerCredibility}
-          </div>
-          <div>
-            <strong>Influence:</strong> {playerInfluence}
-          </div>
-        </div>
-      </div>
-    </header>
+  return React.createElement(
+    'header',
+    { className: 'header' },
+    React.createElement(
+      'div',
+      { className: 'flex', style: { justifyContent: 'space-between' } },
+      React.createElement('h1', null, 'HOA Simulator'),
+      React.createElement(
+        'div',
+        { className: 'flex' },
+        React.createElement(
+          'div',
+          { style: { marginRight: '20px' } },
+          React.createElement('strong', null, 'Day:'),
+          ' ',
+          currentDay
+        ),
+        React.createElement(
+          'div',
+          { style: { marginRight: '20px' } },
+          React.createElement('strong', null, 'Phase:'),
+          ' ',
+          currentPhase
+        ),
+        React.createElement(
+          'div',
+          { style: { marginRight: '20px' } },
+          React.createElement('strong', null, 'Credibility:'),
+          ' ',
+          playerCredibility
+        ),
+        React.createElement(
+          'div',
+          null,
+          React.createElement('strong', null, 'Influence:'),
+          ' ',
+          playerInfluence
+        )
+      )
+    )
   );
 };
 

@@ -18,23 +18,31 @@ const Footer = () => {
     }
   };
 
-  return (
-    <footer className="footer">
-      <div className="flex" style={{ justifyContent: 'space-between', alignItems: 'center' }}>
-        <div>
-          <small>HOA Simulator v1.0</small>
-        </div>
-        <div>
-          <button 
-            className="btn"
-            onClick={advancePhase}
-            disabled={isPlayerTurn}
-          >
-            {getButtonText()}
-          </button>
-        </div>
-      </div>
-    </footer>
+  return React.createElement(
+    'footer',
+    { className: 'footer' },
+    React.createElement(
+      'div',
+      { className: 'flex', style: { justifyContent: 'space-between', alignItems: 'center' } },
+      React.createElement(
+        'div',
+        null,
+        React.createElement('small', null, 'HOA Simulator v1.0')
+      ),
+      React.createElement(
+        'div',
+        null,
+        React.createElement(
+          'button',
+          {
+            className: 'btn',
+            onClick: advancePhase,
+            disabled: isPlayerTurn
+          },
+          getButtonText()
+        )
+      )
+    )
   );
 };
 
