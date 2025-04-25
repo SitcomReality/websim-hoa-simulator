@@ -71,12 +71,10 @@
     color: var(--accent-color) !important;
 }
 
-[data-theme="dark"] .bylaw-item span[style*="color: #666"],
-[data-theme="dark"] .gossip-item div[style*="color: #666"],
-[data-theme="dark"] .gossip-item span[style*="color: #666"] {
-     /* Subtle text like 'Added on Day X', 'Day X, TimeOfDay' */
-    color: rgb(165, 165, 165) !important; /* Lighter gray for better contrast in dark mode */
-    opacity: 1 !important; /* Remove over-aggressive opacity for maximum legibility */
+[data-theme="dark"] .bylaw-item div[style*="color: #666"],
+[data-theme="dark"] .gossip-item div[style*="color: #666"] {
+     /* Subtle text like 'Added on Day X' and 'Day X, TimeOfDay' */
+    color: rgb(165, 165, 165) !important;
 }
 
 .bylaw-item:last-child {
