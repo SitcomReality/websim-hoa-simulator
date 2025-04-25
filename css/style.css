@@ -1,15 +1,20 @@
+/* Import a modern, friendly font */
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;700&display=swap');
+
+/* Theme palette and shadows */
 :root {
-    --primary-color: #3a5a78;
-    --secondary-color: #f8f8f8;
-    --accent-color: #cc7832;
-    --text-color: #333;
-    --border-color: #ddd;
-    --success-color: #4caf50;
-    --danger-color: #f44336;
-    --warning-color: #ff9800;
-    --info-color: #2196f3;
-    --shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
-    --font-family: 'Arial', sans-serif;
+    --primary-color: #264653;       /* deep teal */
+    --secondary-color: #f0f4f8;     /* light sky */
+    --accent-color: #f4a261;        /* warm orange */
+    --text-color: #333333;          /* dark charcoal */
+    --border-color: #e0e0e0;        /* light gray */
+    --success-color: #2a9d8f;
+    --danger-color: #e76f51;
+    --warning-color: #e9c46a;
+    --info-color: #2a9d8f;
+    --shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    --shadow-md: 0 2px 4px rgba(0, 0, 0, 0.08);
+    --font-family: 'Nunito', sans-serif;
 }
 
 * {
@@ -18,10 +23,11 @@
     padding: 0;
 }
 
+/* Apply base font and background */
 body {
     font-family: var(--font-family);
+    background: var(--secondary-color);
     color: var(--text-color);
-    background-color: var(--secondary-color);
     line-height: 1.6;
 }
 
@@ -47,13 +53,19 @@ body {
     gap: 1rem; 
 }
 
+/* Header styling */
 .header {
-    background-color: var(--primary-color);
-    color: white;
-    padding: 1rem;
-    border-radius: 5px;
+    background: linear-gradient(135deg, var(--primary-color), var(--accent-color));
+    padding: 1.5rem;
     box-shadow: var(--shadow);
-    flex-shrink: 0; 
+}
+.header h1 {
+    font-family: var(--font-family);
+    font-weight: 700;
+    font-size: 2rem;
+    color: #fff;
+    text-transform: uppercase;
+    letter-spacing: 1px;
 }
 
 .columns-container {
@@ -73,22 +85,13 @@ body {
     overflow-y: auto;
 }
 
-.footer {
-    background-color: var(--primary-color);
-    color: white;
-    padding: 1rem;
-    border-radius: 5px;
-    box-shadow: var(--shadow);
-    text-align: center;
-    flex-shrink: 0; 
-}
-
+/* Street view container refinement */
 .street-view-container { 
-    background-color: #87CEEB; 
+    background: #e1e5eb; 
     padding: 1rem;
     border-radius: 5px;
     margin-bottom: 1rem; 
-    box-shadow: var(--shadow);
+    box-shadow: var(--shadow-md);
     flex-shrink: 0; 
 }
 
@@ -121,6 +124,11 @@ body {
     display: flex;
     flex-direction: column;
     align-items: center;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+.house-container:hover {
+    transform: scale(1.04);
+    box-shadow: var(--shadow);
 }
 
 .debate-panel {
@@ -157,59 +165,82 @@ body {
     border-radius: 5px;
 }
 
+/* Gossip items */
 .gossip-item {
-    padding: 0.5rem;
-    border-bottom: 1px solid var(--border-color);
-}
-
-.btn {
-    padding: 0.5rem 1rem;
-    background-color: var(--primary-color);
-    color: white;
-    border: none;
-    border-radius: 3px;
-    cursor: pointer;
-    transition: background-color 0.3s;
-}
-
-.btn:hover {
-    background-color: darken(var(--primary-color), 10%);
-}
-
-.btn-danger {
-    background-color: var(--danger-color);
-}
-
-.btn-success {
-    background-color: var(--success-color);
-}
-
-.input {
-    padding: 0.5rem;
+    background: #fff;
+    padding: 0.75rem;
     border: 1px solid var(--border-color);
-    border-radius: 3px;
-    width: 100%;
+    border-radius: 4px;
     margin-bottom: 0.5rem;
+    transition: background 0.2s;
+}
+.gossip-item:hover {
+    background: var(--secondary-color);
 }
 
+/* Card-like blocks with accent border */
 .content-block { 
-    background-color: white;
-    border-radius: 5px;
+    background: #fff;
+    border-left: 4px solid var(--accent-color);
     padding: 1rem;
-    box-shadow: var(--shadow);
-    margin-bottom: 1rem; 
+    margin-bottom: 1.2rem;
+    border-radius: 5px;
+    box-shadow: var(--shadow-md);
 }
-
 .content-block-header { 
-    font-weight: bold;
-    font-size: 1.2rem;
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--primary-color);
     margin-bottom: 0.5rem;
-    padding-bottom: 0.5rem;
     border-bottom: 1px solid var(--border-color);
+    padding-bottom: 0.4rem;
 }
-
 .content-block-body { 
     padding: 0.5rem 0;
+}
+
+/* Buttons */
+.btn {
+    background-color: var(--accent-color);
+    color: #fff;
+    border: none;
+    border-radius: 4px;
+    padding: 0.6rem 1.2rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    cursor: pointer;
+    transition: filter 0.2s, transform 0.2s;
+}
+.btn:hover {
+    filter: brightness(1.1);
+    transform: translateY(-1px);
+}
+
+/* Inputs */
+.input {
+    padding: 0.5rem 0.75rem;
+    border: 1px solid var(--border-color);
+    border-radius: 4px;
+    transition: border-color 0.2s;
+}
+.input:focus {
+    outline: none;
+    border-color: var(--primary-color);
+}
+
+/* Homeowner cards */
+.homeowner-card {
+    background: #fff !important;
+    border: 1px solid var(--border-color);
+    border-radius: 5px;
+    padding: 1rem;
+    margin-bottom: 1rem;
+    box-shadow: var(--shadow-md);
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+.homeowner-card:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow);
 }
 
 .badge {
@@ -238,4 +269,14 @@ body {
 .badge-info {
     background-color: var(--info-color);
     color: white;
+}
+
+/* Footer */
+.footer {
+    background: var(--primary-color);
+    color: #fff;
+    padding: 1rem;
+    text-align: center;
+    box-shadow: var(--shadow);
+    flex-shrink: 0; 
 }
