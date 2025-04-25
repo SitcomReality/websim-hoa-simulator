@@ -1,6 +1,6 @@
 // No React import needed - use global React
 // Destructure necessary hooks from global React
-const { useEffect, useState, createContext, createElement } = React;
+const { useEffect, useState, createContext, useContext, createElement } = React;
 import { useGameState } from '../core/GameStateProvider.js';
 import Header from './ui/Header.js';
 import Sidebar from './ui/Sidebar.js';
@@ -13,17 +13,17 @@ import StreetViewWithCloud from './features/street/StreetView.js';
 // Our own context for theme
 const ThemeContext = createContext();
 
-export const useTheme = () => useContext(ThemeContext);
+export const useTheme = () => useContext(ThemeContext); // useContext comes from React global
 
 const ThemeProvider = ({ children }) => {
-  const [dark, setDark] = useState(false);
+  const [dark, setDark] = useState(false); // useState comes from React global
 
   // Persist dark mode preference in localStorage
-  useEffect(() => {
+  useEffect(() => { // useEffect comes from React global
     const stored = localStorage.getItem('hoa-theme');
     if (stored) setDark(stored === 'dark');
   }, []);
-  useEffect(() => {
+  useEffect(() => { // useEffect comes from React global
     localStorage.setItem('hoa-theme', dark ? 'dark' : 'light');
     // Also set data-theme for CSS
     document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
@@ -38,9 +38,9 @@ const ThemeProvider = ({ children }) => {
 
 const App = () => {
   const { gameState, initializeGame } = useGameState();
-  const [isLoading, setIsLoading] = useState(true);
+  const [isLoading, setIsLoading] = useState(true); // useState comes from React global
 
-  useEffect(() => {
+  useEffect(() => { // useEffect comes from React global
     const loadGame = async () => {
       setIsLoading(true);
       try {

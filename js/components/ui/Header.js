@@ -1,10 +1,10 @@
 import { useGameState } from '../../core/GameStateProvider.js';
-import { useTheme } from '../App.js';
+import { useTheme } from '../App.js'; // This should work because useTheme is exported from App.js
 
 const Header = () => {
   const { gameState } = useGameState();
   const { currentDay, currentPhase, playerCredibility, playerInfluence } = gameState;
-  const theme = useTheme ? useTheme() : { dark: false, setDark: () =>{} };
+  const theme = useTheme(); // Call useTheme directly
 
   return React.createElement(
     'header',
@@ -32,18 +32,18 @@ const Header = () => {
         React.createElement(
           'div',
           { style: { display: 'flex', alignItems: 'center' } },
-          React.createElement('div', { 
-            style: { 
-              width: '28px', 
-              height: '28px', 
-              background: 'rgba(255,255,255,0.2)', 
-              borderRadius: '50%', 
-              display: 'flex', 
-              alignItems: 'center', 
+          React.createElement('div', {
+            style: {
+              width: '28px',
+              height: '28px',
+              background: 'rgba(255,255,255,0.2)',
+              borderRadius: '50%',
+              display: 'flex',
+              alignItems: 'center',
               justifyContent: 'center',
               marginRight: '8px',
               fontSize: '0.8rem'
-            } 
+            }
           }, '📅'),
           React.createElement(
             'div',
@@ -55,18 +55,18 @@ const Header = () => {
         React.createElement(
           'div',
           { style: { display: 'flex', alignItems: 'center' } },
-          React.createElement('div', { 
-            style: { 
-              width: '28px', 
-              height: '28px', 
-              background: 'rgba(255,255,255,0.2)', 
-              borderRadius: '50%', 
-              display: 'flex', 
-              alignItems: 'center', 
+          React.createElement('div', {
+            style: {
+              width: '28px',
+              height: '28px',
+              background: 'rgba(255,255,255,0.2)',
+              borderRadius: '50%',
+              display: 'flex',
+              alignItems: 'center',
               justifyContent: 'center',
               marginRight: '8px',
               fontSize: '0.8rem'
-            } 
+            }
           }, '⏱️'),
           React.createElement(
             'div',
@@ -78,18 +78,18 @@ const Header = () => {
         React.createElement(
           'div',
           { style: { display: 'flex', alignItems: 'center' } },
-          React.createElement('div', { 
-            style: { 
-              width: '28px', 
-              height: '28px', 
-              background: 'rgba(255,255,255,0.2)', 
-              borderRadius: '50%', 
-              display: 'flex', 
-              alignItems: 'center', 
+          React.createElement('div', {
+            style: {
+              width: '28px',
+              height: '28px',
+              background: 'rgba(255,255,255,0.2)',
+              borderRadius: '50%',
+              display: 'flex',
+              alignItems: 'center',
               justifyContent: 'center',
               marginRight: '8px',
               fontSize: '0.8rem'
-            } 
+            }
           }, '👍'),
           React.createElement(
             'div',
@@ -101,18 +101,18 @@ const Header = () => {
         React.createElement(
           'div',
           { style: { display: 'flex', alignItems: 'center' } },
-          React.createElement('div', { 
-            style: { 
-              width: '28px', 
-              height: '28px', 
-              background: 'rgba(255,255,255,0.2)', 
-              borderRadius: '50%', 
-              display: 'flex', 
-              alignItems: 'center', 
+          React.createElement('div', {
+            style: {
+              width: '28px',
+              height: '28px',
+              background: 'rgba(255,255,255,0.2)',
+              borderRadius: '50%',
+              display: 'flex',
+              alignItems: 'center',
               justifyContent: 'center',
               marginRight: '8px',
               fontSize: '0.8rem'
-            } 
+            }
           }, '✨'),
           React.createElement(
             'div',
@@ -127,16 +127,16 @@ const Header = () => {
           { style: { marginLeft: '18px', display: 'flex', alignItems: 'center' } },
           React.createElement(
             'label',
-            { 
-              htmlFor: "darkmode-toggle", 
-              style: { 
-                cursor: 'pointer', 
-                display: 'flex', 
+            {
+              htmlFor: "darkmode-toggle",
+              style: {
+                cursor: 'pointer',
+                display: 'flex',
                 alignItems: 'center',
                 background: theme.dark ? 'rgba(0,0,0,0.2)' : 'rgba(255,255,255,0.2)',
                 borderRadius: '15px',
                 padding: '3px 8px'
-              } 
+              }
             },
             React.createElement('span', { style: { marginRight: '6px', fontSize: '1.1em' } }, theme.dark ? '🌙' : '☀️'),
             React.createElement('input', {
@@ -155,4 +155,5 @@ const Header = () => {
 };
 
 export default Header;
+
 

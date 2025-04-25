@@ -8,12 +8,12 @@ import { processVoting } from './managers/VotingManager.js';
 import { simulateHouseCustomization } from './managers/HouseCustomizationManager.js';
 import { addGossip } from './managers/GossipManager.js';
 
-const GameStateContext = createContext();
+const GameStateContext = createContext(); // Use React.createContext
 
-export const useGameState = () => useContext(GameStateContext);
+export const useGameState = () => useContext(GameStateContext); // Use React.useContext
 
 const GameStateProvider = ({ children }) => {
-  const [gameState, setGameState] = useState({
+  const [gameState, setGameState] = useState({ // Use React.useState
     isInitialized: false,
     currentDay: 1,
     currentPhase: 'SETUP',
@@ -76,7 +76,7 @@ const GameStateProvider = ({ children }) => {
     return true;
   };
 
-  const advancePhase = useCallback(async () => {
+  const advancePhase = useCallback(async () => { // Use React.useCallback
     setGameState(prevState => {
       const { currentPhase, currentDay, homeowners } = prevState;
       switch (currentPhase) {
@@ -128,9 +128,9 @@ const GameStateProvider = ({ children }) => {
           return prevState;
       }
     });
-  }, []);
+  }, []); // Ensure useCallback has dependencies if needed
 
-  const supportArgument = useCallback((homeownerId, influenceAmount) => {
+  const supportArgument = useCallback((homeownerId, influenceAmount) => { // Use React.useCallback
     setGameState(prevState => {
       if (prevState.playerInfluence < influenceAmount) {
         return prevState;
@@ -166,9 +166,9 @@ const GameStateProvider = ({ children }) => {
         ]
       };
     });
-  }, []);
+  }, []); // Ensure useCallback has dependencies if needed
 
-  const influenceVote = useCallback((homeownerId, optionId, influenceAmount) => {
+  const influenceVote = useCallback((homeownerId, optionId, influenceAmount) => { // Use React.useCallback
     setGameState(prevState => {
       if (prevState.playerInfluence < influenceAmount) {
         return prevState;
@@ -206,9 +206,9 @@ const GameStateProvider = ({ children }) => {
         ]
       };
     });
-  }, []);
+  }, []); // Ensure useCallback has dependencies if needed
 
-  const submitSuggestion = useCallback(({ content, influenceAmount, isAnonymous }) => {
+  const submitSuggestion = useCallback(({ content, influenceAmount, isAnonymous }) => { // Use React.useCallback
     setGameState(prevState => {
       if (prevState.playerInfluence < influenceAmount) {
         return prevState;
@@ -227,7 +227,7 @@ const GameStateProvider = ({ children }) => {
         ]
       };
     });
-  }, []);
+  }, []); // Ensure useCallback has dependencies if needed
 
   const value = {
     gameState,

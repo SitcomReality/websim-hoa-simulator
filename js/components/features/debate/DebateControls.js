@@ -1,18 +1,18 @@
 // No React import needed - use global React
 // Destructure necessary hooks from global React
-const { useState } = React;
+const { useState } = React; 
 import { useGameState } from '../../../core/GameStateProvider.js';
 
 const DebateControls = () => {
   const { gameState, supportArgument } = useGameState();
-  const [influenceAmount, setInfluenceAmount] = useState(1);
+  const [influenceAmount, setInfluenceAmount] = useState(1); 
   const { playerInfluence, currentDebate } = gameState;
-  
+
   const handleSupport = () => {
     if (!currentDebate.currentSpeaker) return;
     supportArgument(currentDebate.currentSpeaker, influenceAmount);
   };
-  
+
   return React.createElement(
     'div',
     { className: "debate-controls", style: { marginTop: '15px', padding: '10px', backgroundColor: '#f5f5f5', borderRadius: '5px' } },

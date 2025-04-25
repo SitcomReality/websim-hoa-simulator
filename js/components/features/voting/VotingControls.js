@@ -1,13 +1,13 @@
 // No React import needed - use global React
 // Destructure necessary hooks from global React
-const { useState } = React;
+const { useState } = React; 
 import { useGameState } from '../../../core/GameStateProvider.js';
 
 const VotingControls = () => {
   const { gameState, influenceVote } = useGameState();
-  const [selectedOption, setSelectedOption] = useState('');
-  const [selectedHomeowner, setSelectedHomeowner] = useState('');
-  const [influenceAmount, setInfluenceAmount] = useState(1);
+  const [selectedOption, setSelectedOption] = useState(''); 
+  const [selectedHomeowner, setSelectedHomeowner] = useState(''); 
+  const [influenceAmount, setInfluenceAmount] = useState(1); 
 
   const handleInfluence = () => {
     if (!selectedOption || !selectedHomeowner) return;

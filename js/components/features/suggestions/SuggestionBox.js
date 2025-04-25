@@ -1,13 +1,13 @@
 // No React import needed - use global React
 // Keep useState import from React
-const { useState } = React;
+const { useState } = React; 
 import { useGameState } from '../../../core/GameStateProvider.js';
 
 const SuggestionBox = () => {
   const { submitSuggestion } = useGameState();
-  const [suggestion, setSuggestion] = useState('');
-  const [influenceAmount, setInfluenceAmount] = useState(1);
-  const [isAnonymous, setIsAnonymous] = useState(false);
+  const [suggestion, setSuggestion] = useState(''); 
+  const [influenceAmount, setInfluenceAmount] = useState(1); 
+  const [isAnonymous, setIsAnonymous] = useState(false); 
   const { gameState } = useGameState();
 
   const handleSubmit = (e) => {

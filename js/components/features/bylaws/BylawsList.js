@@ -1,9 +1,9 @@
 // No React import needed - use global React
-const { useState } = React;
+const { useState } = React; // Use React.useState
 import BylawItem from './BylawItem.js';
 
 const BylawsList = ({ bylaws }) => {
-  const [expanded, setExpanded] = useState(true);
+  const [expanded, setExpanded] = useState(true); // Use React.useState
 
   return React.createElement(
     'div',
@@ -18,8 +18,8 @@ const BylawsList = ({ bylaws }) => {
       React.createElement(
         'div',
         { style: { display: 'flex', alignItems: 'center' } },
-        React.createElement('span', { 
-          style: { 
+        React.createElement('span', {
+          style: {
             marginRight: '5px',
             backgroundColor: 'var(--primary-color)',
             color: 'white',
@@ -30,7 +30,7 @@ const BylawsList = ({ bylaws }) => {
             alignItems: 'center',
             justifyContent: 'center',
             fontSize: '0.8rem'
-          } 
+          }
         }, '§'),
         'Neighborhood Bylaws'
       ),
@@ -53,4 +53,5 @@ const BylawsList = ({ bylaws }) => {
 };
 
 export default BylawsList;
+
 
