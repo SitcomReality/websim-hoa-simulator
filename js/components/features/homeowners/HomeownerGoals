@@ -1,18 +1,18 @@
-import React from 'react';
+import * as React from 'react';
 
 const HomeownerGoals = ({ homeowner }) => {
-  return createElement(
+  return React.createElement(
     'div',
     { className: "homeowner-goals" },
-    createElement(
+    React.createElement(
       'div',
       null,
-      createElement('strong', null, 'Persistent Goals:'),
-      createElement(
+      React.createElement('strong', null, 'Persistent Goals:'),
+      React.createElement(
         'ul',
         { style: { paddingLeft: '20px' } },
         homeowner.persistentGoals.map((goal, index) => 
-          createElement(
+          React.createElement(
             'li',
             { 
               key: index, 
@@ -26,15 +26,15 @@ const HomeownerGoals = ({ homeowner }) => {
         )
       )
     ),
-    createElement(
+    React.createElement(
       'div',
       { style: { marginTop: '10px' } },
-      createElement('strong', null, 'Flexible Goals:'),
-      createElement(
+      React.createElement('strong', null, 'Flexible Goals:'),
+      React.createElement(
         'ul',
         { style: { paddingLeft: '20px' } },
         homeowner.flexibleGoals.map((goal, index) => 
-          createElement(
+          React.createElement(
             'li',
             { 
               key: index, 
@@ -52,3 +52,4 @@ const HomeownerGoals = ({ homeowner }) => {
 };
 
 export default HomeownerGoals;
+

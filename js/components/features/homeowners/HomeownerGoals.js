@@ -1,4 +1,4 @@
-import React from 'react';
+import * as React from 'react';
 
 const HomeownerGoals = ({ homeowner }) => {
   return React.createElement(
@@ -52,4 +52,5 @@ const HomeownerGoals = ({ homeowner }) => {
 };
 
 export default HomeownerGoals;
+
 
