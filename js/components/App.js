@@ -27,20 +27,20 @@ const App = () => {
   }, []);
 
   if (isLoading) {
-    return <LoadingScreen />;
+    return React.createElement(LoadingScreen, {});
   }
 
   if (!gameState.isInitialized) {
-    return <GameSetup />;
+    return React.createElement(GameSetup, {});
   }
 
-  return (
-    <div className="app-container">
-      <Header />
-      <Sidebar />
-      <MainContent />
-      <Footer />
-    </div>
+  return React.createElement(
+    'div',
+    { className: 'app-container' },
+    React.createElement(Header, {}),
+    React.createElement(Sidebar, {}),
+    React.createElement(MainContent, {}),
+    React.createElement(Footer, {})
   );
 };
 
