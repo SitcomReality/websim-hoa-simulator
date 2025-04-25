@@ -1,7 +1,13 @@
 import { useGameState } from '../../../core/GameStateProvider.js';
+import { useTheme } from '../../App.js';
 
 const HomeownerHouseCustomization = ({ homeowner }) => {
   const { gameState } = useGameState();
+  const theme = useTheme ? useTheme() : { dark: false };
+
+  // Dynamically select bg color based on theme
+  const previewBg = theme.dark ? '#283347' : '#f9f9f9';
+  const previewColor = theme.dark ? 'var(--text-color)' : 'inherit';
 
   // This component would show a preview of the changes being made by the AI
   // In a real implementation, this would show the before/after or changes being considered
@@ -11,7 +17,7 @@ const HomeownerHouseCustomization = ({ homeowner }) => {
     { className: "customization-preview" },
     React.createElement(
       'div',
-      { style: { padding: '10px', backgroundColor: '#f9f9f9', borderRadius: '5px' } }, // CSS handles dark mode bg
+      { style: { padding: '10px', backgroundColor: previewBg, borderRadius: '5px', color: previewColor } },
       React.createElement(
         'p',
         { style: { fontStyle: 'italic' } },
