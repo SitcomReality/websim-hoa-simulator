@@ -22,25 +22,8 @@
 </head>
 <body>
     <div id="root"></div>
-    <!-- Instead of src attribute (which won't work with Babel for relative modules), 
-         inline the main module with type=text/babel and use ES imports -->
-    <script type="text/babel" data-type="module">
-        import App from './js/components/App.js';
-        import GameStateProvider from './js/core/GameStateProvider.js';
-        import { createRoot } from 'react-dom/client';
-        import React from 'react';
-
-        const rootElement = document.getElementById('root');
-        const root = createRoot(rootElement);
-
-        root.render(
-            <React.StrictMode>
-                <GameStateProvider>
-                    <App />
-                </GameStateProvider>
-            </React.StrictMode>
-        );
-    </script>
+    <!-- Change type to text/babel for Babel processing -->
+    <script type="text/babel" data-type="module" src="js/app.js"></script>
 <script defer src="https://static.cloudflareinsights.com/beacon.min.js/v8c78df7c7c0f484497ecbca7046644da1771523124516" integrity="sha512-8DS7rgIrAmghBFwoOTujcf6D9rXvH8xm8JQ1Ja01h9QX8EzXldiszufYa4IFfKdLUKTTrnSFXLDkUEOTrZQ8Qg==" data-cf-beacon='{"version":"2024.11.0","token":"4c6229722a6346bc8eb5cb0e5eae5d41","server_timing":{"name":{"cfCacheStatus":true,"cfEdge":true,"cfExtPri":true,"cfL4":true,"cfOrigin":true,"cfSpeedBrain":true},"location_startswith":null}}' crossorigin="anonymous"></script>
 </body>
 </html>

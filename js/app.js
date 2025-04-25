@@ -14,4 +14,3 @@ root.render(
     </GameStateProvider>
   </React.StrictMode>
 );
-
