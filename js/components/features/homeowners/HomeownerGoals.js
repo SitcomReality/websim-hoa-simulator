@@ -53,4 +53,3 @@ const HomeownerGoals = ({ homeowner }) => {
 
 export default HomeownerGoals;
 
-
