@@ -249,3 +249,180 @@ textarea.input {
   font-weight: bold;
   color: var(--accent-color);
 }
+
+.gossip-day-time {
+  margin-left: 5px;
+}
+
+/* Homeowner card styles */
+.homeowner-name {
+  font-size: 1.1rem;
+  color: var(--primary-color);
+  letter-spacing: 0.02em;
+}
+
+[data-theme="dark"] .homeowner-name {
+  color: var(--accent-color);
+}
+
+.equity-label {
+  margin-right: 5px;
+  font-size: 0.9rem;
+  color: #666;
+}
+
+[data-theme="dark"] .equity-label {
+  color: rgba(233,231,239,0.8);
+}
+
+.equity-badge {
+  background-color: var(--accent-color);
+  color: white;
+  padding: 0.2rem 0.6rem;
+  border-radius: 10px;
+  font-size: 0.85rem;
+  font-weight: bold;
+  letter-spacing: 0.03em;
+}
+
+[data-theme="dark"] .equity-badge {
+  color: #312;
+  box-shadow: 0 1px 4px 0 #18182088;
+}
+
+.homeowner-details {
+  margin-top: 10px;
+  border-top: 1px solid var(--border-color);
+  padding-top: 10px;
+}
+
+.special-abilities-title {
+  font-size: 0.9rem;
+  font-weight: bold;
+  margin-bottom: 5px;
+  color: var(--primary-color);
+}
+
+[data-theme="dark"] .special-abilities-title {
+  color: var(--accent-color);
+}
+
+.special-ability {
+  background-color: var(--secondary-color);
+  padding: 5px 10px;
+  border-radius: 5px;
+  font-size: 0.85rem;
+  border-left: 3px solid var(--accent-color);
+}
+
+[data-theme="dark"] .special-ability {
+  background-color: #283347;
+  color: var(--text-color);
+}
+
+.special-ability-name {
+  font-weight: bold;
+  color: var(--primary-color);
+}
+
+[data-theme="dark"] .special-ability-name {
+  color: var(--accent-color);
+}
+
+.special-ability-description {
+  font-size: 0.8rem;
+}
+
+/* Homeowner goals styles */
+.homeowner-goals-section {
+  margin-top: 10px;
+}
+
+.homeowner-goals-list {
+  padding-left: 20px;
+}
+
+.homeowner-goal {
+  text-decoration: none;
+  color: inherit;
+}
+
+.homeowner-goal.completed {
+  text-decoration: line-through;
+  color: #888;
+}
+
+/* Header elements */
+.header-metric {
+  display: flex;
+  align-items: center;
+}
+
+.header-metric-icon {
+  width: 28px;
+  height: 28px;
+  background: rgba(255,255,255,0.2);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 8px;
+  font-size: 0.8rem;
+}
+
+.header-metric-label {
+  font-size: 0.75rem;
+  opacity: 0.8;
+}
+
+.header-metric-value {
+  font-weight: bold;
+}
+
+.dark-mode-toggle {
+  margin-left: 18px;
+  display: flex;
+  align-items: center;
+}
+
+.dark-mode-label {
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  border-radius: 15px;
+  padding: 3px 8px;
+}
+
+.light-mode .dark-mode-label {
+  background: rgba(255,255,255,0.2);
+}
+
+.dark-mode .dark-mode-label {
+  background: rgba(0,0,0,0.2);
+}
+
+.dark-mode-icon {
+  margin-right: 6px;
+  font-size: 1.1em;
+}
+
+.dark-mode-text {
+  font-size: 0.85em;
+  margin-left: 7px;
+  font-weight: 500;
+}
+
+.light-mode .dark-mode-text {
+  color: #222;
+}
+
+.dark-mode .dark-mode-text {
+  color: #fff5b7;
+}
+
+.dark-mode-checkbox {
+  accent-color: #f4a261;
+  width: 18px;
+  height: 18px;
+  margin-right: 2px;
+}

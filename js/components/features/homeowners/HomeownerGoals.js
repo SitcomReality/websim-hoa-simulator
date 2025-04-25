@@ -8,16 +8,13 @@ const HomeownerGoals = ({ homeowner }) => {
       React.createElement('strong', null, 'Persistent Goals:'),
       React.createElement(
         'ul',
-        { style: { paddingLeft: '20px' } },
+        { className: 'homeowner-goals-list' },
         homeowner.persistentGoals.map((goal, index) => 
           React.createElement(
             'li',
             { 
               key: index, 
-              style: { 
-                textDecoration: goal.completed ? 'line-through' : 'none',
-                color: goal.completed ? '#888' : 'inherit'
-              }
+              className: goal.completed ? 'homeowner-goal completed' : 'homeowner-goal'
             },
             goal.description
           )
@@ -26,20 +23,17 @@ const HomeownerGoals = ({ homeowner }) => {
     ),
     React.createElement(
       'div',
-      { style: { marginTop: '10px' } },
+      { className: 'homeowner-goals-section' },
       React.createElement('strong', null, 'Flexible Goals:'),
       React.createElement(
         'ul',
-        { style: { paddingLeft: '20px' } },
+        { className: 'homeowner-goals-list' },
         homeowner.flexibleGoals.map((goal, index) => 
           React.createElement(
             'li',
             { 
               key: index, 
-              style: { 
-                textDecoration: goal.completed ? 'line-through' : 'none',
-                color: goal.completed ? '#888' : 'inherit'
-              }
+              className: goal.completed ? 'homeowner-goal completed' : 'homeowner-goal'
             },
             goal.description
           )
@@ -50,3 +44,4 @@ const HomeownerGoals = ({ homeowner }) => {
 };
 
 export default HomeownerGoals;
+

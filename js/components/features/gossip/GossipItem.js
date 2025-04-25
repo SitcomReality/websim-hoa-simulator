@@ -10,7 +10,7 @@ const GossipItem = ({ gossip }) => {
       'div',
       { className: 'gossip-timestamp' },
       isSpecial ? '☀️' : '💬',
-      React.createElement('span', { className: 'gossip-time' }, `Day ${gossip.day}, ${gossip.time}`)
+      React.createElement('span', { className: 'gossip-day-time' }, `Day ${gossip.day}, ${gossip.time}`)
     ),
     React.createElement(
       'div',

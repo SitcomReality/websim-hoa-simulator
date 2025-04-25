@@ -51,6 +51,29 @@
     margin-bottom: 0 !important;
 }
 
+/* Homeowner Goals */
+.homeowner-goals-list {
+  padding-left: 20px;
+}
+
+.homeowner-goals-section {
+  margin-top: 10px;
+}
+
+.homeowner-goal {
+  text-decoration: none;
+  color: inherit;
+}
+
+.homeowner-goal.completed {
+  text-decoration: line-through;
+  color: #888;
+}
+
+[data-theme="dark"] .homeowner-goal.completed {
+  color: #aaa;
+}
+
 /* Bylaws List / Item */
 .bylaw-item {
   background-color: var(--secondary-color) !important;
