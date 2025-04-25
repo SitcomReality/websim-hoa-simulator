@@ -116,11 +116,11 @@ body {
     left: 65%;
     width: 120px;
     height: 48px;
-    z-index: 4;
+    z-index: 2;
     pointer-events: none;
     opacity: 0.90;
     filter: drop-shadow(0 3px 8px rgba(255,255,255,0.12));
-    animation: cloud-sway 10s ease-in-out infinite alternate;
+    animation: cloud-sway 90s linear infinite;
 }
 
 .animated-cloud .cloud-svg-shape {
@@ -131,15 +131,11 @@ body {
 
 @keyframes cloud-sway {
     0% {
-        left: 70%;
+        left: 110%;
         top: 2%;
     }
-    50% {
-        left: 20%;
-        top: 6%;
-    }
     100% {
-        left: 65%;
+        left: -10%;
         top: 2%;
     }
 }
