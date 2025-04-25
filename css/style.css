@@ -1,20 +1,19 @@
-/* Import a modern, friendly font */
-@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;700&display=swap');
-
-/* Theme palette and shadows */
 :root {
-    --primary-color: #264653;       /* deep teal */
-    --secondary-color: #f0f4f8;     /* light sky */
-    --accent-color: #f4a261;        /* warm orange */
-    --text-color: #333333;          /* dark charcoal */
-    --border-color: #e0e0e0;        /* light gray */
-    --success-color: #2a9d8f;
-    --danger-color: #e76f51;
-    --warning-color: #e9c46a;
-    --info-color: #2a9d8f;
-    --shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
-    --shadow-md: 0 2px 4px rgba(0, 0, 0, 0.08);
-    --font-family: 'Nunito', sans-serif;
+    --primary-color: #4a6d8c; /* Deeper blue */
+    --secondary-color: #f0f6fb; /* Light sky blue tint */
+    --accent-color: #f4a261; /* Warm sunset orange */
+    --text-color: #2c3e50; /* Dark blue-gray */
+    --border-color: #d8e2eb; /* Light blue-gray */
+    --success-color: #2ecc71;
+    --danger-color: #e74c3c;
+    --warning-color: #f39c12;
+    --info-color: #3498db;
+    --sky-color: #b3d9ff; /* Light sky blue */
+    --grass-color: #90ee90; /* Light green */
+    --road-color: #777777; /* Asphalt gray */
+    --shadow: 0 3px 6px rgba(0, 0, 0, 0.1);
+    --card-shadow: 0 4px 8px rgba(0, 0, 0, 0.08);
+    --font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
 }
 
 * {
@@ -23,12 +22,13 @@
     padding: 0;
 }
 
-/* Apply base font and background */
 body {
     font-family: var(--font-family);
-    background: var(--secondary-color);
     color: var(--text-color);
+    background-color: var(--sky-color);
+    background-image: linear-gradient(to bottom, #b3d9ff, #d6e9ff);
     line-height: 1.6;
+    min-height: 100vh;
 }
 
 .container {
@@ -51,21 +51,19 @@ body {
     min-height: 100vh;
     padding: 1rem;
     gap: 1rem; 
+    max-width: 1400px;
+    margin: 0 auto;
 }
 
-/* Header styling */
 .header {
-    background: linear-gradient(135deg, var(--primary-color), var(--accent-color));
-    padding: 1.5rem;
+    background-color: var(--primary-color);
+    background-image: linear-gradient(to right, #3a5a78, #4a6d8c);
+    color: white;
+    padding: 1.2rem;
+    border-radius: 10px;
     box-shadow: var(--shadow);
-}
-.header h1 {
-    font-family: var(--font-family);
-    font-weight: 700;
-    font-size: 2rem;
-    color: #fff;
-    text-transform: uppercase;
-    letter-spacing: 1px;
+    flex-shrink: 0; 
+    border-bottom: 4px solid var(--accent-color);
 }
 
 .columns-container {
@@ -78,21 +76,58 @@ body {
 .left-column,
 .right-column {
     flex: 1; 
-    background-color: white;
-    border-radius: 5px;
-    padding: 1rem;
-    box-shadow: var(--shadow);
+    border-radius: 10px;
+    padding: 0;
     overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
 }
 
-/* Street view container refinement */
-.street-view-container { 
-    background: #e1e5eb; 
+.footer {
+    background-color: var(--primary-color);
+    background-image: linear-gradient(to right, #3a5a78, #4a6d8c);
+    color: white;
     padding: 1rem;
-    border-radius: 5px;
-    margin-bottom: 1rem; 
-    box-shadow: var(--shadow-md);
+    border-radius: 10px;
+    box-shadow: var(--shadow);
+    text-align: center;
     flex-shrink: 0; 
+    margin-top: 1rem;
+    border-top: 4px solid var(--accent-color);
+}
+
+.street-view-container { 
+    background-color: #87CEEB; 
+    background-image: linear-gradient(to bottom, #87CEEB, #b3d9ff);
+    padding: 1.5rem 1rem 1rem;
+    border-radius: 10px;
+    margin-bottom: 1rem; 
+    box-shadow: var(--shadow);
+    flex-shrink: 0; 
+    border: 1px solid var(--border-color);
+    position: relative;
+    overflow: hidden;
+}
+
+.street-view-container::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 40px;
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 10px 10px 0 0;
+}
+
+.street-view-container::after {
+    content: "☀️";
+    position: absolute;
+    top: 15px;
+    right: 30px;
+    font-size: 24px;
+    filter: drop-shadow(0 0 10px rgba(255, 255, 255, 0.8));
 }
 
 .street-view {
@@ -104,6 +139,7 @@ body {
     min-height: 300px; 
     position: relative;
     width: 100%; 
+    padding-bottom: 50px;
 }
 
 .street-view::after {
@@ -113,7 +149,8 @@ body {
     left: 0;
     right: 0;
     height: 50px;
-    background-color: #555; 
+    background-color: var(--road-color); 
+    background-image: linear-gradient(to bottom, #888, #666);
     z-index: 1;
 }
 
@@ -124,131 +161,189 @@ body {
     display: flex;
     flex-direction: column;
     align-items: center;
-    transition: transform 0.3s, box-shadow 0.3s;
+    transition: transform 0.2s ease-in-out;
 }
+
 .house-container:hover {
-    transform: scale(1.04);
+    transform: translateY(-5px);
+}
+
+.house-container > div {
+    background-color: rgba(255, 255, 255, 0.8);
+    padding: 5px 10px;
+    border-radius: 15px;
+    margin-bottom: 10px;
+    font-size: 0.9rem;
     box-shadow: var(--shadow);
+}
+
+.content-block { 
+    background-color: white;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: var(--card-shadow);
+    transition: box-shadow 0.3s ease;
+    border: 1px solid var(--border-color);
+    height: fit-content;
+}
+
+.content-block:hover {
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.12);
+}
+
+.content-block-header { 
+    font-weight: bold;
+    font-size: 1.1rem;
+    padding: 0.8rem 1rem;
+    background-color: var(--secondary-color);
+    border-bottom: 1px solid var(--border-color);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.content-block-body { 
+    padding: 1rem;
+    background-color: white;
 }
 
 .debate-panel {
-    border-radius: 5px; 
+    border-radius: 10px;
 }
 
 .debate-message {
-    background-color: white;
-    border-radius: 5px;
+    background-color: var(--secondary-color);
+    border-radius: 8px;
     padding: 1rem;
-    margin-bottom: 0.5rem;
+    margin-bottom: 0.8rem;
     box-shadow: var(--shadow);
+    border-left: 4px solid var(--primary-color);
 }
 
 .gossip-feed-container { 
     background-color: white;
-    border-radius: 5px;
-    padding: 1rem;
-    box-shadow: var(--shadow);
-    margin-bottom: 1rem;
+    border-radius: 10px;
+    box-shadow: var(--card-shadow);
+    overflow: hidden;
 }
+
 .gossip-feed-header { 
      font-weight: bold;
-    font-size: 1.2rem;
-    margin-bottom: 0.5rem;
-    padding-bottom: 0.5rem;
-    border-bottom: 1px solid var(--border-color);
-}
-.gossip-feed {
-    max-height: 300px;
-    overflow-y: auto;
-    padding: 1rem;
+    font-size: 1.1rem;
+    padding: 0.8rem 1rem;
     background-color: var(--secondary-color);
-    border-radius: 5px;
-}
-
-/* Gossip items */
-.gossip-item {
-    background: #fff;
-    padding: 0.75rem;
-    border: 1px solid var(--border-color);
-    border-radius: 4px;
-    margin-bottom: 0.5rem;
-    transition: background 0.2s;
-}
-.gossip-item:hover {
-    background: var(--secondary-color);
-}
-
-/* Card-like blocks with accent border */
-.content-block { 
-    background: #fff;
-    border-left: 4px solid var(--accent-color);
-    padding: 1rem;
-    margin-bottom: 1.2rem;
-    border-radius: 5px;
-    box-shadow: var(--shadow-md);
-}
-.content-block-header { 
-    font-size: 1.15rem;
-    font-weight: 700;
-    color: var(--primary-color);
-    margin-bottom: 0.5rem;
     border-bottom: 1px solid var(--border-color);
-    padding-bottom: 0.4rem;
-}
-.content-block-body { 
-    padding: 0.5rem 0;
 }
 
-/* Buttons */
+.gossip-feed {
+    max-height: 250px;
+    overflow-y: auto;
+    padding: 0;
+    background-color: white;
+}
+
+.gossip-item {
+    padding: 0.8rem 1rem;
+    border-bottom: 1px solid var(--border-color);
+    transition: background-color 0.2s ease;
+}
+
+.gossip-item:hover {
+    background-color: var(--secondary-color);
+}
+
+.gossip-item:last-child {
+    border-bottom: none;
+}
+
+.homeowner-card {
+    background-color: white;
+    border-radius: 8px;
+    padding: 1rem !important;
+    margin-bottom: 0.8rem !important;
+    border: 1px solid var(--border-color) !important;
+    transition: all 0.2s ease;
+}
+
+.homeowner-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.homeowner-card:last-child {
+    margin-bottom: 0 !important;
+}
+
+.bylaw-item {
+    background-color: var(--secondary-color) !important;
+    border-radius: 8px !important;
+    padding: 0.8rem 1rem !important;
+    margin-bottom: 0.8rem !important;
+    border-left: 4px solid var(--info-color);
+}
+
+.bylaw-item:last-child {
+    margin-bottom: 0 !important;
+}
+
 .btn {
-    background-color: var(--accent-color);
-    color: #fff;
+    padding: 0.5rem 1rem;
+    background-color: var(--primary-color);
+    color: white;
     border: none;
-    border-radius: 4px;
-    padding: 0.6rem 1.2rem;
-    text-transform: uppercase;
-    letter-spacing: 0.5px;
+    border-radius: 5px;
     cursor: pointer;
-    transition: filter 0.2s, transform 0.2s;
-}
-.btn:hover {
-    filter: brightness(1.1);
-    transform: translateY(-1px);
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+    font-size: 0.8rem;
+    font-weight: bold;
+    letter-spacing: 0.5px;
 }
 
-/* Inputs */
-.input {
-    padding: 0.5rem 0.75rem;
-    border: 1px solid var(--border-color);
-    border-radius: 4px;
-    transition: border-color 0.2s;
+.btn:hover:not(:disabled) {
+    background-color: #38596f;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
 }
+
+.btn:disabled {
+    background-color: #ccc;
+    cursor: not-allowed;
+    opacity: 0.7;
+}
+
+.btn-danger {
+    background-color: var(--danger-color);
+}
+
+.btn-success {
+    background-color: var(--success-color);
+}
+
+.input {
+    padding: 0.7rem;
+    border: 1px solid var(--border-color);
+    border-radius: 5px;
+    width: 100%;
+    margin-bottom: 0.8rem;
+    font-family: var(--font-family);
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
 .input:focus {
     outline: none;
     border-color: var(--primary-color);
-}
-
-/* Homeowner cards */
-.homeowner-card {
-    background: #fff !important;
-    border: 1px solid var(--border-color);
-    border-radius: 5px;
-    padding: 1rem;
-    margin-bottom: 1rem;
-    box-shadow: var(--shadow-md);
-    transition: transform 0.2s, box-shadow 0.2s;
-}
-.homeowner-card:hover {
-    transform: translateY(-3px);
-    box-shadow: var(--shadow);
+    box-shadow: 0 0 0 2px rgba(58, 90, 120, 0.2);
 }
 
 .badge {
     display: inline-block;
-    padding: 0.25rem 0.5rem;
+    padding: 0.25rem 0.6rem;
     border-radius: 20px;
-    font-size: 0.8rem;
+    font-size: 0.7rem;
     font-weight: bold;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
 }
 
 .badge-success {
@@ -271,12 +366,37 @@ body {
     color: white;
 }
 
-/* Footer */
-.footer {
-    background: var(--primary-color);
-    color: #fff;
-    padding: 1rem;
-    text-align: center;
-    box-shadow: var(--shadow);
-    flex-shrink: 0; 
+/* Custom scrollbar for a better look */
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--secondary-color);
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+    background-color: var(--primary-color);
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #38596f;
+}
+
+/* Improve voting panel */
+.voting-option {
+    background-color: var(--secondary-color) !important;
+    border-radius: 8px !important;
+    padding: 1rem !important;
+    margin-bottom: 1rem !important;
+    border: 1px solid var(--border-color) !important;
+    transition: all 0.2s ease;
+}
+
+.voting-option:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
 }

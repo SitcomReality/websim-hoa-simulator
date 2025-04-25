@@ -29,19 +29,44 @@ const GameSetup = () => {
         margin: '100px auto',
         padding: '2rem',
         background: 'white',
-        borderRadius: '5px',
-        boxShadow: 'var(--shadow)'
+        borderRadius: '15px',
+        boxShadow: 'var(--shadow)',
+        position: 'relative',
+        zIndex: 10
       }
     },
     React.createElement(
+      'div', 
+      { 
+        style: { 
+          position: 'absolute', 
+          top: '-50px', 
+          left: '50%', 
+          transform: 'translateX(-50%)',
+          background: 'var(--primary-color)',
+          color: 'white',
+          width: '100px',
+          height: '100px',
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'center',
+          borderRadius: '50%',
+          fontSize: '40px',
+          boxShadow: 'var(--shadow)',
+          border: '5px solid white'
+        } 
+      },
+      '🏡'
+    ),
+    React.createElement(
       'h1',
-      { style: { marginBottom: '1rem', textAlign: 'center' } },
-      'HOA Simulator Setup'
+      { style: { marginBottom: '1rem', textAlign: 'center', marginTop: '30px', color: 'var(--primary-color)' } },
+      'HOA Simulator'
     ),
     React.createElement(
       'p',
-      { style: { marginBottom: '2rem' } },
-      'Welcome to HOA Simulator! Get ready to witness and influence the politics and drama of a homeowner\'s association. Configure your neighborhood below.'
+      { style: { marginBottom: '2rem', textAlign: 'center', color: '#666' } },
+      'Welcome to suburbia! Get ready to witness and influence the politics and drama of a homeowner\'s association. Configure your neighborhood below.'
     ),
     React.createElement(
       'form',
@@ -51,7 +76,15 @@ const GameSetup = () => {
         { style: { marginBottom: '1.5rem' } },
         React.createElement(
           'label',
-          { htmlFor: 'numberOfHomes', style: { display: 'block', marginBottom: '0.5rem' } },
+          { 
+            htmlFor: 'numberOfHomes', 
+            style: { 
+              display: 'block', 
+              marginBottom: '0.8rem', 
+              fontWeight: 'bold',
+              color: 'var(--primary-color)'
+            } 
+          },
           'Number of Homes (5-9):'
         ),
         React.createElement('input', {
@@ -62,7 +95,8 @@ const GameSetup = () => {
           value: numberOfHomes,
           onChange: (e) => setNumberOfHomes(parseInt(e.target.value, 10)),
           className: 'input',
-          required: true
+          required: true,
+          style: { fontSize: '1.1rem', padding: '0.8rem' }
         })
       ),
       React.createElement(
@@ -70,11 +104,28 @@ const GameSetup = () => {
         {
           type: 'submit',
           className: 'btn',
-          style: { width: '100%' },
+          style: { 
+            width: '100%', 
+            padding: '1rem', 
+            fontSize: '1rem',
+            backgroundColor: 'var(--accent-color)',
+            marginTop: '1rem'
+          },
           disabled: loading
         },
         loading ? 'Creating Neighborhood...' : 'Start Game'
       )
+    ),
+    // Add clouds for a thematic touch
+    React.createElement(
+      'div',
+      { style: { position: 'absolute', top: '-80px', left: '-40px', fontSize: '40px', opacity: '0.6' } },
+      '☁️'
+    ),
+    React.createElement(
+      'div',
+      { style: { position: 'absolute', top: '-40px', right: '-30px', fontSize: '30px', opacity: '0.5' } },
+      '☁️'
     )
   );
 };

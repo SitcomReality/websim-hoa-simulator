@@ -5,10 +5,6 @@ import HomeownerHouseCustomization from './HomeownerHouseCustomization.js';
 const TurnPanel = ({ currentHomeowner, turnNumber, totalTurns }) => {
   const { gameState } = useGameState();
 
-  // Changed outer div class from 'card' to 'content-block'
-  // Changed header div class from 'card-header' to 'content-block-header'
-  // Changed body div class from 'card-body' to 'content-block-body'
-
   if (!currentHomeowner) {
     return React.createElement(
       'div',
@@ -16,12 +12,40 @@ const TurnPanel = ({ currentHomeowner, turnNumber, totalTurns }) => {
       React.createElement(
         'div',
         { className: "content-block-header" },
-        'House Customization'
+        React.createElement(
+          'div',
+          { style: { display: 'flex', alignItems: 'center' } },
+          React.createElement('span', { 
+            style: { 
+              marginRight: '8px',
+              display: 'inline-flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              fontSize: '1.1rem'
+            } 
+          }, '🏠'),
+          'House Customization'
+        )
       ),
       React.createElement(
         'div',
         { className: "content-block-body" },
-        React.createElement('p', null, 'Waiting for the next homeowner to take their turn...')
+        React.createElement(
+          'div', 
+          { 
+            style: { 
+              padding: '2rem 1rem', 
+              textAlign: 'center', 
+              backgroundColor: 'var(--secondary-color)', 
+              borderRadius: '8px' 
+            } 
+          },
+          React.createElement('div', { style: { fontSize: '2rem', marginBottom: '1rem' } }, '⏳'),
+          React.createElement('p', null, 'Waiting for the next homeowner to take their turn...'),
+          React.createElement('p', { style: { fontSize: '0.9rem', color: '#666', marginTop: '0.5rem' } }, 
+            'Homeowners take turns customizing their properties.'
+          )
+        )
       )
     );
   }
@@ -32,25 +56,108 @@ const TurnPanel = ({ currentHomeowner, turnNumber, totalTurns }) => {
     React.createElement(
       'div',
       { className: "content-block-header" },
-      `House Customization - Turn ${turnNumber} of ${totalTurns}`
+      React.createElement(
+        'div',
+        { style: { display: 'flex', alignItems: 'center' } },
+        React.createElement('span', { 
+          style: { 
+            marginRight: '8px',
+            display: 'inline-flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            fontSize: '1.1rem'
+          } 
+        }, '🏠'),
+        'House Customization'
+      ),
+      React.createElement(
+        'div',
+        { 
+          style: { 
+            fontSize: '0.8rem', 
+            backgroundColor: 'var(--primary-color)', 
+            color: 'white',
+            padding: '3px 8px',
+            borderRadius: '10px'
+          } 
+        },
+        `Turn ${turnNumber} of ${totalTurns}`
+      )
     ),
     React.createElement(
       'div',
       { className: "content-block-body" },
-      React.createElement('h3', null, `${currentHomeowner.name}'s Turn`),
-      React.createElement('p', null, 'This homeowner is now customizing their property according to their goals.'),
+      React.createElement(
+        'div',
+        { 
+          style: { 
+            display: 'flex', 
+            alignItems: 'center', 
+            backgroundColor: 'var(--secondary-color)', 
+            padding: '0.8rem',
+            borderRadius: '8px',
+            marginBottom: '1rem'
+          } 
+        },
+        React.createElement('div', { 
+          style: { 
+            width: '40px',
+            height: '40px',
+            borderRadius: '50%',
+            backgroundColor: 'var(--accent-color)',
+            color: 'white',
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            marginRight: '12px',
+            fontSize: '1.2rem'
+          } 
+        }, '👤'),
+        React.createElement(
+          'div',
+          null,
+          React.createElement('div', { style: { fontWeight: 'bold', fontSize: '1.1rem' } }, 
+            `${currentHomeowner.name}'s Turn`
+          ),
+          React.createElement('div', { style: { fontSize: '0.85rem', color: '#666' } }, 
+            'This homeowner is customizing their property according to their goals.'
+          )
+        )
+      ),
 
       React.createElement(
         'div',
-        { style: { marginTop: '15px' } },
-        React.createElement('h4', null, 'Homeowner Goals:'),
+        { style: { marginBottom: '1.5rem' } },
+        React.createElement('h4', { 
+          style: { 
+            fontSize: '0.9rem', 
+            marginBottom: '8px', 
+            color: 'var(--primary-color)',
+            display: 'flex',
+            alignItems: 'center'
+          } 
+        }, 
+          React.createElement('span', { style: { marginRight: '5px' } }, '🎯'),
+          'Homeowner Goals:'
+        ),
         React.createElement(HomeownerGoals, { homeowner: currentHomeowner })
       ),
 
       React.createElement(
         'div',
         { style: { marginTop: '15px' } },
-        React.createElement('h4', null, 'Customization Preview:'),
+        React.createElement('h4', { 
+          style: { 
+            fontSize: '0.9rem', 
+            marginBottom: '8px', 
+            color: 'var(--primary-color)',
+            display: 'flex',
+            alignItems: 'center'
+          } 
+        }, 
+          React.createElement('span', { style: { marginRight: '5px' } }, '🔨'),
+          'Customization Preview:'
+        ),
         React.createElement(HomeownerHouseCustomization, { homeowner: currentHomeowner })
       )
     )

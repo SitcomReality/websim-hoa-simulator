@@ -7,7 +7,12 @@ const GossipFeed = ({ gossips }) => {
     React.createElement(
       'div',
       { className: 'gossip-feed-header' },
-      'Gossip Feed'
+      'Neighborhood Gossip',
+      React.createElement(
+        'span',
+        { style: { fontSize: '0.8rem', opacity: 0.7 } },
+        `${gossips.length} messages`
+      )
     ),
     React.createElement(
       'div',
@@ -16,9 +21,16 @@ const GossipFeed = ({ gossips }) => {
         ? gossips.map((gossip, index) =>
             React.createElement(GossipItem, { key: index, gossip: gossip })
           )
-        : React.createElement('p', null, 'No neighborhood gossip yet...')
+        : React.createElement('div', { 
+            style: { 
+              padding: '1rem', 
+              textAlign: 'center', 
+              color: '#888' 
+            } 
+          }, 'No neighborhood gossip yet...')
     )
   );
 };
 
 export default GossipFeed;
+

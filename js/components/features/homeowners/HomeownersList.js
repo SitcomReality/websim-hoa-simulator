@@ -1,20 +1,22 @@
 import HomeownerCard from './HomeownerCard.js';
 
 const HomeownersList = ({ homeowners }) => {
-  // Changed outer div class from 'card' to 'content-block'
-  // Changed header div class from 'card-header' to 'content-block-header'
-  // Changed body div class from 'card-body' to 'content-block-body'
   return React.createElement(
     'div',
     { className: "content-block" },
     React.createElement(
       'div',
       { className: "content-block-header" },
-      'Homeowners'
+      'Homeowners',
+      React.createElement(
+        'span',
+        { style: { fontSize: '0.8rem', opacity: 0.7 } },
+        `${homeowners.length} residents`
+      )
     ),
     React.createElement(
       'div',
-      { className: "content-block-body", style: { maxHeight: '300px', overflowY: 'auto' } },
+      { className: "content-block-body", style: { maxHeight: '400px', overflowY: 'auto', padding: '0.5rem' } },
       homeowners.map((homeowner) =>
         React.createElement(HomeownerCard, {
           key: homeowner.id,

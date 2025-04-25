@@ -7,30 +7,91 @@ const VotingPanel = ({ votingOptions, votesReceived }) => {
   const parts = [];
 
   if (!votingOptions || votingOptions.length === 0) {
-    parts.push(React.createElement('p', { key: 'wait' }, 'Waiting for voting options to be generated...'));
-  } else {
-    const opts = votingOptions.map(opt =>
-      React.createElement(VotingOption, {
-        key: opt.id,
-        option: opt,
-        votes: votesReceived.filter(v => v.optionId === opt.id),
-        homeowners: gameState.homeowners
-      })
-    );
     parts.push(
-      React.createElement('h3', { key: 'topic' }, gameState.currentVoting.topic),
-      React.createElement('div', { className: 'voting-options', key: 'opts' }, ...opts),
+      React.createElement(
+        'div', 
+        { 
+          style: { 
+            padding: '2rem 1rem', 
+            textAlign: 'center', 
+            backgroundColor: 'var(--secondary-color)', 
+            borderRadius: '8px',
+            margin: '1rem 0'
+          },
+          key: 'wait'
+        },
+        React.createElement('div', { style: { fontSize: '2rem', marginBottom: '1rem' } }, '🗳️'),
+        React.createElement('p', null, 'Waiting for voting options to be generated...'),
+        React.createElement('p', { style: { fontSize: '0.9rem', color: '#666', marginTop: '0.5rem' } }, 
+          'The HOA is preparing the ballot based on the debate.'
+        )
+      )
+    );
+  } else {
+    parts.push(
+      React.createElement(
+        'div', 
+        { 
+          style: { 
+            backgroundColor: 'var(--secondary-color)', 
+            padding: '1rem', 
+            borderRadius: '8px',
+            marginBottom: '1.5rem'
+          },
+          key: 'topic'
+        },
+        React.createElement('h3', { style: { textAlign: 'center', color: 'var(--primary-color)' } }, 
+          gameState.currentVoting.topic
+        )
+      ),
+      React.createElement('div', { className: 'voting-options', key: 'opts' }, 
+        votingOptions.map(opt =>
+          React.createElement(VotingOption, {
+            key: opt.id,
+            option: opt,
+            votes: votesReceived.filter(v => v.optionId === opt.id),
+            homeowners: gameState.homeowners
+          })
+        )
+      ),
       React.createElement(VotingControls, { key: 'ctrl' })
     );
   }
 
-  // Changed outer div class from 'card' to 'content-block'
-  // Changed header div class from 'card-header' to 'content-block-header'
-  // Changed body div class from 'card-body' to 'content-block-body'
   return React.createElement(
     'div',
     { className: 'content-block' },
-    React.createElement('div', { className: 'content-block-header' }, 'HOA Voting'),
+    React.createElement(
+      'div', 
+      { className: 'content-block-header' },
+      React.createElement(
+        'div',
+        { style: { display: 'flex', alignItems: 'center' } },
+        React.createElement('span', { 
+          style: { 
+            marginRight: '8px',
+            display: 'inline-flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            fontSize: '1.1rem'
+          } 
+        }, '🗳️'),
+        'HOA Voting'
+      ),
+      React.createElement(
+        'div',
+        { 
+          style: { 
+            fontSize: '0.8rem', 
+            backgroundColor: 'var(--primary-color)', 
+            color: 'white',
+            padding: '3px 8px',
+            borderRadius: '10px'
+          } 
+        },
+        `${votesReceived.length} votes cast`
+      )
+    ),
     React.createElement('div', { className: 'content-block-body' }, ...parts)
   );
 };
