@@ -1,5 +1,5 @@
-import { createRoot } from 'react-dom';
 import React from 'react';
+import { createRoot } from 'react-dom/client';
 import App from './components/App.js';
 import GameStateProvider from './core/GameStateProvider.js';
 
