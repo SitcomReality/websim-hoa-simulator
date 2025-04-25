@@ -276,12 +276,12 @@ const GameStateProvider = ({ children }) => {
     submitSuggestion
   };
 
-  return (
-    <GameStateContext.Provider value={value}>
-      {children}
-    </GameStateContext.Provider>
+  // Avoid JSX: return React.createElement
+  return React.createElement(
+    GameStateContext.Provider,
+    { value },
+    children
   );
 };
 
 export default GameStateProvider;
-
