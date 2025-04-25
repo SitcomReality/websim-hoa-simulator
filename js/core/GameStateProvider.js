@@ -14,7 +14,7 @@ const GameStateProvider = ({ children }) => {
   const [gameState, setGameState] = useState({
     isInitialized: false,
     currentDay: 1,
-    currentPhase: 'SETUP', // SETUP, CUSTOMIZATION, DEBATE, VOTING
+    currentPhase: 'SETUP',
     playerInfluence: 10,
     playerCredibility: 50,
     homeowners: [],
