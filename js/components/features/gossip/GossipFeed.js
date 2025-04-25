@@ -24,3 +24,4 @@ const GossipFeed = ({ gossips }) => {
 
 export default GossipFeed;
 
+
