@@ -1,4 +1,4 @@
-import { createElement, useEffect, useState } from 'react';
+import { useEffect, useState } from 'react'; 
 import { useGameState } from '../core/GameStateProvider.js';
 import Header from './ui/Header.js';
 import Sidebar from './ui/Sidebar.js';
@@ -27,20 +27,20 @@ const App = () => {
   }, []);
 
   if (isLoading) {
-    return createElement(LoadingScreen, {});
+    return React.createElement(LoadingScreen, {});
   }
 
   if (!gameState.isInitialized) {
-    return createElement(GameSetup, {});
+    return React.createElement(GameSetup, {});
   }
 
-  return createElement(
+  return React.createElement(
     'div',
     { className: 'app-container' },
-    createElement(Header, {}),
-    createElement(Sidebar, {}),
-    createElement(MainContent, {}),
-    createElement(Footer, {})
+    React.createElement(Header, {}),
+    React.createElement(Sidebar, {}),
+    React.createElement(MainContent, {}),
+    React.createElement(Footer, {})
   );
 };
 

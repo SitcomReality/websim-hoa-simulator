@@ -1,4 +1,4 @@
-import React, { createContext, useContext, useState, useCallback } from 'react';
+const { createContext, useContext, useState, useCallback } = React;
 import { generateHomeowners } from './generators/HomeownerGenerator.js';
 import { generateBylaws } from './generators/BylawGenerator.js';
 import { simulateDebate } from './managers/DebateManager.js';
@@ -37,9 +37,7 @@ const GameStateProvider = ({ children }) => {
     hallOfFame: [],
   });
 
-  // Initialize new game
   const initializeGame = async () => {
-    // This is just a placeholder. In a real implementation, you would load any saved state
     setGameState(prevState => ({
       ...prevState,
       isInitialized: false,
@@ -47,7 +45,6 @@ const GameStateProvider = ({ children }) => {
     return true;
   };
 
-  // Start a new game with the given number of homes
   const startGame = async (numberOfHomes) => {
     const initialBylaws = await generateBylaws();
     const initialHomeowners = await generateHomeowners(numberOfHomes);
@@ -77,15 +74,11 @@ const GameStateProvider = ({ children }) => {
     return true;
   };
 
-  // Advance to the next game phase
   const advancePhase = useCallback(async () => {
     setGameState(prevState => {
       const { currentPhase, currentDay, homeowners } = prevState;
-      
-      // Determine the next phase based on the current phase
       switch (currentPhase) {
         case 'CUSTOMIZATION':
-          // Move to DEBATE phase
           return {
             ...prevState,
             currentPhase: 'DEBATE',
@@ -95,9 +88,7 @@ const GameStateProvider = ({ children }) => {
               currentSpeaker: homeowners[0].id,
             }
           };
-          
         case 'DEBATE':
-          // Move to VOTING phase
           return {
             ...prevState,
             currentPhase: 'VOTING',
@@ -111,15 +102,13 @@ const GameStateProvider = ({ children }) => {
               votes: []
             }
           };
-          
         case 'VOTING':
-          // Move to next day, back to CUSTOMIZATION phase
           const nextDay = currentDay + 1;
           return {
             ...prevState,
             currentDay: nextDay,
             currentPhase: 'CUSTOMIZATION',
-            playerInfluence: prevState.playerInfluence + 5, // Replenish influence
+            playerInfluence: prevState.playerInfluence + 5,
             currentTurn: {
               homeowner: homeowners[0],
               number: 1,
@@ -133,30 +122,22 @@ const GameStateProvider = ({ children }) => {
               }
             ]
           };
-          
         default:
           return prevState;
       }
     });
   }, []);
 
-  // Support an argument in a debate
   const supportArgument = useCallback((homeownerId, influenceAmount) => {
     setGameState(prevState => {
-      // Ensure the player has enough influence
       if (prevState.playerInfluence < influenceAmount) {
         return prevState;
       }
-
-      // Find the latest message from the specified homeowner
       const messages = [...prevState.currentDebate.messages];
       const messageIndex = messages.findIndex(m => m.homeownerId === homeownerId);
-      
       if (messageIndex === -1) {
         return prevState;
       }
-      
-      // Mark the message as supported
       messages[messageIndex] = {
         ...messages[messageIndex],
         supportedBy: [
@@ -164,14 +145,11 @@ const GameStateProvider = ({ children }) => {
           { influenceAmount }
         ]
       };
-      
-      // Add a gossip about the player supporting an argument
       const supportedHomeowner = prevState.homeowners.find(h => h.id === homeownerId);
-      
       return {
         ...prevState,
         playerInfluence: prevState.playerInfluence - influenceAmount,
-        playerCredibility: prevState.playerCredibility + 1, // Small credibility boost
+        playerCredibility: prevState.playerCredibility + 1,
         currentDebate: {
           ...prevState.currentDebate,
           messages
@@ -188,43 +166,30 @@ const GameStateProvider = ({ children }) => {
     });
   }, []);
 
-  // Influence a vote
   const influenceVote = useCallback((homeownerId, optionId, influenceAmount) => {
     setGameState(prevState => {
-      // Ensure the player has enough influence
       if (prevState.playerInfluence < influenceAmount) {
         return prevState;
       }
-      
-      // Find the homeowner and option
       const homeowner = prevState.homeowners.find(h => h.id === homeownerId);
       const option = prevState.currentVoting.options.find(o => o.id === optionId);
-      
       if (!homeowner || !option) {
         return prevState;
       }
-      
-      // Add the influenced vote
       const votes = [...prevState.currentVoting.votes];
-      
-      // Remove any existing vote by this homeowner
       const existingVoteIndex = votes.findIndex(v => v.homeownerId === homeownerId);
       if (existingVoteIndex !== -1) {
         votes.splice(existingVoteIndex, 1);
       }
-      
-      // Add the new vote
       votes.push({
         homeownerId,
         optionId,
         influencedBy: true
       });
-      
-      // Add a gossip about the player influencing a vote
       return {
         ...prevState,
         playerInfluence: prevState.playerInfluence - influenceAmount,
-        playerCredibility: prevState.playerCredibility + 2, // Larger credibility boost
+        playerCredibility: prevState.playerCredibility + 2,
         currentVoting: {
           ...prevState.currentVoting,
           votes
@@ -241,19 +206,15 @@ const GameStateProvider = ({ children }) => {
     });
   }, []);
 
-  // Submit a suggestion to the suggestion box
   const submitSuggestion = useCallback(({ content, influenceAmount, isAnonymous }) => {
     setGameState(prevState => {
-      // Ensure the player has enough influence
       if (prevState.playerInfluence < influenceAmount) {
         return prevState;
       }
-      
-      // Add a gossip about the suggestion
       return {
         ...prevState,
         playerInfluence: prevState.playerInfluence - influenceAmount,
-        playerCredibility: prevState.playerCredibility + (isAnonymous ? 0 : 2), // Credibility boost only if not anonymous
+        playerCredibility: prevState.playerCredibility + (isAnonymous ? 0 : 2),
         gossips: [
           ...prevState.gossips,
           {
@@ -276,7 +237,6 @@ const GameStateProvider = ({ children }) => {
     submitSuggestion
   };
 
-  // Avoid JSX: return React.createElement
   return React.createElement(
     GameStateContext.Provider,
     { value },
