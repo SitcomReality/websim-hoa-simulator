@@ -5,31 +5,31 @@ import VotingControls from './VotingControls.js';
 
 const VotingPanel = ({ votingOptions, votesReceived }) => {
   const { gameState } = useGameState();
-  
-  return (
-    <div className="card">
-      <div className="card-header">HOA Voting</div>
-      <div className="card-body">
-        {votingOptions.length === 0 ? (
-          <p>Waiting for voting options to be generated...</p>
-        ) : (
-          <>
-            <h3>{gameState.currentVoting.topic}</h3>
-            <div className="voting-options">
-              {votingOptions.map((option, index) => (
-                <VotingOption 
-                  key={index}
-                  option={option}
-                  votes={votesReceived.filter(v => v.optionId === option.id)}
-                  homeowners={gameState.homeowners}
-                />
-              ))}
-            </div>
-            <VotingControls />
-          </>
-        )}
-      </div>
-    </div>
+  const parts = [];
+
+  if (!votingOptions || votingOptions.length === 0) {
+    parts.push(React.createElement('p', { key: 'wait' }, 'Waiting for voting options to be generated...'));
+  } else {
+    const opts = votingOptions.map(opt =>
+      React.createElement(VotingOption, {
+        key: opt.id,
+        option: opt,
+        votes: votesReceived.filter(v => v.optionId === opt.id),
+        homeowners: gameState.homeowners
+      })
+    );
+    parts.push(
+      React.createElement('h3', { key: 'topic' }, gameState.currentVoting.topic),
+      React.createElement('div', { className: 'voting-options', key: 'opts' }, ...opts),
+      React.createElement(VotingControls, { key: 'ctrl' })
+    );
+  }
+
+  return React.createElement(
+    'div',
+    { className: 'card' },
+    React.createElement('div', { className: 'card-header' }, 'HOA Voting'),
+    React.createElement('div', { className: 'card-body' }, ...parts)
   );
 };
 

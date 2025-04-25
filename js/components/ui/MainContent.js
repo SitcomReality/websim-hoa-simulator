@@ -7,35 +7,40 @@ import TurnPanel from '../features/turn/TurnPanel.js';
 
 const MainContent = () => {
   const { gameState } = useGameState();
-  const { currentPhase } = gameState;
+  const { currentPhase, homeowners, currentDebate, currentVoting, currentTurn } = gameState;
 
-  return (
-    <main className="main-content">
-      <StreetView houses={gameState.homeowners.map(h => h.house)} />
-      
-      {currentPhase === 'DEBATE' && (
-        <DebatePanel 
-          debateMessages={gameState.currentDebate.messages} 
-          currentSpeaker={gameState.currentDebate.currentSpeaker} 
-        />
-      )}
-      
-      {currentPhase === 'VOTING' && (
-        <VotingPanel 
-          votingOptions={gameState.currentVoting.options}
-          votesReceived={gameState.currentVoting.votes}
-        />
-      )}
-      
-      {currentPhase === 'CUSTOMIZATION' && (
-        <TurnPanel 
-          currentHomeowner={gameState.currentTurn.homeowner}
-          turnNumber={gameState.currentTurn.number}
-          totalTurns={gameState.homeowners.length}
-        />
-      )}
-    </main>
-  );
+  const children = [
+    React.createElement(StreetView, { houses: homeowners.map(h => h.house), key: 'street' })
+  ];
+
+  if (currentPhase === 'DEBATE') {
+    children.push(
+      React.createElement(DebatePanel, {
+        debateMessages: currentDebate.messages,
+        currentSpeaker: currentDebate.currentSpeaker,
+        key: 'debate'
+      })
+    );
+  } else if (currentPhase === 'VOTING') {
+    children.push(
+      React.createElement(VotingPanel, {
+        votingOptions: currentVoting.options,
+        votesReceived: currentVoting.votes,
+        key: 'voting'
+      })
+    );
+  } else if (currentPhase === 'CUSTOMIZATION') {
+    children.push(
+      React.createElement(TurnPanel, {
+        currentHomeowner: currentTurn.homeowner,
+        turnNumber: currentTurn.number,
+        totalTurns: homeowners.length,
+        key: 'turn'
+      })
+    );
+  }
+
+  return React.createElement('main', { className: 'main-content' }, ...children);
 };
 
 export default MainContent;
