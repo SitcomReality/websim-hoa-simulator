@@ -27,11 +27,11 @@ const App = () => {
   }, []);
 
   if (isLoading) {
-    return React.createElement(LoadingScreen, {});
+    return <LoadingScreen />;
   }
 
   if (!gameState.isInitialized) {
-    return React.createElement(GameSetup, {});
+    return <GameSetup />;
   }
 
   return (
