@@ -1,0 +1,78 @@
+/* Styles for components typically found in the sidebar (left column) */
+
+/* Homeowner List / Card */
+.homeowner-card {
+    background-color: white;
+    border-radius: 8px;
+    padding: 1rem !important; /* Override content-block-body padding */
+    margin-bottom: 0.8rem !important; /* Ensure margin within list */
+    border: 1px solid var(--border-color) !important;
+    transition: all 0.2s ease;
+}
+
+.homeowner-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.homeowner-card:last-child {
+    margin-bottom: 0 !important; /* Remove margin from last card */
+}
+
+/* Bylaws List / Item */
+.bylaw-item {
+    background-color: var(--secondary-color) !important; /* Lighter background for items */
+    border-radius: 8px !important;
+    padding: 0.8rem 1rem !important; /* Custom padding */
+    margin-bottom: 0.8rem !important; /* Space between bylaws */
+    border-left: 4px solid var(--info-color);
+}
+
+.bylaw-item:last-child {
+    margin-bottom: 0 !important; /* Remove margin from last item */
+}
+
+/* Gossip Feed / Item */
+.gossip-feed-container {
+    /* Uses .content-block styles, specific item styles below */
+    background-color: white;
+    border-radius: 10px;
+    box-shadow: var(--card-shadow);
+    overflow: hidden;
+}
+
+.gossip-feed-header {
+    /* Uses .content-block-header styles */
+    font-weight: bold;
+    font-size: 1.1rem;
+    padding: 0.8rem 1rem;
+    background-color: var(--secondary-color);
+    border-bottom: 1px solid var(--border-color);
+    display: flex; /* Added for consistency */
+    justify-content: space-between; /* Added for consistency */
+    align-items: center; /* Added for consistency */
+}
+
+.gossip-feed {
+    max-height: 250px; /* Limit height and enable scroll */
+    overflow-y: auto;
+    padding: 0; /* Remove padding from the container */
+    background-color: white;
+}
+
+.gossip-item {
+    padding: 0.8rem 1rem;
+    border-bottom: 1px solid var(--border-color);
+    transition: background-color 0.2s ease;
+}
+
+.gossip-item:hover {
+    background-color: var(--secondary-color);
+}
+
+.gossip-item:last-child {
+    border-bottom: none;
+}
+
+/* Suggestion Box (uses .content-block styles) */
+/* No specific overrides needed currently */

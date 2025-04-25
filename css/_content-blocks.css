@@ -1,0 +1,45 @@
+/* Styles for the generic content block structure */
+
+.content-block {
+    background-color: white;
+    border-radius: 10px;
+    overflow: hidden; /* Ensures child elements respect border radius */
+    box-shadow: var(--card-shadow);
+    transition: box-shadow 0.3s ease;
+    border: 1px solid var(--border-color);
+    height: fit-content; /* Allow blocks to size naturally */
+}
+
+.content-block:hover {
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.12);
+}
+
+.content-block-header {
+    font-weight: bold;
+    font-size: 1.1rem;
+    padding: 0.8rem 1rem;
+    background-color: var(--secondary-color);
+    border-bottom: 1px solid var(--border-color);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.content-block-body {
+    padding: 1rem;
+    background-color: white;
+}
+
+/* Adjust padding for blocks where body padding is set to 0 */
+.content-block-body[style*="padding: 0"] {
+    padding: 0; /* Override if inline style exists */
+}
+.content-block-body[style*="padding: 0;"] {
+    padding: 0; /* Override if inline style exists */
+}
+.content-block-body[style*="padding: 0.5rem"] {
+     padding: 0.5rem;
+}
+.content-block-body[style*="padding: 0.5rem;"] {
+     padding: 0.5rem;
+}

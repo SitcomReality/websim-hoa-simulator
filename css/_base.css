@@ -1,0 +1,68 @@
+/* Global styles, variables, body, and basic typography */
+
+:root {
+    --primary-color: #4a6d8c; /* Deeper blue */
+    --secondary-color: #f0f6fb; /* Light sky blue tint */
+    --accent-color: #f4a261; /* Warm sunset orange */
+    --text-color: #2c3e50; /* Dark blue-gray */
+    --border-color: #d8e2eb; /* Light blue-gray */
+    --success-color: #2ecc71;
+    --danger-color: #e74c3c;
+    --warning-color: #f39c12;
+    --info-color: #3498db;
+    --sky-color: #b3d9ff; /* Light sky blue */
+    --grass-color: #90ee90; /* Light green */
+    --road-color: #777777; /* Asphalt gray */
+    --shadow: 0 3px 6px rgba(0, 0, 0, 0.1);
+    --card-shadow: 0 4px 8px rgba(0, 0, 0, 0.08);
+    --font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: var(--font-family);
+    color: var(--text-color);
+    background-color: var(--sky-color);
+    background-image: linear-gradient(to bottom, #b3d9ff, #d6e9ff);
+    line-height: 1.6;
+    min-height: 100vh;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 1rem;
+}
+
+.flex {
+    display: flex;
+}
+
+.flex-column {
+    flex-direction: column;
+}
+
+/* Custom scrollbar for a better look */
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--secondary-color);
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+    background-color: var(--primary-color);
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #38596f;
+}
