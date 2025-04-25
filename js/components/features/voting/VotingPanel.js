@@ -10,19 +10,10 @@ const VotingPanel = ({ votingOptions, votesReceived }) => {
     parts.push(
       React.createElement(
         'div', 
-        { 
-          style: { 
-            padding: '2rem 1rem', 
-            textAlign: 'center', 
-            backgroundColor: 'var(--secondary-color)', 
-            borderRadius: '8px',
-            margin: '1rem 0'
-          },
-          key: 'wait'
-        },
-        React.createElement('div', { style: { fontSize: '2rem', marginBottom: '1rem' } }, '🗳️'),
-        React.createElement('p', null, 'Waiting for voting options to be generated...'),
-        React.createElement('p', { style: { fontSize: '0.9rem', color: '#666', marginTop: '0.5rem' } }, 
+        { className: 'voting-empty-state', key: 'wait' },
+        React.createElement('div', { className: 'voting-empty-icon' }, '🗳️'),
+        React.createElement('p', { className: 'voting-empty-text' }, 'Waiting for voting options to be generated...'),
+        React.createElement('p', { className: 'voting-empty-subtext' }, 
           'The HOA is preparing the ballot based on the debate.'
         )
       )
@@ -31,16 +22,8 @@ const VotingPanel = ({ votingOptions, votesReceived }) => {
     parts.push(
       React.createElement(
         'div', 
-        { 
-          style: { 
-            backgroundColor: 'var(--secondary-color)', 
-            padding: '1rem', 
-            borderRadius: '8px',
-            marginBottom: '1.5rem'
-          },
-          key: 'topic'
-        },
-        React.createElement('h3', { style: { textAlign: 'center', color: 'var(--primary-color)' } }, 
+        { className: 'voting-topic', key: 'topic' },
+        React.createElement('h3', { className: 'voting-topic-heading' }, 
           gameState.currentVoting.topic
         )
       ),
@@ -66,29 +49,13 @@ const VotingPanel = ({ votingOptions, votesReceived }) => {
       { className: 'content-block-header' },
       React.createElement(
         'div',
-        { style: { display: 'flex', alignItems: 'center' } },
-        React.createElement('span', { 
-          style: { 
-            marginRight: '8px',
-            display: 'inline-flex',
-            alignItems: 'center',
-            justifyContent: 'center',
-            fontSize: '1.1rem'
-          } 
-        }, '🗳️'),
+        { className: 'voting-header-title' },
+        React.createElement('span', { className: 'voting-icon' }, '🗳️'),
         'HOA Voting'
       ),
       React.createElement(
         'div',
-        { 
-          style: { 
-            fontSize: '0.8rem', 
-            backgroundColor: 'var(--primary-color)', 
-            color: 'white',
-            padding: '3px 8px',
-            borderRadius: '10px'
-          } 
-        },
+        { className: 'votes-cast-badge' },
         `${votesReceived.length} votes cast`
       )
     ),

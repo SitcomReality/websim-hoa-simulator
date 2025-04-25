@@ -10,6 +10,31 @@
     margin: 0 auto;
 }
 
+.header-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.header-title-section {
+    display: flex;
+    align-items: center;
+}
+
+.version-badge {
+    margin-left: 15px;
+    padding: 3px 8px;
+    background: rgba(255,255,255,0.2);
+    border-radius: 15px;
+    font-size: 0.75rem;
+}
+
+.header-metrics-section {
+    display: flex;
+    gap: 20px;
+    align-items: center;
+}
+
 .header {
     background-color: var(--primary-color);
     background-image: linear-gradient(to right, #3a5a78, #4a6d8c);

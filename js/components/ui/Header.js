@@ -11,24 +11,16 @@ const Header = () => {
     { className: 'header' },
     React.createElement(
       'div',
-      { className: 'flex', style: { justifyContent: 'space-between', alignItems: 'center' } },
+      { className: 'header-container' },
       React.createElement(
         'div',
-        { style: { display: 'flex', alignItems: 'center' } },
+        { className: 'header-title-section' },
         React.createElement('h1', null, '🏡 HOA Simulator'),
-        React.createElement('div', {
-          style: {
-            marginLeft: '15px',
-            padding: '3px 8px',
-            background: 'rgba(255,255,255,0.2)',
-            borderRadius: '15px',
-            fontSize: '0.75rem'
-          }
-        }, 'v1.0')
+        React.createElement('div', { className: 'version-badge' }, 'v1.0')
       ),
       React.createElement(
         'div',
-        { className: 'flex', style: { gap: '20px', alignItems: 'center' } },
+        { className: 'header-metrics-section' },
         React.createElement(
           'div',
           { className: 'header-metric' },
@@ -100,3 +92,4 @@ const Header = () => {
 };
 
 export default Header;
+

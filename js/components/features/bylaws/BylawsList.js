@@ -7,40 +7,26 @@ const BylawsList = ({ bylaws }) => {
 
   return React.createElement(
     'div',
-    { className: "content-block", style: { marginTop: '10px' } },
+    { className: "content-block bylaw-list-container" },
     React.createElement(
       'div',
       {
-        className: "content-block-header",
-        style: { cursor: 'pointer' },
+        className: "content-block-header bylaw-header",
         onClick: () => setExpanded(!expanded)
       },
       React.createElement(
         'div',
-        { style: { display: 'flex', alignItems: 'center' } },
-        React.createElement('span', {
-          style: {
-            marginRight: '5px',
-            backgroundColor: 'var(--primary-color)',
-            color: 'white',
-            width: '24px',
-            height: '24px',
-            borderRadius: '50%',
-            display: 'inline-flex',
-            alignItems: 'center',
-            justifyContent: 'center',
-            fontSize: '0.8rem'
-          }
-        }, '§'),
+        { className: "bylaw-header-title" },
+        React.createElement('span', { className: "bylaw-icon" }, '§'),
         'Neighborhood Bylaws'
       ),
-      React.createElement('span', null, expanded ? '▲' : '▼')
+      React.createElement('span', { className: "expand-icon" }, expanded ? '▲' : '▼')
     ),
     expanded && React.createElement(
       'div',
-      { className: "content-block-body", style: { maxHeight: '300px', overflowY: 'auto', padding: '0' } },
+      { className: "content-block-body bylaw-list-body" },
       bylaws.length === 0
-        ? React.createElement('p', { style: { padding: '1rem' } }, 'No bylaws established yet.')
+        ? React.createElement('p', { className: "bylaw-empty-state" }, 'No bylaws established yet.')
         : bylaws.map((bylaw, index) =>
             React.createElement(BylawItem, {
               key: index,
@@ -53,5 +39,4 @@ const BylawsList = ({ bylaws }) => {
 };
 
 export default BylawsList;
-
 

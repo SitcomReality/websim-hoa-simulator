@@ -28,22 +28,14 @@ const SuggestionBox = () => {
 
   return React.createElement(
     'div',
-    { className: 'content-block', style: { marginTop: '10px' } },
+    { className: 'content-block suggestion-box' },
     React.createElement(
       'div',
       { className: 'content-block-header' },
       React.createElement(
         'div',
-        { style: { display: 'flex', alignItems: 'center' } },
-        React.createElement('span', {
-          style: {
-            marginRight: '8px',
-            display: 'inline-flex',
-            alignItems: 'center',
-            justifyContent: 'center',
-            fontSize: '1.1rem'
-          }
-        }, '📝'),
+        { className: 'suggestion-header-title' },
+        React.createElement('span', { className: 'suggestion-icon' }, '📝'),
         'Suggestion Box'
       )
     ),
@@ -55,17 +47,10 @@ const SuggestionBox = () => {
         { onSubmit: handleSubmit },
         React.createElement(
           'div',
-          { style: { marginBottom: '15px' } },
+          { className: 'suggestion-form-group' },
           React.createElement(
             'label',
-            {
-              htmlFor: 'suggestion',
-              style: {
-                display: 'block',
-                marginBottom: '8px',
-                fontWeight: '500'
-              }
-            },
+            { htmlFor: 'suggestion', className: 'suggestion-label' },
             'Your Suggestion:'
           ),
           React.createElement(
@@ -77,33 +62,16 @@ const SuggestionBox = () => {
               className: 'input',
               rows: 3,
               placeholder: 'Enter your suggestion or grievance...',
-              required: true,
-              style: { resize: 'vertical', minHeight: '80px' }
+              required: true
             }
           )
         ),
         React.createElement(
           'div',
-          {
-            style: {
-              marginBottom: '15px',
-              display: 'flex',
-              alignItems: 'center',
-              padding: '8px',
-              backgroundColor: 'var(--secondary-color)',
-              borderRadius: '5px'
-            }
-          },
+          { className: 'suggestion-influence-group' },
           React.createElement(
             'label',
-            {
-              htmlFor: 'influenceAmount',
-              style: {
-                marginRight: '10px',
-                fontWeight: '500',
-                flex: 1
-              }
-            },
+            { htmlFor: 'influenceAmount', className: 'suggestion-label' },
             'Influence Amount:'
           ),
           React.createElement(
@@ -115,70 +83,45 @@ const SuggestionBox = () => {
               max: gameState.playerInfluence,
               value: influenceAmount,
               onChange: (e) => setInfluenceAmount(parseInt(e.target.value, 10)),
-              style: { width: '60px' },
-              className: 'input'
+              className: 'input influence-input'
             }
           )
         ),
         React.createElement(
           'div',
-          {
-            style: {
-              marginBottom: '15px',
-              padding: '8px',
-              backgroundColor: 'var(--secondary-color)',
-              borderRadius: '5px'
-            }
-          },
+          { className: 'suggestion-anonymous-group' },
           React.createElement(
             'label',
-            {
-              style: {
-                display: 'flex',
-                alignItems: 'center',
-                cursor: 'pointer'
-              }
-            },
+            { className: 'anonymous-label' },
             React.createElement('input', {
               type: 'checkbox',
               checked: isAnonymous,
               onChange: (e) => setIsAnonymous(e.target.checked),
-              style: { marginRight: '10px' }
+              className: 'anonymous-checkbox'
             }),
             React.createElement(
               'span',
-              { style: { fontWeight: '500' } },
+              { className: 'anonymous-text' },
               'Submit Anonymously'
             )
           )
         ),
         React.createElement(
           'div',
-          { style: { display: 'flex', flexDirection: 'column', gap: '10px' } },
+          { className: 'suggestion-actions' },
           React.createElement(
             'button',
             {
               type: 'submit',
-              className: 'btn',
-              style: { backgroundColor: 'var(--accent-color)' },
+              className: 'btn suggestion-submit',
               disabled: gameState.playerInfluence < influenceAmount
             },
             'Submit Suggestion'
           ),
           React.createElement(
             'div',
-            {
-              style: {
-                fontSize: '0.85rem',
-                padding: '8px',
-                backgroundColor: 'rgba(52, 152, 219, 0.1)',
-                borderRadius: '5px',
-                display: 'flex',
-                alignItems: 'center',
-                color: 'var(--info-color)'
-              }
-            },
-            React.createElement('span', { style: { marginRight: '5px' } }, '✨'),
+            { className: 'influence-available' },
+            React.createElement('span', { className: 'influence-icon' }, '✨'),
             `Available Influence: ${gameState.playerInfluence}`
           )
         )
