@@ -356,6 +356,10 @@ textarea.input {
 .header-metric {
   display: flex;
   align-items: center;
+  padding: 8px 12px;
+  background: rgba(255,255,255,0.1);
+  border-radius: 8px;
+  margin-right: 10px;
 }
 
 .header-metric-icon {
@@ -383,6 +387,10 @@ textarea.input {
   margin-left: 18px;
   display: flex;
   align-items: center;
+  background: rgba(0,0,0,0.15);
+  padding: 5px 10px;
+  border-radius: 8px;
+  border: 1px solid rgba(255,255,255,0.15);
 }
 
 .dark-mode-label {

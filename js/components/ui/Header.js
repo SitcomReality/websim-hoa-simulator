@@ -65,26 +65,26 @@ const Header = () => {
             React.createElement('div', { className: 'header-metric-value' }, playerInfluence)
           )
         ),
-        // Dark mode toggle switch
+      ),
+      // Dark mode toggle moved outside the metrics section
+      React.createElement(
+        'div',
+        { className: 'dark-mode-toggle' },
         React.createElement(
-          'div',
-          { className: 'dark-mode-toggle' },
-          React.createElement(
-            'label',
-            {
-              htmlFor: "darkmode-toggle",
-              className: theme.dark ? 'dark-mode dark-mode-label' : 'light-mode dark-mode-label'
-            },
-            React.createElement('span', { className: 'dark-mode-icon' }, theme.dark ? '🌙' : '☀️'),
-            React.createElement('input', {
-              id: "darkmode-toggle",
-              type: "checkbox",
-              checked: theme.dark,
-              onChange: e => theme.setDark(e.target.checked),
-              className: 'dark-mode-checkbox'
-            }),
-            React.createElement('span', { className: 'dark-mode-text' }, 'Dark Mode')
-          )
+          'label',
+          {
+            htmlFor: "darkmode-toggle",
+            className: theme.dark ? 'dark-mode dark-mode-label' : 'light-mode dark-mode-label'
+          },
+          React.createElement('span', { className: 'dark-mode-icon' }, theme.dark ? '🌙' : '☀️'),
+          React.createElement('input', {
+            id: "darkmode-toggle",
+            type: "checkbox",
+            checked: theme.dark,
+            onChange: e => theme.setDark(e.target.checked),
+            className: 'dark-mode-checkbox'
+          }),
+          React.createElement('span', { className: 'dark-mode-text' }, 'Dark Mode')
         )
       )
     )
