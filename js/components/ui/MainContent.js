@@ -1,5 +1,4 @@
 import { useGameState } from '../../core/GameStateProvider.js';
-import StreetView from '../features/street/StreetView.js';
 import DebatePanel from '../features/debate/DebatePanel.js';
 import VotingPanel from '../features/voting/VotingPanel.js';
 import TurnPanel from '../features/turn/TurnPanel.js';
@@ -8,9 +7,7 @@ const MainContent = () => {
   const { gameState } = useGameState();
   const { currentPhase, homeowners, currentDebate, currentVoting, currentTurn } = gameState;
 
-  const children = [
-    React.createElement(StreetView, { houses: homeowners.map(h => h.house), key: 'street' })
-  ];
+  const children = [];
 
   if (currentPhase === 'DEBATE') {
     children.push(
@@ -39,7 +36,7 @@ const MainContent = () => {
     );
   }
 
-  return React.createElement('main', { className: 'main-content' }, ...children);
+  return React.createElement('div', { className: 'right-column' }, ...children);
 };
 
 export default MainContent;

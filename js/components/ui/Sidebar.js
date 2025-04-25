@@ -7,9 +7,10 @@ import BylawsList from '../features/bylaws/BylawsList.js';
 const Sidebar = () => {
   const { gameState } = useGameState();
 
+  // The wrapping element now serves as the left column
   return React.createElement(
-    'aside',
-    { className: 'sidebar flex flex-column' },
+    'div', 
+    { className: 'left-column' },
     React.createElement(HomeownersList, { homeowners: gameState.homeowners }),
     React.createElement(BylawsList, { bylaws: gameState.bylaws }),
     React.createElement(GossipFeed, { gossips: gameState.gossips }),

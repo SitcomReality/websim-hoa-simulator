@@ -8,6 +8,7 @@ import MainContent from './ui/MainContent.js';
 import Footer from './ui/Footer.js';
 import LoadingScreen from './ui/LoadingScreen.js';
 import GameSetup from './screens/GameSetup.js';
+import StreetView from './features/street/StreetView.js';
 
 const App = () => {
   const { gameState, initializeGame } = useGameState();
@@ -36,12 +37,23 @@ const App = () => {
     return React.createElement(GameSetup, {});
   }
 
+  const houses = gameState.homeowners.map(h => h.house);
+
   return React.createElement(
     'div',
     { className: 'app-container' },
     React.createElement(Header, {}),
-    React.createElement(Sidebar, {}),
-    React.createElement(MainContent, {}),
+    React.createElement(
+      'div',
+      { className: 'street-view-container' },
+      React.createElement(StreetView, { houses: houses })
+    ),
+    React.createElement(
+      'div',
+      { className: 'columns-container' },
+      React.createElement(Sidebar, {}),
+      React.createElement(MainContent, {})
+    ),
     React.createElement(Footer, {})
   );
 };

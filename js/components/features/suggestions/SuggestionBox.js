@@ -26,17 +26,20 @@ const SuggestionBox = () => {
     setIsAnonymous(false);
   };
 
+  // Changed outer div class from 'card' to 'content-block'
+  // Changed header div class from 'card-header' to 'content-block-header'
+  // Changed body div class from 'card-body' to 'content-block-body'
   return React.createElement(
     'div',
-    { className: 'card', style: { marginTop: '10px' } },
+    { className: 'content-block', style: { marginTop: '10px' } },
     React.createElement(
       'div',
-      { className: 'card-header' },
+      { className: 'content-block-header' },
       'Suggestion Box'
     ),
     React.createElement(
       'div',
-      { className: 'card-body' },
+      { className: 'content-block-body' },
       React.createElement(
         'form',
         { onSubmit: handleSubmit },

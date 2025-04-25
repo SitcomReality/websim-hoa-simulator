@@ -4,25 +4,28 @@ import DebateControls from './DebateControls.js';
 
 const DebatePanel = ({ debateMessages, currentSpeaker }) => {
   const { gameState } = useGameState();
-  
+
+  // Changed outer div class from 'debate-panel card' to 'debate-panel content-block'
+  // Changed header div class from 'card-header' to 'content-block-header'
+  // Changed body div class from 'card-body' to 'content-block-body'
   return React.createElement(
     'div',
-    { className: "debate-panel card" },
+    { className: "debate-panel content-block" },
     React.createElement(
       'div',
-      { className: "card-header" },
+      { className: "content-block-header" },
       'HOA Debate'
     ),
     React.createElement(
       'div',
-      { className: "card-body" },
+      { className: "content-block-body" },
       React.createElement(
         'div',
         { className: "debate-messages" },
-        debateMessages.length === 0 
+        debateMessages.length === 0
           ? React.createElement('p', null, 'The debate is about to begin...')
-          : debateMessages.map((message, index) => 
-              React.createElement(DebateMessage, { 
+          : debateMessages.map((message, index) =>
+              React.createElement(DebateMessage, {
                 key: index,
                 message: message,
                 homeowner: gameState.homeowners.find(h => h.id === message.homeownerId)
@@ -45,3 +48,4 @@ const DebatePanel = ({ debateMessages, currentSpeaker }) => {
 };
 
 export default DebatePanel;
+

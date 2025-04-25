@@ -3,10 +3,10 @@ import GossipItem from './GossipItem.js';
 const GossipFeed = ({ gossips }) => {
   return React.createElement(
     'div',
-    { className: 'card', style: { marginTop: '10px' } },
+    { className: 'gossip-feed-container', style: { marginTop: '10px' } },
     React.createElement(
       'div',
-      { className: 'card-header' },
+      { className: 'gossip-feed-header' },
       'Gossip Feed'
     ),
     React.createElement(

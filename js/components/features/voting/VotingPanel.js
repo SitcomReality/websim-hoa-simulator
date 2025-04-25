@@ -24,12 +24,16 @@ const VotingPanel = ({ votingOptions, votesReceived }) => {
     );
   }
 
+  // Changed outer div class from 'card' to 'content-block'
+  // Changed header div class from 'card-header' to 'content-block-header'
+  // Changed body div class from 'card-body' to 'content-block-body'
   return React.createElement(
     'div',
-    { className: 'card' },
-    React.createElement('div', { className: 'card-header' }, 'HOA Voting'),
-    React.createElement('div', { className: 'card-body' }, ...parts)
+    { className: 'content-block' },
+    React.createElement('div', { className: 'content-block-header' }, 'HOA Voting'),
+    React.createElement('div', { className: 'content-block-body' }, ...parts)
   );
 };
 
 export default VotingPanel;
+

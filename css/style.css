@@ -40,60 +40,67 @@ body {
 }
 
 .app-container {
-    display: grid;
-    grid-template-columns: 1fr 3fr;
-    grid-template-rows: auto 1fr auto;
-    gap: 1rem;
-    height: 100vh;
+    display: flex; 
+    flex-direction: column; 
+    min-height: 100vh;
     padding: 1rem;
+    gap: 1rem; 
 }
 
 .header {
-    grid-column: 1 / -1;
     background-color: var(--primary-color);
     color: white;
     padding: 1rem;
     border-radius: 5px;
     box-shadow: var(--shadow);
+    flex-shrink: 0; 
 }
 
-.sidebar {
+.columns-container {
+    display: flex;
+    gap: 1rem;
+    flex-grow: 1; 
+    overflow-y: auto; 
+}
+
+.left-column,
+.right-column {
+    flex: 1; 
     background-color: white;
     border-radius: 5px;
     padding: 1rem;
     box-shadow: var(--shadow);
-}
-
-.main-content {
-    background-color: white;
-    border-radius: 5px;
-    padding: 1rem;
-    box-shadow: var(--shadow);
+    overflow-y: auto;
 }
 
 .footer {
-    grid-column: 1 / -1;
     background-color: var(--primary-color);
     color: white;
     padding: 1rem;
     border-radius: 5px;
     box-shadow: var(--shadow);
     text-align: center;
+    flex-shrink: 0; 
 }
 
-/* Street View Styles */
+.street-view-container { 
+    background-color: #87CEEB; 
+    padding: 1rem;
+    border-radius: 5px;
+    margin-bottom: 1rem; 
+    box-shadow: var(--shadow);
+    flex-shrink: 0; 
+}
+
 .street-view {
     display: flex;
     flex-direction: row;
-    justify-content: space-between;
+    justify-content: space-between; 
     align-items: flex-end;
-    background-color: #87CEEB; /* Sky blue background */
-    padding: 1rem;
-    border-radius: 5px;
-    margin-bottom: 1rem;
-    overflow-x: auto;
-    min-height: 300px;
+    overflow-x: auto; 
+    min-height: 300px; 
     position: relative;
+    width: 100%; 
 }
 
 .street-view::after {
@@ -103,11 +110,10 @@ body {
     left: 0;
     right: 0;
     height: 50px;
-    background-color: #555; /* Road color */
+    background-color: #555; 
     z-index: 1;
 }
 
-/* House Style */
 .house-container {
     position: relative;
     z-index: 2;
@@ -117,12 +123,8 @@ body {
     align-items: center;
 }
 
-/* Debate Panel Styles */
 .debate-panel {
-    background-color: var(--secondary-color);
-    border-radius: 5px;
-    padding: 1rem;
-    margin-bottom: 1rem;
+    border-radius: 5px; 
 }
 
 .debate-message {
@@ -133,7 +135,20 @@ body {
     box-shadow: var(--shadow);
 }
 
-/* Gossip Feed Styles */
+.gossip-feed-container { 
+    background-color: white;
+    border-radius: 5px;
+    padding: 1rem;
+    box-shadow: var(--shadow);
+    margin-bottom: 1rem;
+}
+.gossip-feed-header { 
+     font-weight: bold;
+    font-size: 1.2rem;
+    margin-bottom: 0.5rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid var(--border-color);
+}
 .gossip-feed {
     max-height: 300px;
     overflow-y: auto;
@@ -147,7 +162,6 @@ body {
     border-bottom: 1px solid var(--border-color);
 }
 
-/* Buttons and Inputs */
 .btn {
     padding: 0.5rem 1rem;
     background-color: var(--primary-color);
@@ -178,16 +192,15 @@ body {
     margin-bottom: 0.5rem;
 }
 
-/* Cards and Panels */
-.card {
+.content-block { 
     background-color: white;
     border-radius: 5px;
     padding: 1rem;
     box-shadow: var(--shadow);
-    margin-bottom: 1rem;
+    margin-bottom: 1rem; 
 }
 
-.card-header {
+.content-block-header { 
     font-weight: bold;
     font-size: 1.2rem;
     margin-bottom: 0.5rem;
@@ -195,11 +208,10 @@ body {
     border-bottom: 1px solid var(--border-color);
 }
 
-.card-body {
+.content-block-body { 
     padding: 0.5rem 0;
 }
 
-/* Badge */
 .badge {
     display: inline-block;
     padding: 0.25rem 0.5rem;
@@ -227,4 +239,3 @@ body {
     background-color: var(--info-color);
     color: white;
 }
-
