@@ -6,33 +6,42 @@ import DebateControls from './DebateControls.js';
 const DebatePanel = ({ debateMessages, currentSpeaker }) => {
   const { gameState } = useGameState();
   
-  return (
-    <div className="debate-panel card">
-      <div className="card-header">HOA Debate</div>
-      <div className="card-body">
-        <div className="debate-messages">
-          {debateMessages.length === 0 ? (
-            <p>The debate is about to begin...</p>
-          ) : (
-            debateMessages.map((message, index) => (
-              <DebateMessage 
-                key={index}
-                message={message}
-                homeowner={gameState.homeowners.find(h => h.id === message.homeownerId)}
-              />
-            ))
-          )}
-        </div>
-        
-        {currentSpeaker && (
-          <div className="debate-current-speaker">
-            <p><strong>Current Speaker:</strong> {gameState.homeowners.find(h => h.id === currentSpeaker).name}</p>
-          </div>
-        )}
-        
-        <DebateControls />
-      </div>
-    </div>
+  return React.createElement(
+    'div',
+    { className: "debate-panel card" },
+    React.createElement(
+      'div',
+      { className: "card-header" },
+      'HOA Debate'
+    ),
+    React.createElement(
+      'div',
+      { className: "card-body" },
+      React.createElement(
+        'div',
+        { className: "debate-messages" },
+        debateMessages.length === 0 
+          ? React.createElement('p', null, 'The debate is about to begin...')
+          : debateMessages.map((message, index) => 
+              React.createElement(DebateMessage, { 
+                key: index,
+                message: message,
+                homeowner: gameState.homeowners.find(h => h.id === message.homeownerId)
+              })
+            )
+      ),
+      currentSpeaker && React.createElement(
+        'div',
+        { className: "debate-current-speaker" },
+        React.createElement(
+          'p',
+          null,
+          React.createElement('strong', null, 'Current Speaker:'),
+          ` ${gameState.homeowners.find(h => h.id === currentSpeaker).name}`
+        )
+      ),
+      React.createElement(DebateControls, null)
+    )
   );
 };
 

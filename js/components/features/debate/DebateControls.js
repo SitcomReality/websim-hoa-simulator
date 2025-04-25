@@ -11,37 +11,47 @@ const DebateControls = () => {
     supportArgument(currentDebate.currentSpeaker, influenceAmount);
   };
   
-  return (
-    <div className="debate-controls" style={{ marginTop: '15px', padding: '10px', backgroundColor: '#f5f5f5', borderRadius: '5px' }}>
-      <h4>Influence the Debate</h4>
-      <div style={{ display: 'flex', alignItems: 'center', marginTop: '10px' }}>
-        <label htmlFor="influenceAmount" style={{ marginRight: '10px' }}>
-          Influence Amount:
-        </label>
-        <input
-          type="number"
-          id="influenceAmount"
-          min="1"
-          max={playerInfluence}
-          value={influenceAmount}
-          onChange={(e) => setInfluenceAmount(parseInt(e.target.value, 10))}
-          style={{ width: '60px', marginRight: '10px' }}
-          className="input"
-        />
-        <button 
-          className="btn"
-          onClick={handleSupport}
-          disabled={!currentDebate.currentSpeaker || playerInfluence < influenceAmount}
-        >
-          Support Current Speaker
-        </button>
-      </div>
-      <div style={{ fontSize: '0.8rem', marginTop: '5px' }}>
-        Available Influence: {playerInfluence}
-      </div>
-    </div>
+  return React.createElement(
+    'div',
+    { className: "debate-controls", style: { marginTop: '15px', padding: '10px', backgroundColor: '#f5f5f5', borderRadius: '5px' } },
+    React.createElement('h4', null, 'Influence the Debate'),
+    React.createElement(
+      'div',
+      { style: { display: 'flex', alignItems: 'center', marginTop: '10px' } },
+      React.createElement(
+        'label',
+        { htmlFor: "influenceAmount", style: { marginRight: '10px' } },
+        'Influence Amount:'
+      ),
+      React.createElement(
+        'input',
+        {
+          type: "number",
+          id: "influenceAmount",
+          min: "1",
+          max: playerInfluence,
+          value: influenceAmount,
+          onChange: (e) => setInfluenceAmount(parseInt(e.target.value, 10)),
+          style: { width: '60px', marginRight: '10px' },
+          className: "input"
+        }
+      ),
+      React.createElement(
+        'button',
+        {
+          className: "btn",
+          onClick: handleSupport,
+          disabled: !currentDebate.currentSpeaker || playerInfluence < influenceAmount
+        },
+        'Support Current Speaker'
+      )
+    ),
+    React.createElement(
+      'div',
+      { style: { fontSize: '0.8rem', marginTop: '5px' } },
+      `Available Influence: ${playerInfluence}`
+    )
   );
 };
 
 export default DebateControls;
-
