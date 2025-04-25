@@ -1,4 +1,4 @@
-import React from 'react';
+import * as React from 'react';
 
 const YardItem = ({ type, x, y, color }) => {
   switch (type) {
