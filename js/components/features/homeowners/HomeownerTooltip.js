@@ -3,15 +3,64 @@
 
 import HomeownerCard from './HomeownerCard.js';
 
+// Utility to clamp value between min and max
+const clamp = (val, min, max) => Math.max(min, Math.min(max, val));
+
+const TOOLTIP_WIDTH = 330;   // Estimate of panel width (px)
+const TOOLTIP_HEIGHT = 260;  // Estimate of panel height (px, could grow)
+
 const HomeownerTooltip = ({ homeowner, position, onClose }) => {
-  // World position for tooltip: position { x, y } relative to window/document, or fallback to center
-  // We'll use absolute positioning via style.
+  // Compute the confining bounds based on window/document size
+  const [panelDims, setPanelDims] = React.useState({ width: TOOLTIP_WIDTH, height: TOOLTIP_HEIGHT });
+
+  // Ref for the panel, to measure its real size after render if needed
+  const panelRef = React.useRef();
+
+  // On initial mount, measure the panel's rendered dimensions (once)
+  React.useEffect(() => {
+    if (panelRef.current) {
+      const rect = panelRef.current.getBoundingClientRect();
+      setPanelDims({
+        width: rect.width,
+        height: rect.height
+      });
+    }
+  }, [homeowner]); // re-measure if different homeowner
+
+  // Calculate safe position for the tooltip panel to keep it on screen
+  let baseX = (position?.x ?? window.innerWidth / 2) + 12;
+  let baseY = (position?.y ?? window.innerHeight / 2) + 12;
+
+  // Boundaries so panel stays within viewport (with 16px margin)
+  const MARGIN = 16;
+  const windowWidth = window.innerWidth || document.documentElement.clientWidth;
+  const windowHeight = window.innerHeight || document.documentElement.clientHeight;
+  const width = panelDims.width;
+  const height = panelDims.height;
+
+  let safeX = baseX;
+  let safeY = baseY;
+
+  // Shift left if off right edge
+  if (safeX + width + MARGIN > windowWidth) {
+    safeX = windowWidth - width - MARGIN;
+  }
+  // Clamp to left bound
+  if (safeX < MARGIN) safeX = MARGIN;
+
+  // Shift up if off bottom edge
+  if (safeY + height + MARGIN > windowHeight) {
+    safeY = windowHeight - height - MARGIN;
+  }
+  // Clamp to top bound
+  if (safeY < MARGIN) safeY = MARGIN;
+
   const style = {
     position: 'fixed',
-    top: (position?.y ?? window.innerHeight / 2) + 12,
-    left: (position?.x ?? window.innerWidth / 2) + 12,
+    top: safeY,
+    left: safeX,
     zIndex: 50,
-    background: 'none',
+    background: 'none'
   };
 
   // Dismiss on outside click or escape key
@@ -20,10 +69,7 @@ const HomeownerTooltip = ({ homeowner, position, onClose }) => {
       if (e.key === 'Escape') onClose();
     };
     const handleClick = (e) => {
-      // If click is outside the tooltip, close it
-      if (e.target.closest('.homeowner-tooltip-panel') === null) {
-        onClose();
-      }
+      if (e.target.closest('.homeowner-tooltip-panel') === null) onClose();
     };
     window.addEventListener('keydown', handleKey);
     window.addEventListener('mousedown', handleClick);
@@ -33,7 +79,7 @@ const HomeownerTooltip = ({ homeowner, position, onClose }) => {
     };
   }, [onClose]);
 
-  // Render an "arrow" with SVG
+  // Render an "arrow" with SVG (styled for dark mode as needed)
   const Arrow = React.createElement(
     'svg',
     { width: 22, height: 13, style: { display: 'block', position: 'absolute', top: -12, left: 30 }, viewBox: '0 0 22 13' },
@@ -45,14 +91,15 @@ const HomeownerTooltip = ({ homeowner, position, onClose }) => {
 
   return React.createElement(
     'div',
-    { 
-      className: 'homeowner-tooltip-container', 
-      style: style
+    {
+      className: 'homeowner-tooltip-container',
+      style
     },
     React.createElement(
       'div',
-      { 
-        className: 'homeowner-tooltip-panel content-block'
+      {
+        className: 'homeowner-tooltip-panel content-block',
+        ref: panelRef
       },
       React.createElement(
         'button',
@@ -64,7 +111,7 @@ const HomeownerTooltip = ({ homeowner, position, onClose }) => {
         '×'
       ),
       React.createElement('div', { className: 'homeowner-tooltip-panel-arrow' }, Arrow),
-      React.createElement(HomeownerCard, { homeowner }),
+      React.createElement(HomeownerCard, { homeowner })
     )
   );
 };
