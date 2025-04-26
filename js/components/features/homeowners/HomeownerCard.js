@@ -49,3 +49,4 @@ const HomeownerCard = ({ homeowner }) => {
 };
 
 export default HomeownerCard;
+
