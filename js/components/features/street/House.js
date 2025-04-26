@@ -8,8 +8,9 @@ import HouseFence from './HouseFence.js';
 import HouseNatureStrip from './HouseNatureStrip.js';
 import HouseGutter from './HouseGutter.js';
 import HomeownerPortrait from '../homeowners/HomeownerPortrait.js';
+import React from 'react';
 
-const House = ({ house, position }) => {
+const House = ({ house, position, onShowHomeownerDetails }) => {
   const { gameState } = useGameState();
   const homeowner = gameState.homeowners.find(h => h.house.id === house.id) || {
     name: 'Unknown',
@@ -18,9 +19,25 @@ const House = ({ house, position }) => {
   };
   const isCurrentTurn = gameState.currentTurn?.homeowner?.id === homeowner.id;
 
+  // Wrap the whole house-container with a clickable div for the tooltip
+  const handleClick = (e) => {
+    // Find bounding rect for positioning
+    const rect = e.currentTarget.getBoundingClientRect();
+    // Place the tooltip near the mouse, but favor the right/below the house
+    const offsetX = rect.left + rect.width / 2;
+    const offsetY = rect.top + rect.height * 0.5;
+    if (onShowHomeownerDetails) onShowHomeownerDetails(homeowner, { x: offsetX, y: offsetY });
+  };
+
   return React.createElement(
     'div',
-    { className: "house-container" },
+    {
+      className: "house-container",
+      tabIndex: 0,
+      style: { cursor: 'pointer', userSelect: 'none' },
+      onClick: handleClick,
+      title: "Click for homeowner details"
+    },
     React.createElement(
       'div',
       { className: `house-label-container ${isCurrentTurn ? 'current-turn' : ''}` },
