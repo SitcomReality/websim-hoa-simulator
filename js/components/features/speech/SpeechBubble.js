@@ -2,25 +2,35 @@
 // No React import needed - use global React
 
 const SpeechBubble = ({ content, position, visible }) => {
-  // Return null if not visible or no content
-  if (!content || !visible) return null;
+  // Add debugging to help track issues
+  const hasContent = !!content;
+  const isVisible = !!visible;
+  
+  // Only render if we should be visible
+  if (!hasContent || !isVisible) {
+    return null;
+  }
 
-  // Use CSS classes for styling and visibility control
-  const bubbleClassName = `speech-bubble ${visible ? 'visible' : ''}`;
-
-  // Apply position dynamically via style prop
+  // Base styles that will always be applied
   const bubbleStyle = {
+    position: 'absolute',
+    maxWidth: '300px',
+    padding: '10px 15px',
+    borderRadius: '15px',
+    boxShadow: '0 2px 8px rgba(0,0,0,0.15)',
+    zIndex: 100,
+    // Add any explicit position provided
     ...position
   };
 
   return React.createElement(
     'div',
     {
-      className: bubbleClassName,
+      className: 'speech-bubble visible',
       style: bubbleStyle
     },
     React.createElement('div', { className: 'speech-bubble-content' }, content),
-    React.createElement('div', { className: 'speech-bubble-tail' }) // Tail styled purely by CSS
+    React.createElement('div', { className: 'speech-bubble-tail' })
   );
 };
 

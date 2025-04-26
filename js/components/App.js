@@ -83,6 +83,12 @@ const App = () => {
     setSpeechBubbleState(bubbleState);
   }, []);  // Empty dependency array means this function never changes
 
+  useEffect(() => {
+    if (speechBubbleState.content) {
+      console.log("Speech bubble state updated:", speechBubbleState);
+    }
+  }, [speechBubbleState]);
+
   if (isLoading) {
     return createElement(ThemeProvider, null, createElement(LoadingScreen, {}));
   }
@@ -107,7 +113,7 @@ const App = () => {
           onShowHomeownerDetails: handleShowHomeownerDetails,
           onUpdateSpeechBubble: handleUpdateSpeechBubble
         }),
-        // Render the speech bubble as a direct child of street-view-container
+        // Render the speech bubble with more explicit styles for visibility
         createElement(SpeechBubble, {
           content: speechBubbleState.content,
           position: speechBubbleState.position,

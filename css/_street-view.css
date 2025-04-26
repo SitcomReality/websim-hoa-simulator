@@ -264,20 +264,17 @@
     background-color: white;
     box-shadow: 0 2px 8px rgba(0,0,0,0.15);
     font-size: 0.85rem;
-    z-index: 5; /* Above houses */
-    color: #2c3e50; /* Default dark text */
+    z-index: 100; /* Above houses */
+    color: #2c3e50; /* Default dark text - keep dark even in dark mode */
     /* Animation */
     animation: speech-bubble-pop 0.3s ease-out;
-    /* Default position (will be overridden by JS) */
-    top: 10px;
-    left: 10px;
-    opacity: 0; /* Start hidden */
-    transition: opacity 0.2s ease-in-out, top 0.2s ease-in-out, left 0.2s ease-in-out;
+    transition: opacity 0.2s ease-in-out;
     pointer-events: none; /* Don't block clicks on houses */
 }
 
 .speech-bubble.visible {
-    opacity: 1;
+    opacity: 1 !important; /* Force visibility */
+    display: block !important; /* Force display */
 }
 
 .speech-bubble-tail {
@@ -287,15 +284,15 @@
     border-left: 8px solid transparent;
     border-right: 8px solid transparent;
     border-top: 10px solid white;
-    /* Position the tail at the bottom, slightly offset */
-    bottom: -9px; /* Overlap slightly */
-    left: 25px; /* Adjust as needed */
-    transform: translateX(-50%); /* Center the tail */
+    /* Position the tail at the bottom, centered */
+    bottom: -10px;
+    left: 50%;
+    transform: translateX(-50%);
 }
 
 [data-theme="dark"] .speech-bubble {
     background-color: #232843;
-    color: #2c3e50; /* Keep text dark in dark mode */
+    color: #e9e7ef; /* Light text in dark mode */
     box-shadow: 0 4px 12px rgba(0,0,0,0.25);
 }
 
@@ -304,9 +301,9 @@
 }
 
 @keyframes speech-bubble-pop {
-  0% { opacity: 0; transform: scale(0.8) translateY(10px); }
-  70% { opacity: 1; transform: scale(1.05) translateY(-2px); }
-  100% { opacity: 1; transform: scale(1) translateY(0); }
+  0% { opacity: 0; transform: scale(0.8) translateY(10px) translateX(-50%); }
+  70% { opacity: 1; transform: scale(1.05) translateY(-2px) translateX(-50%); }
+  100% { opacity: 1; transform: scale(1) translateY(0) translateX(-50%); }
 }
 /* --- End Speech Bubble Styles --- */
 

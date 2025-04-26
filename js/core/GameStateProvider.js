@@ -84,6 +84,8 @@ const GameStateProvider = ({ children }) => {
   // When current turn homeowner changes, determine their action
   useEffect(() => {
     if (gameState.currentPhase === 'CUSTOMIZATION' && gameState.currentTurn.homeowner && !gameState.currentTurn.action) {
+      console.log("Determining action for homeowner:", gameState.currentTurn.homeowner.name);
+      
       const action = determineHomeownerAction(
         gameState.currentTurn.homeowner, 
         gameState.bylaws, 
@@ -93,11 +95,13 @@ const GameStateProvider = ({ children }) => {
       // Generate a thought for the homeowner
       const generateAndSetThought = async () => {
         try {
+          console.log("Generating thought for action:", action?.type);
           const thought = await generateHomeownerThought(
             gameState.currentTurn.homeowner,
             action,
             gameState.bylaws
           );
+          console.log("Generated thought:", thought);
           
           // Update homeowner with their thought
           setGameState(prevState => {
