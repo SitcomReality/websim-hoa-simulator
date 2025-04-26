@@ -255,6 +255,13 @@ textarea.input {
 }
 
 /* Homeowner card styles */
+.homeowner-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 15px;
+}
+
 .homeowner-name {
   font-size: 1.1rem;
   color: var(--primary-color);
@@ -263,6 +270,12 @@ textarea.input {
 
 [data-theme="dark"] .homeowner-name {
   color: var(--accent-color);
+}
+
+.equity-container {
+  display: flex;
+  align-items: center;
+  margin-top: 5px;
 }
 
 .equity-label {
@@ -296,6 +309,10 @@ textarea.input {
   padding-top: 10px;
 }
 
+.special-abilities-section {
+  margin-top: 10px;
+}
+
 .special-abilities-title {
   font-size: 0.9rem;
   font-weight: bold;
@@ -305,6 +322,12 @@ textarea.input {
 
 [data-theme="dark"] .special-abilities-title {
   color: var(--accent-color);
+}
+
+.special-abilities-list {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
 }
 
 .special-ability {
