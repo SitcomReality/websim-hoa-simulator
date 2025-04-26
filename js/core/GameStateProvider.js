@@ -1,12 +1,14 @@
 // No React import needed - use global React
 // Destructure necessary hooks from global React
-const { createContext, useContext, useState, useCallback } = React;
+const { createContext, useContext, useState, useCallback, useEffect } = React;
 import { generateHomeowners } from './generators/HomeownerGenerator.js';
 import { generateBylaws } from './generators/BylawGenerator.js';
 import { simulateDebate } from './managers/DebateManager.js';
 import { processVoting } from './managers/VotingManager.js';
 import { simulateHouseCustomization } from './managers/HouseCustomizationManager.js';
 import { addGossip } from './managers/GossipManager.js';
+import { determineHomeownerAction } from './managers/HomeownerActionManager.js';
+import { applyHouseAction, updateGoalProgress } from './utils/HouseUpdateUtils.js';
 
 const GameStateContext = createContext(); // Use React.createContext
 
@@ -25,6 +27,7 @@ const GameStateProvider = ({ children }) => {
     currentTurn: {
       homeowner: null,
       number: 0,
+      action: null,
     },
     currentDebate: {
       topic: '',
@@ -70,13 +73,33 @@ const GameStateProvider = ({ children }) => {
       currentTurn: {
         homeowner: initialHomeowners[0],
         number: 1,
+        action: null,
       },
     }));
 
     return true;
   };
 
-  // New function to advance to the next homeowner's turn
+  // When current turn homeowner changes, determine their action
+  useEffect(() => {
+    if (gameState.currentPhase === 'CUSTOMIZATION' && gameState.currentTurn.homeowner && !gameState.currentTurn.action) {
+      const action = determineHomeownerAction(
+        gameState.currentTurn.homeowner, 
+        gameState.bylaws, 
+        gameState.homeowners
+      );
+      
+      setGameState(prevState => ({
+        ...prevState,
+        currentTurn: {
+          ...prevState.currentTurn,
+          action: action
+        }
+      }));
+    }
+  }, [gameState.currentPhase, gameState.currentTurn.homeowner?.id]);
+
+  // Apply house customization changes when advancing turn
   const advanceToNextTurn = useCallback(() => {
     setGameState(prevState => {
       // Only advance turn during CUSTOMIZATION phase
@@ -84,21 +107,72 @@ const GameStateProvider = ({ children }) => {
         return prevState;
       }
 
-      const { homeowners, currentTurn } = prevState;
+      const { homeowners, currentTurn, bylaws } = prevState;
+      const { homeowner, action } = currentTurn;
+      
+      if (!homeowner) {
+        return prevState; // Safety check
+      }
+      
+      // Apply the action to update the house (if not a SKIP action)
+      const updatedHomeowners = [...homeowners];
+      const homeownerIndex = updatedHomeowners.findIndex(h => h.id === homeowner.id);
+      
+      if (homeownerIndex !== -1 && action && action.type !== 'SKIP') {
+        // Update the house based on the action
+        const updatedHouse = applyHouseAction(homeowner.house, action);
+        
+        // Update the homeowner's goals progress
+        const updatedHomeowner = updateGoalProgress(
+          { ...homeowner, house: updatedHouse },
+          action,
+          updatedHomeowners
+        );
+        
+        // Replace the homeowner in the array
+        updatedHomeowners[homeownerIndex] = updatedHomeowner;
+      }
       
       // Find the index of the current homeowner
       const currentIndex = homeowners.findIndex(h => h.id === currentTurn.homeowner.id);
       
       // Get the next homeowner (or go back to the first if we're at the end)
       const nextIndex = (currentIndex + 1) % homeowners.length;
-      const nextHomeowner = homeowners[nextIndex];
+      const nextHomeowner = updatedHomeowners[nextIndex];
       
       // Determine if this completes a full rotation of turns
       const isLastHomeowner = nextIndex === 0;
       const nextTurnNumber = isLastHomeowner ? 1 : currentTurn.number + 1;
       
-      // Add gossip about the turn change
+      // Add gossip about the action and turn change
       const gossips = [...prevState.gossips];
+      
+      // Add gossip about the action if one was taken
+      if (action && action.type !== 'SKIP') {
+        gossips.push({
+          day: prevState.currentDay,
+          time: 'Customization',
+          content: action.description
+        });
+        
+        // Add gossip about bylaw violation if applicable
+        if (action.violatesBylaw) {
+          const violatedBylaw = bylaws.find(b => b.id === action.violatesBylaw);
+          gossips.push({
+            day: prevState.currentDay,
+            time: 'Violation',
+            content: `${homeowner.name} may have violated bylaw §${violatedBylaw?.text || 'unknown'}.`
+          });
+        }
+      } else if (action && action.type === 'SKIP') {
+        gossips.push({
+          day: prevState.currentDay,
+          time: 'Customization',
+          content: `${homeowner.name} decided not to make any changes today.`
+        });
+      }
+      
+      // Add gossip about the next homeowner's turn
       gossips.push({
         day: prevState.currentDay,
         time: 'Afternoon',
@@ -107,9 +181,11 @@ const GameStateProvider = ({ children }) => {
 
       return {
         ...prevState,
+        homeowners: updatedHomeowners,
         currentTurn: {
           homeowner: nextHomeowner,
-          number: nextTurnNumber
+          number: nextTurnNumber,
+          action: null, // Reset action for the next homeowner
         },
         gossips
       };
@@ -145,6 +221,44 @@ const GameStateProvider = ({ children }) => {
             }
           };
         case 'VOTING':
+          // Check for any homeowners who have completed all goals
+          const completedHomeowners = homeowners.filter(h => 
+            h.persistentGoals.every(g => g.completed) && 
+            h.flexibleGoals.every(g => g.completed)
+          );
+          
+          // Add completed homeowners to hall of fame
+          const updatedHallOfFame = [...prevState.hallOfFame];
+          const updatedHomeowners = [...homeowners];
+          
+          completedHomeowners.forEach(h => {
+            updatedHallOfFame.push({
+              id: h.id,
+              name: h.name,
+              portrait: h.portrait,
+              completedDay: currentDay
+            });
+            
+            // In a real implementation, would generate a new homeowner to replace them
+            // For now, just reset their goals
+            const index = updatedHomeowners.findIndex(homeowner => homeowner.id === h.id);
+            if (index !== -1) {
+              updatedHomeowners[index] = {
+                ...updatedHomeowners[index],
+                persistentGoals: updatedHomeowners[index].persistentGoals.map(g => ({
+                  ...g,
+                  completed: false,
+                  progress: 0
+                })),
+                flexibleGoals: updatedHomeowners[index].flexibleGoals.map(g => ({
+                  ...g,
+                  completed: false,
+                  progress: 0
+                }))
+              };
+            }
+          });
+          
           const nextDay = currentDay + 1;
           return {
             ...prevState,
@@ -152,11 +266,19 @@ const GameStateProvider = ({ children }) => {
             currentPhase: 'CUSTOMIZATION',
             playerInfluence: prevState.playerInfluence + 5,
             currentTurn: {
-              homeowner: homeowners[0],
+              homeowner: updatedHomeowners[0],
               number: 1,
+              action: null,
             },
+            homeowners: updatedHomeowners,
+            hallOfFame: updatedHallOfFame,
             gossips: [
               ...prevState.gossips,
+              ...(completedHomeowners.map(h => ({
+                day: currentDay,
+                time: 'Evening',
+                content: `${h.name} has completed all their goals and been added to the HOA Hall of Fame!`
+              }))),
               {
                 day: nextDay,
                 time: 'Morning',

@@ -1,3 +1,6 @@
+// This component is deprecated and replaced by HomeownerAction.js
+// Keeping it for now in case we need to reuse any of its code later
+
 import { useGameState } from '../../../core/GameStateProvider.js';
 
 const HomeownerHouseCustomization = ({ homeowner }) => {
@@ -28,4 +31,3 @@ const HomeownerHouseCustomization = ({ homeowner }) => {
 };
 
 export default HomeownerHouseCustomization;
-

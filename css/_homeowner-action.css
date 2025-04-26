@@ -1,0 +1,131 @@
+/* Styles for the homeowner action component */
+
+.homeowner-action {
+  background-color: var(--secondary-color);
+  border-radius: 10px;
+  padding: 15px;
+  margin-top: 15px;
+  box-shadow: var(--shadow);
+  transition: all 0.2s ease;
+}
+
+[data-theme="dark"] .homeowner-action {
+  background-color: #283347;
+}
+
+.homeowner-action-skip {
+  background-color: rgba(200, 200, 200, 0.2);
+  border: 1px dashed var(--border-color);
+}
+
+[data-theme="dark"] .homeowner-action-skip {
+  background-color: rgba(40, 40, 40, 0.2);
+  border: 1px dashed var(--border-color);
+}
+
+.homeowner-action-waiting {
+  font-style: italic;
+  color: #666;
+}
+
+[data-theme="dark"] .homeowner-action-waiting {
+  color: rgba(233, 231, 239, 0.7);
+}
+
+.action-title {
+  font-weight: bold;
+  display: flex;
+  align-items: center;
+  margin-bottom: 10px;
+  color: var(--primary-color);
+  font-size: 1.1rem;
+}
+
+[data-theme="dark"] .action-title {
+  color: var(--accent-color);
+}
+
+.action-icon {
+  margin-right: 10px;
+  font-size: 1.2rem;
+}
+
+.action-description {
+  margin-bottom: 15px;
+}
+
+.action-details {
+  background-color: rgba(255, 255, 255, 0.5);
+  padding: 10px;
+  border-radius: 5px;
+  margin-bottom: 15px;
+}
+
+[data-theme="dark"] .action-details {
+  background-color: rgba(0, 0, 0, 0.2);
+}
+
+.action-property {
+  font-weight: 500;
+  margin-bottom: 5px;
+}
+
+.action-changes {
+  padding-left: 10px;
+}
+
+.action-change-row {
+  display: flex;
+  align-items: center;
+  margin-bottom: 3px;
+}
+
+.action-label {
+  font-weight: 500;
+  margin-right: 5px;
+}
+
+.action-old-value {
+  text-decoration: line-through;
+  color: var(--danger-color);
+  margin-right: 5px;
+}
+
+.action-new-value {
+  color: var(--success-color);
+}
+
+.action-violation {
+  background-color: rgba(255, 193, 7, 0.2);
+  border-left: 3px solid var(--warning-color);
+  padding: 10px;
+  border-radius: 5px;
+  display: flex;
+  align-items: center;
+}
+
+.violation-icon {
+  margin-right: 8px;
+}
+
+.action-reason {
+  font-style: italic;
+  color: #666;
+  font-size: 0.9rem;
+}
+
+[data-theme="dark"] .action-reason {
+  color: rgba(233, 231, 239, 0.7);
+}
+
+.homeowner-action-modify {
+  border-left: 4px solid var(--primary-color);
+}
+
+.homeowner-action-add {
+  border-left: 4px solid var(--success-color);
+}
+
+.homeowner-action-remove {
+  border-left: 4px solid var(--danger-color);
+}
