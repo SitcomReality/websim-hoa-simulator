@@ -4,7 +4,7 @@ const { useState } = React;
 import { useGameState } from '../../../core/GameStateProvider.js';
 
 const DebateControls = () => {
-  const { gameState, supportArgument } = useGameState();
+  const { gameState, supportArgument, nextSpeaker } = useGameState();
   const [influenceAmount, setInfluenceAmount] = useState(1); 
   const { playerInfluence, currentDebate } = gameState;
 
@@ -51,6 +51,25 @@ const DebateControls = () => {
       'div',
       { className: "debate-influence-available" },
       `Available Influence: ${playerInfluence}`
+    ),
+    // Add a next speaker button for testing
+    React.createElement(
+      'div',
+      { className: "debate-controls-row", style: { marginTop: '15px' } },
+      React.createElement(
+        'button',
+        {
+          className: "btn btn-primary",
+          onClick: nextSpeaker,
+          style: { 
+            backgroundColor: 'var(--accent-color)',
+            width: '100%', 
+            padding: '10px',
+            marginTop: '10px'
+          }
+        },
+        '⏭️ Next Speaker (DEV)'
+      )
     )
   );
 };

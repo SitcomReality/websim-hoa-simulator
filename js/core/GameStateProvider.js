@@ -8,6 +8,7 @@ import { determineHomeownerAction } from './managers/HomeownerActionManager.js';
 import { generateHomeownerThought } from './managers/homeowner-actions/ThoughtGenerator.js';
 import { handleSupportArgument, handleInfluenceVote, handleSubmitSuggestion } from './managers/GameActionsManager.js';
 import { handleNextTurn, handleAdvancePhase } from './managers/PhaseManager.js';
+import { advanceToNextSpeaker } from './managers/DebateManager.js'; // Import the new function
 
 const GameStateContext = createContext(); // Use React.createContext
 
@@ -180,6 +181,11 @@ const GameStateProvider = ({ children }) => {
     setGameState(prevState => handleSubmitSuggestion(prevState, { content, influenceAmount, isAnonymous }));
   }, []); // Dependencies should include manager functions if they aren't stable
 
+  // New function to advance to the next speaker in the debate
+  const nextSpeaker = useCallback(() => {
+    setGameState(prevState => advanceToNextSpeaker(prevState));
+  }, []);
+
   const value = {
     gameState,
     initializeGame,
@@ -188,7 +194,8 @@ const GameStateProvider = ({ children }) => {
     advanceToNextTurn,
     supportArgument,
     influenceVote,
-    submitSuggestion
+    submitSuggestion,
+    nextSpeaker // Add the new function to the context
   };
 
   return React.createElement(
