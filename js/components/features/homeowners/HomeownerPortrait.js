@@ -1,15 +1,29 @@
 // Remove React import - rely on global React
-import { ensureLightColor } from '../../../core/utils/ColorUtils.js';
+import { ensureLightColor, hexToRgb, rgbToHex } from '../../../core/utils/ColorUtils.js';
+
+// Function to significantly darken a hex color, more than the default darkenColor
+const darkenMore = (hex, amount = 0.4) => {
+  const rgb = hexToRgb(hex);
+  if (!rgb) return hex;
+  const r = Math.max(0, Math.floor(rgb.r * amount));
+  const g = Math.max(0, Math.floor(rgb.g * amount));
+  const b = Math.max(0, Math.floor(rgb.b * amount));
+  return rgbToHex(r, g, b);
+};
 
 const HomeownerPortrait = ({ portrait, size = 40 }) => {
   if (!portrait) return null;
 
   const {
     skinColor, hairColor, hairStyle, eyeColor: originalEyeColor, eyeShape,
-    eyebrowStyle, eyebrowColor, noseShape, mouthShape, lipColor
+    eyebrowStyle, eyebrowColor, noseShape, mouthShape, lipColor: originalLipColor // Keep original for reference if needed
   } = portrait;
 
   const lightEyeColor = ensureLightColor(originalEyeColor, 0.75);
+
+  // Make lip color much darker for visibility
+  const darkLipColor = darkenMore(skinColor, 0.5);
+  const noseStrokeColor = '#333'; // Darker nose outline
 
   const viewBoxSize = 100;
 
@@ -117,20 +131,20 @@ const HomeownerPortrait = ({ portrait, size = 40 }) => {
   const noseY = 75;
   switch (noseShape) {
     case 'large-hook':
-      nose = React.createElement('path', { d: `M50,${noseY-5} Q45,${noseY+5} 50,${noseY+10} Q55,${noseY+5} 50,${noseY-5}`, fill: skinColor, stroke: '#555', strokeWidth: 0.5 });
+      nose = React.createElement('path', { d: `M50,${noseY-5} Q45,${noseY+5} 50,${noseY+10} Q55,${noseY+5} 50,${noseY-5}`, fill: skinColor, stroke: noseStrokeColor, strokeWidth: 0.8 });
       break;
     case 'medium-straight':
-      nose = React.createElement('path', { d: `M48,${noseY} L52,${noseY} L50,${noseY+8} Z`, fill: skinColor, stroke: '#555', strokeWidth: 0.5 });
+      nose = React.createElement('path', { d: `M48,${noseY} L52,${noseY} L50,${noseY+8} Z`, fill: skinColor, stroke: noseStrokeColor, strokeWidth: 0.8 });
       break;
     case 'button':
-       nose = React.createElement('circle', { cx: 50, cy: noseY + 4, r: 3, fill: skinColor, stroke: '#555', strokeWidth: 0.5 });
+       nose = React.createElement('circle', { cx: 50, cy: noseY + 4, r: 3, fill: skinColor, stroke: noseStrokeColor, strokeWidth: 0.8 });
        break;
     case 'none':
         nose = null;
         break;
     case 'small-round':
     default:
-      nose = React.createElement('path', { d: `M47,${noseY+2} Q50,${noseY+5} 53,${noseY+2}`, stroke: '#555', strokeWidth: 1, fill: "none" });
+      nose = React.createElement('path', { d: `M47,${noseY+2} Q50,${noseY+5} 53,${noseY+2}`, stroke: noseStrokeColor, strokeWidth: 1.5, fill: "none" });
       break;
   }
 
@@ -138,20 +152,20 @@ const HomeownerPortrait = ({ portrait, size = 40 }) => {
   const mouthY = 88;
   switch (mouthShape) {
     case 'medium-smile':
-      mouth = React.createElement('path', { d: `M35,${mouthY} Q50,${mouthY+7} 65,${mouthY}`, stroke: lipColor, strokeWidth: 2, fill: "none" });
+      mouth = React.createElement('path', { d: `M35,${mouthY} Q50,${mouthY+7} 65,${mouthY}`, stroke: darkLipColor, strokeWidth: 2, fill: "none" });
       break;
     case 'full-neutral':
-      mouth = React.createElement('ellipse', { cx: 50, cy: mouthY, rx: 12, ry: 4, fill: lipColor });
+      mouth = React.createElement('ellipse', { cx: 50, cy: mouthY, rx: 12, ry: 4, fill: darkLipColor });
       break;
     case 'smirk':
-       mouth = React.createElement('path', { d: `M38,${mouthY} Q45,${mouthY+3} 50,${mouthY+1} Q58,${mouthY} 62,${mouthY+2}`, stroke: lipColor, strokeWidth: 1.5, fill: "none" });
+       mouth = React.createElement('path', { d: `M38,${mouthY} Q45,${mouthY+3} 50,${mouthY+1} Q58,${mouthY} 62,${mouthY+2}`, stroke: darkLipColor, strokeWidth: 1.5, fill: "none" });
        break;
      case 'o-shape':
-       mouth = React.createElement('ellipse', { cx: 50, cy: mouthY + 2, rx: 5, ry: 7, fill: lipColor });
+       mouth = React.createElement('ellipse', { cx: 50, cy: mouthY + 2, rx: 5, ry: 7, fill: darkLipColor });
        break;
     case 'thin-line':
     default:
-      mouth = React.createElement('line', { x1: 38, y1: mouthY, x2: 62, y2: mouthY, stroke: lipColor, strokeWidth: 1.5 });
+      mouth = React.createElement('line', { x1: 38, y1: mouthY, x2: 62, y2: mouthY, stroke: darkLipColor, strokeWidth: 1.5 });
       break;
   }
 
@@ -173,4 +187,3 @@ const HomeownerPortrait = ({ portrait, size = 40 }) => {
 };
 
 export default HomeownerPortrait;
-
