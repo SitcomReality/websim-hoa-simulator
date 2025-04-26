@@ -1,7 +1,6 @@
 // Module: HomeownerTooltip.js
 // Purpose: Tooltip panel for showing homeowner details on house click
 
-import React from 'react';
 import HomeownerCard from './HomeownerCard.js';
 
 const HomeownerTooltip = ({ homeowner, position, onClose }) => {
