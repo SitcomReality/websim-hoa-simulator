@@ -9,6 +9,8 @@ import Footer from './ui/Footer.js';
 import LoadingScreen from './ui/LoadingScreen.js';
 import GameSetup from './screens/GameSetup.js';
 import StreetViewWithCloud from './features/street/StreetView.js';
+// Import the tooltip component
+import HomeownerTooltip from './features/homeowners/HomeownerTooltip.js';
 
 // Our own context for theme
 const ThemeContext = createContext();
@@ -39,6 +41,8 @@ const ThemeProvider = ({ children }) => {
 const App = () => {
   const { gameState, initializeGame } = useGameState();
   const [isLoading, setIsLoading] = useState(true); // useState comes from React global
+  // State for the tooltip
+  const [tooltipData, setTooltipData] = useState({ homeowner: null, position: null });
 
   useEffect(() => { // useEffect comes from React global
     const loadGame = async () => {
@@ -54,6 +58,16 @@ const App = () => {
 
     loadGame();
   }, []);
+
+  // Function to show the tooltip
+  const handleShowHomeownerDetails = (homeowner, position) => {
+    setTooltipData({ homeowner, position });
+  };
+
+  // Function to close the tooltip
+  const handleCloseTooltip = () => {
+    setTooltipData({ homeowner: null, position: null });
+  };
 
   if (isLoading) {
     return createElement(ThemeProvider, null, createElement(LoadingScreen, {}));
@@ -73,7 +87,8 @@ const App = () => {
       createElement(
         'div',
         { className: 'street-view-container' },
-        createElement(StreetViewWithCloud, { houses: houses })
+        // Pass the show details handler to the StreetView
+        createElement(StreetViewWithCloud, { houses: houses, onShowHomeownerDetails: handleShowHomeownerDetails })
       ),
       createElement(
         'div',
@@ -81,7 +96,13 @@ const App = () => {
         createElement(Sidebar, {}),
         createElement(MainContent, {})
       ),
-      createElement(Footer, {})
+      createElement(Footer, {}),
+      // Conditionally render the tooltip
+      tooltipData.homeowner && createElement(HomeownerTooltip, {
+        homeowner: tooltipData.homeowner,
+        position: tooltipData.position,
+        onClose: handleCloseTooltip
+      })
     )
   );
 };
