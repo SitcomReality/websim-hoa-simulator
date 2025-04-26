@@ -1,5 +1,4 @@
 import { useGameState } from '../../../core/GameStateProvider.js';
-import HomeownerHouseCustomization from './HomeownerHouseCustomization.js';
 import HomeownerPortrait from '../homeowners/HomeownerPortrait.js';
 import HomeownerAction from './HomeownerAction.js';
 
@@ -28,7 +27,7 @@ const TurnPanel = ({ currentHomeowner, turnNumber, totalTurns }) => {
           { className: "waiting-state" },
           React.createElement('div', { className: "waiting-icon" }, '⏳'),
           React.createElement('p', { className: "waiting-text" }, 'Waiting for the next homeowner to take their turn...'),
-          React.createElement('p', { className: "waiting-subtext" }, 
+          React.createElement('p', { className: "waiting-subtext" },
             'Homeowners take turns customizing their properties.'
           )
         )
@@ -40,7 +39,7 @@ const TurnPanel = ({ currentHomeowner, turnNumber, totalTurns }) => {
 
   return React.createElement(
     'div',
-    { className: "content-block" },
+    { className: "content-block turn-panel" }, 
     React.createElement(
       'div',
       { className: "content-block-header" },
@@ -61,45 +60,53 @@ const TurnPanel = ({ currentHomeowner, turnNumber, totalTurns }) => {
       { className: "content-block-body" },
       React.createElement(
         'div',
-        { className: "turn-header" },
-        // Use HomeownerPortrait in the turn avatar div
+        { className: "turn-panel-columns" },
         React.createElement(
-          'div', 
-          { className: "turn-avatar" }, 
-          currentHomeowner.portrait 
-            ? React.createElement(HomeownerPortrait, { portrait: currentHomeowner.portrait, size: 40 })
-            : '👤' // Fallback icon
+          'div',
+          { className: "turn-panel-column turn-panel-column-left" },
+          React.createElement(
+            'div',
+            { className: "turn-header" }, 
+            React.createElement(
+              'div',
+              { className: "turn-avatar" },
+              currentHomeowner.portrait
+                ? React.createElement(HomeownerPortrait, { portrait: currentHomeowner.portrait, size: 40 })
+                : '👤' 
+            ),
+            React.createElement(
+              'div',
+              null,
+              React.createElement('div', { className: "turn-title" },
+                `${currentHomeowner.name}'s Turn`
+              ),
+              React.createElement('div', { className: "turn-subtitle" },
+                'This homeowner is customizing their property according to their goals.'
+              )
+            )
+          )
         ),
         React.createElement(
           'div',
-          null,
-          React.createElement('div', { className: "turn-title" },
-            `${currentHomeowner.name}'s Turn`
-          ),
-          React.createElement('div', { className: "turn-subtitle" }, 
-            'This homeowner is customizing their property according to their goals.'
+          { className: "turn-panel-column turn-panel-column-right" },
+          React.createElement(
+            'div',
+            { className: "turn-section" }, 
+            React.createElement('h4', { className: "section-heading" },
+              React.createElement('span', { className: "section-heading-icon" }, '🔨'),
+              'Current Action:'
+            ),
+            React.createElement(HomeownerAction, { action: currentAction })
           )
         )
-      ),
+      ), 
 
-      // Replace HomeownerHouseCustomization with HomeownerAction
-      React.createElement(
-        'div',
-        { className: "turn-section" },
-        React.createElement('h4', { className: "section-heading" },
-          React.createElement('span', { className: "section-heading-icon" }, '🔨'),
-          'Current Action:'
-        ),
-        React.createElement(HomeownerAction, { action: currentAction })
-      ),
-      
-      // Add Next Turn button
       React.createElement(
         'div',
         { className: "turn-actions" },
         React.createElement(
           'button',
-          { 
+          {
             className: "btn btn-primary next-turn-btn",
             onClick: advanceToNextTurn,
             style: {

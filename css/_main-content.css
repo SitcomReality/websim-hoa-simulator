@@ -50,6 +50,10 @@
   align-items: center;
 }
 
+[data-theme="dark"] .current-speaker-badge {
+  color: #222; /* Dark text on light badge */
+}
+
 .current-speaker-name {
   margin-left: 3px;
 }
@@ -131,6 +135,11 @@
   border-radius: 10px;
 }
 
+[data-theme="dark"] .votes-cast-badge {
+  background-color: var(--accent-color);
+  color: #222; /* Dark text on light badge */
+}
+
 .voting-empty-state {
   padding: 2rem 1rem;
   text-align: center;
@@ -195,7 +204,59 @@
     color: var(--text-color);
 }
 
-/* Turn Panel */
+/* --- Turn Panel Styles --- */
+.turn-panel .content-block-body {
+  /* No specific styles needed here, handled by columns */
+}
+
+/* New two-column layout for turn panel */
+.turn-panel-columns {
+  display: flex;
+  gap: 1.5rem; /* Space between columns */
+}
+
+.turn-panel-column {
+  flex: 1; /* Each column takes equal space */
+  min-width: 0; /* Prevent flex items from overflowing */
+}
+
+.turn-panel-column-left {
+  /* Styles for the left column (header) */
+}
+
+.turn-panel-column-right {
+  /* Styles for the right column (action) */
+}
+
+/* Adjustments for components within the new layout */
+.turn-header {
+  /* Remove fixed background and padding, let the column handle it */
+  background-color: transparent;
+  padding: 0;
+  border-radius: 0;
+  margin-bottom: 0; /* No margin needed if it's in a column */
+  border: none; /* Remove border if it had one */
+  box-shadow: none; /* Remove shadow if it had one */
+}
+
+[data-theme="dark"] .turn-header {
+  background-color: transparent;
+}
+
+.turn-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background-color: transparent;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 12px;
+  font-size: 1.2rem;
+  overflow: hidden;
+}
+
 .turn-title {
   font-weight: bold;
   font-size: 1.1rem;
@@ -210,42 +271,8 @@
   color: rgba(233, 231, 239, 0.7);
 }
 
-.turn-header {
-  display: flex;
-  align-items: center;
-  background-color: var(--secondary-color);
-  padding: 0.8rem;
-  border-radius: 8px;
-  margin-bottom: 1rem;
-}
-
-[data-theme="dark"] .turn-header {
-  background-color: #283347;
-}
-
-.turn-avatar {
-  width: 40px;
-  height: 40px;
-  border-radius: 50%;
-  background-color: transparent; 
-  color: white; 
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  margin-right: 12px;
-  font-size: 1.2rem; 
-  overflow: hidden; 
-}
-
-.customization-preview {
-  margin-top: 15px;
-}
-
-.customization-preview-content {
-  padding: 10px;
-  background-color: var(--secondary-color);
-  border-radius: 5px;
-  color: var(--text-color);
+.turn-section {
+  /* No specific styles needed here for layout, just content */
 }
 
 .section-heading {
@@ -264,6 +291,12 @@
   margin-right: 5px;
 }
 
+/* Make homeowner action fit better in column */
+.homeowner-action {
+  margin-top: 0; /* Remove top margin */
+}
+
+/* Waiting state */
 .waiting-state {
   padding: 2rem 1rem;
   text-align: center;
@@ -308,19 +341,12 @@
 }
 
 [data-theme="dark"] .next-turn-btn {
-  color: #222;
+  color: #222; /* Dark text on accent button */
 }
 
-/* Turn Panel (uses .content-block styles) */
-/* Fix h4 color */
-[data-theme="dark"] .content-block h4[style*="color: var(--primary-color)"] {
+/* Turn Panel general fixes */
+[data-theme="dark"] .turn-panel h4[style*="color: var(--primary-color)"] {
     color: var(--accent-color) !important; /* Use accent for headers in dark mode */
-}
-
-/* Fix customization preview background and text */
-[data-theme="dark"] .customization-preview > div[style*="background-color: #f9f9f9"] {
-    background-color: #283347 !important; /* Match dark secondary */
-    color: var(--text-color) !important;
 }
 
 [data-theme="dark"] .turn-panel p[style*="color: #666"] {
@@ -329,11 +355,19 @@
 }
 
 /* Fix waiting state background */
-[data-theme="dark"] .content-block-body > div[style*="background-color: var(--secondary-color)"] {
+[data-theme="dark"] .turn-panel .content-block-body > div[style*="background-color: var(--secondary-color)"] {
     background-color: #283347 !important; /* Darker secondary */
 }
 
-[data-theme="dark"] .content-block-body > div[style*="color: #666"] {
+[data-theme="dark"] .turn-panel .content-block-body > div[style*="color: #666"] {
      /* Make subtle text lighter */
     color: rgba(233, 231, 239, 0.7) !important;
+}
+
+/* Responsive styles for turn panel */
+@media (max-width: 768px) {
+  .turn-panel-columns {
+    flex-direction: column; /* Stack columns on smaller screens */
+    gap: 1rem; /* Adjust gap for vertical stacking */
+  }
 }
