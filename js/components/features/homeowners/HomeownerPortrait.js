@@ -49,56 +49,79 @@ const HomeownerPortrait = ({ portrait, size = 40 }) => {
      case 'afro':
        hair = React.createElement('circle', { cx: 50, cy: 35, r: 30, fill: hairColor });
        break;
+     case 'mohawk':
+        hair = React.createElement('path', {
+            d: "M40,25 Q50,5 60,25 L55,40 Q50,30 45,40 Z",
+            fill: hairColor
+        });
+        break;
+     case 'bun':
+        hair = React.createElement(React.Fragment, null,
+            React.createElement('path', { d: "M20,30 Q50,20 80,30 L80,45 Q50,40 20,45 Z", fill: hairColor }), // Base hair
+            React.createElement('circle', { cx: 50, cy: 20, r: 10, fill: hairColor }) // Bun on top
+        );
+        break;
     case 'bald':
     default:
       hair = null;
       break;
   }
 
-  // Eyes
+  // Eyes - Increased size
   let eyeLeft, eyeRight;
-  const eyeY = 45;
+  const eyeY = 48; // Slightly lower
+  const eyeSizeFactor = 1.4; // Increase size
   switch (eyeShape) {
     case 'oval':
-      eyeLeft = React.createElement('ellipse', { cx: 35, cy: eyeY, rx: 5, ry: 7, fill: eyeColor });
-      eyeRight = React.createElement('ellipse', { cx: 65, cy: eyeY, rx: 5, ry: 7, fill: eyeColor });
+      eyeLeft = React.createElement('ellipse', { cx: 35, cy: eyeY, rx: 5 * eyeSizeFactor, ry: 7 * eyeSizeFactor, fill: eyeColor });
+      eyeRight = React.createElement('ellipse', { cx: 65, cy: eyeY, rx: 5 * eyeSizeFactor, ry: 7 * eyeSizeFactor, fill: eyeColor });
       break;
     case 'narrow':
-      eyeLeft = React.createElement('ellipse', { cx: 35, cy: eyeY, rx: 6, ry: 3, fill: eyeColor });
-      eyeRight = React.createElement('ellipse', { cx: 65, cy: eyeY, rx: 6, ry: 3, fill: eyeColor });
+      // Make narrow eyes taller to increase overall size while keeping shape
+      eyeLeft = React.createElement('ellipse', { cx: 35, cy: eyeY, rx: 6 * eyeSizeFactor, ry: 3 * eyeSizeFactor * 1.5, fill: eyeColor });
+      eyeRight = React.createElement('ellipse', { cx: 65, cy: eyeY, rx: 6 * eyeSizeFactor, ry: 3 * eyeSizeFactor * 1.5, fill: eyeColor });
       break;
     case 'round':
     default:
-      eyeLeft = React.createElement('circle', { cx: 35, cy: eyeY, r: 5, fill: eyeColor });
-      eyeRight = React.createElement('circle', { cx: 65, cy: eyeY, r: 5, fill: eyeColor });
+      eyeLeft = React.createElement('circle', { cx: 35, cy: eyeY, r: 5 * eyeSizeFactor, fill: eyeColor });
+      eyeRight = React.createElement('circle', { cx: 65, cy: eyeY, r: 5 * eyeSizeFactor, fill: eyeColor });
       break;
   }
-  const eyes = React.createElement(React.Fragment, null, eyeLeft, eyeRight);
+  // Add pupils for expressiveness
+   const pupilLeft = React.createElement('circle', { cx: 35, cy: eyeY + 1, r: 2 * eyeSizeFactor * 0.6, fill: '#000' });
+   const pupilRight = React.createElement('circle', { cx: 65, cy: eyeY + 1, r: 2 * eyeSizeFactor * 0.6, fill: '#000' });
 
-  // Eyebrows
+  const eyes = React.createElement(React.Fragment, null, eyeLeft, eyeRight, pupilLeft, pupilRight);
+
+
+  // Eyebrows - Adjusted position slightly for bigger eyes
   let eyebrowLeft, eyebrowRight;
-  const ebY = 35;
+  const ebY = 38; // Slightly lower
   const ebColor = eyebrowColor || hairColor; // Fallback to hair color
   switch (eyebrowStyle) {
     case 'thin':
-      eyebrowLeft = React.createElement('path', { d: "M28,35 Q35,32 42,35", stroke: ebColor, strokeWidth: 1.5, fill: "none" }); // Adjusted strokeWidth
-      eyebrowRight = React.createElement('path', { d: "M58,35 Q65,32 72,35", stroke: ebColor, strokeWidth: 1.5, fill: "none" }); // Adjusted strokeWidth
+      eyebrowLeft = React.createElement('path', { d: `M28,${ebY} Q35,${ebY-3} 42,${ebY}`, stroke: ebColor, strokeWidth: 1.5, fill: "none" }); // Adjusted strokeWidth
+      eyebrowRight = React.createElement('path', { d: `M58,${ebY} Q65,${ebY-3} 72,${ebY}`, stroke: ebColor, strokeWidth: 1.5, fill: "none" }); // Adjusted strokeWidth
       break;
     case 'thick':
-      eyebrowLeft = React.createElement('path', { d: "M27,36 Q35,31 43,36 Z", fill: ebColor });
-      eyebrowRight = React.createElement('path', { d: "M57,36 Q65,31 73,36 Z", fill: ebColor });
+      eyebrowLeft = React.createElement('path', { d: `M27,${ebY+1} Q35,${ebY-4} 43,${ebY+1} Z`, fill: ebColor });
+      eyebrowRight = React.createElement('path', { d: `M57,${ebY+1} Q65,${ebY-4} 73,${ebY+1} Z`, fill: ebColor });
       break;
+     case 'arched':
+       eyebrowLeft = React.createElement('path', { d: `M28,${ebY+2} Q35,${ebY-5} 42,${ebY+2}`, stroke: ebColor, strokeWidth: 2.5, fill: "none", strokeLinecap: "round" });
+       eyebrowRight = React.createElement('path', { d: `M58,${ebY+2} Q65,${ebY-5} 72,${ebY+2}`, stroke: ebColor, strokeWidth: 2.5, fill: "none", strokeLinecap: "round" });
+       break;
     case 'medium':
     default:
-      eyebrowLeft = React.createElement('path', { d: "M28,36 Q35,33 42,36", stroke: ebColor, strokeWidth: 2.5, fill: "none", strokeLinecap: "round" }); // Adjusted strokeWidth
-      eyebrowRight = React.createElement('path', { d: "M58,36 Q65,33 72,36", stroke: ebColor, strokeWidth: 2.5, fill: "none", strokeLinecap: "round" }); // Adjusted strokeWidth
+      eyebrowLeft = React.createElement('path', { d: `M28,${ebY+1} Q35,${ebY-2} 42,${ebY+1}`, stroke: ebColor, strokeWidth: 2.5, fill: "none", strokeLinecap: "round" }); // Adjusted strokeWidth
+      eyebrowRight = React.createElement('path', { d: `M58,${ebY+1} Q65,${ebY-2} 72,${ebY+1}`, stroke: ebColor, strokeWidth: 2.5, fill: "none", strokeLinecap: "round" }); // Adjusted strokeWidth
       break;
   }
   const eyebrows = React.createElement(React.Fragment, null, eyebrowLeft, eyebrowRight);
 
-  // Nose
+  // Nose - Adjusted position slightly
   let nose;
-  const noseY = 60;
+  const noseY = 62; // Slightly lower
   switch (noseShape) {
     case 'large-hook':
       nose = React.createElement('path', { d: `M50,${noseY-5} Q45,${noseY+5} 50,${noseY+10} Q55,${noseY+5} 50,${noseY-5}`, fill: skinColor, stroke: '#555', strokeWidth: 0.5 }); // Adjusted strokeWidth
@@ -106,15 +129,21 @@ const HomeownerPortrait = ({ portrait, size = 40 }) => {
     case 'medium-straight':
       nose = React.createElement('path', { d: `M48,${noseY} L52,${noseY} L50,${noseY+8} Z`, fill: skinColor, stroke: '#555', strokeWidth: 0.5 }); // Adjusted strokeWidth
       break;
+    case 'button':
+       nose = React.createElement('circle', { cx: 50, cy: noseY + 4, r: 3, fill: skinColor, stroke: '#555', strokeWidth: 0.5 });
+       break;
+    case 'none':
+        nose = null;
+        break;
     case 'small-round':
     default:
       nose = React.createElement('path', { d: `M47,${noseY+2} Q50,${noseY+5} 53,${noseY+2}`, stroke: '#555', strokeWidth: 1, fill: "none" }); // Adjusted strokeWidth
       break;
   }
 
-  // Mouth
+  // Mouth - Adjusted position slightly
   let mouth;
-  const mouthY = 75;
+  const mouthY = 78; // Slightly lower
   switch (mouthShape) {
     case 'medium-smile':
       mouth = React.createElement('path', { d: `M35,${mouthY} Q50,${mouthY+7} 65,${mouthY}`, stroke: lipColor, strokeWidth: 2, fill: "none" }); // Adjusted strokeWidth
@@ -122,6 +151,12 @@ const HomeownerPortrait = ({ portrait, size = 40 }) => {
     case 'full-neutral':
       mouth = React.createElement('ellipse', { cx: 50, cy: mouthY, rx: 12, ry: 4, fill: lipColor });
       break;
+    case 'smirk':
+       mouth = React.createElement('path', { d: `M38,${mouthY} Q45,${mouthY+3} 50,${mouthY+1} Q58,${mouthY} 62,${mouthY+2}`, stroke: lipColor, strokeWidth: 1.5, fill: "none" });
+       break;
+     case 'o-shape':
+       mouth = React.createElement('ellipse', { cx: 50, cy: mouthY + 2, rx: 5, ry: 7, fill: lipColor });
+       break;
     case 'thin-line':
     default:
       mouth = React.createElement('line', { x1: 38, y1: mouthY, x2: 62, y2: mouthY, stroke: lipColor, strokeWidth: 1.5 }); // Adjusted strokeWidth
@@ -138,9 +173,11 @@ const HomeownerPortrait = ({ portrait, size = 40 }) => {
     },
     // Remove the wrapping <g> with transform
     head,
-    hair, // Render hair under features
+    // Render hair above face features, but below eyebrows sometimes looks better
+    eyebrows, // Render eyebrows over hair
+    hair,
     eyes,
-    eyebrows,
+    // eyebrows, // Render eyebrows under hair if preferred
     nose,
     mouth
   );
