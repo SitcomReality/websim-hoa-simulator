@@ -1,11 +1,14 @@
-// No React import needed - use global React
 const { useState, useEffect, useRef, createRef } = React; // Import necessary hooks
 import { useGameState } from '../../../core/GameStateProvider.js'; // Import GameState hook
 import House from './House.js';
 
+const BUBBLE_MAX_WIDTH = 300; // Sync with CSS max-width
+const CONTAINER_PADDING = 10; // Margin from container edges
+
 const StreetView = ({ houses, onShowHomeownerDetails, onUpdateSpeechBubble }) => {
   const { gameState } = useGameState(); // Access game state
   const [debugMessage, setDebugMessage] = useState('StreetView Initialized'); // For debugging
+  const containerRef = useRef(null); // Ref for the street view container
 
   // Create refs for each house label
   const houseLabelRefs = useRef([]);
@@ -18,20 +21,13 @@ const StreetView = ({ houses, onShowHomeownerDetails, onUpdateSpeechBubble }) =>
 
   // Effect to update speech bubble based on current turn
   useEffect(() => {
-    // console.log("StreetView: useEffect triggered. Checking for thought..."); // Log 1: Effect start
-    // Get the homeowner object directly from currentTurn
     const currentHomeowner = gameState.currentTurn?.homeowner;
-    // Get the thought from this object
     const currentThought = currentHomeowner?.currentThought;
 
-    // For debugging
     const debugMsg = `SV useEffect: Homeowner: ${currentHomeowner?.name || 'none'}, Thought: ${currentThought || 'none'}`;
-    // console.log(debugMsg); // Log 2: Current state
     setDebugMessage(debugMsg);
 
-    // If no homeowner or no thought, hide the bubble
-    if (!currentHomeowner || !currentThought) {
-      // console.log("StreetView: No current thought or homeowner. Hiding bubble."); // Log 3a: Hiding bubble
+    if (!currentHomeowner || !currentThought || !containerRef.current) {
       onUpdateSpeechBubble({
         content: null,
         visible: false,
@@ -40,13 +36,10 @@ const StreetView = ({ houses, onShowHomeownerDetails, onUpdateSpeechBubble }) =>
       return;
     }
 
-    // Find the index of the current homeowner in the *houses* prop array to find the correct ref
-    // We use `houses` prop here because the refs array is tied to it.
     const homeownerIndex = houses.findIndex(h => h.id === currentHomeowner.house.id);
 
-    // Ensure we have a valid index and ref
     if (homeownerIndex < 0 || !houseLabelRefs.current[homeownerIndex]?.current) {
-      console.warn("StreetView: Invalid homeowner index or missing ref. Index:", homeownerIndex, "Ref available:", !!houseLabelRefs.current[homeownerIndex]?.current); // Log 3b: Missing ref
+      console.warn("StreetView: Invalid homeowner index or missing ref. Index:", homeownerIndex, "Ref available:", !!houseLabelRefs.current[homeownerIndex]?.current);
       onUpdateSpeechBubble({
         content: null,
         visible: false,
@@ -55,49 +48,55 @@ const StreetView = ({ houses, onShowHomeownerDetails, onUpdateSpeechBubble }) =>
       return;
     }
 
-    // Get the label element for positioning
     const labelElement = houseLabelRefs.current[homeownerIndex].current;
+    const containerElement = containerRef.current; // Use the ref
 
-    // Get container for relative positioning
-    const container = document.querySelector('.street-view-container');
-    if (!labelElement || !container) {
-      console.warn("StreetView: Missing elements for positioning.", { labelElement, container }); // Log 3c: Missing elements
+    if (!labelElement || !containerElement) {
+      console.warn("StreetView: Missing elements for positioning.", { labelElement, containerElement });
       return;
     }
 
-    // Get positions
     const labelRect = labelElement.getBoundingClientRect();
-    const containerRect = container.getBoundingClientRect();
+    const containerRect = containerElement.getBoundingClientRect();
 
-    // Position bubble above the label
-    // Ensure bubble doesn't go too high (off-screen)
-    const bubbleTopOffset = 10; // Space between label and bubble bottom
-    const bubbleTopRaw = labelRect.top - containerRect.top - bubbleTopOffset;
-    // Min top position (e.g., 10px from container top)
-    const minTop = 10;
-    const bubbleTop = Math.max(minTop, bubbleTopRaw);
+    // Calculate initial positions relative to the container
+    const bubbleTopOffset = 10;
+    const initialTop = labelRect.top - containerRect.top - bubbleTopOffset;
+    const initialLeft = labelRect.left - containerRect.left + (labelRect.width / 2);
 
-    const bubbleLeft = labelRect.left - containerRect.left + (labelRect.width / 2);
+    // Adjust top position to prevent going off-screen
+    const minTop = CONTAINER_PADDING;
+    let finalTop = Math.max(minTop, initialTop);
 
+    // Adjust left position to stay within container bounds
+    const bubbleHalfWidth = BUBBLE_MAX_WIDTH / 2;
+    const minLeft = bubbleHalfWidth + CONTAINER_PADDING;
+    const maxLeft = containerRect.width - bubbleHalfWidth - CONTAINER_PADDING;
+
+    let finalLeft = initialLeft;
+    if (initialLeft < minLeft) {
+        finalLeft = minLeft;
+    } else if (initialLeft > maxLeft) {
+        finalLeft = maxLeft;
+    }
+
+    // Ensure the bubble is centered via transform, regardless of edge clamping
     const bubbleState = {
       content: currentThought,
       visible: true,
       position: {
-        top: `${bubbleTop}px`,
-        left: `${bubbleLeft}px`,
+        top: `${finalTop}px`,
+        left: `${finalLeft}px`,
         // Use translate to center horizontally *and* position above the anchor point
         transform: 'translate(-50%, -100%)',
-        maxWidth: '300px', // Allow wider bubbles
-        zIndex: 100, // Ensure it's above other elements
+        maxWidth: `${BUBBLE_MAX_WIDTH}px`, // Ensure CSS and JS values match
+        zIndex: 100,
       }
     };
 
-    // console.log("StreetView: Calculated bubble state. Calling onUpdateSpeechBubble:", bubbleState); // Log 4: Calling callback
-    // Update bubble state
     onUpdateSpeechBubble(bubbleState);
 
   }, [
-    // Depend specifically on the ID and the thought content from currentTurn.homeowner
     gameState.currentTurn?.homeowner?.id,
     gameState.currentTurn?.homeowner?.currentThought,
     onUpdateSpeechBubble,
@@ -105,9 +104,9 @@ const StreetView = ({ houses, onShowHomeownerDetails, onUpdateSpeechBubble }) =>
   ]);
 
   return React.createElement(
+    // Add ref to the container div
     'div',
-    { className: "street-view" },
-    // Only render houses here
+    { className: "street-view", ref: containerRef },
     houses.map((house, index) =>
       React.createElement(House, {
         key: house.id,

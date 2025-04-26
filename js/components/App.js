@@ -80,9 +80,8 @@ const App = () => {
 
   // Callback for StreetView to update the bubble state in App
   const handleUpdateSpeechBubble = useCallback((bubbleState) => {
-    // Add log to confirm this is being called
-    // console.log("App: handleUpdateSpeechBubble called with:", bubbleState);
-    setSpeechBubbleState(bubbleState);
+    // Use functional update to avoid stale state issues if updates happen quickly
+    setSpeechBubbleState(prevState => ({ ...prevState, ...bubbleState }));
   }, []); // Empty dependency array means this function is stable
 
   // Add a log to see when speechBubbleState changes in App
@@ -110,16 +109,15 @@ const App = () => {
     null,
     createElement('div', { className: 'app-container' },
       createElement(Header, {}),
+      // street-view-container now rendered here, containing StreetViewComponent and SpeechBubble
       createElement(
         'div',
         { className: 'street-view-container' },
-        // Pass the speech bubble state updater to StreetView
-        createElement(StreetViewComponent, { 
-          houses: houses, 
+        createElement(StreetViewComponent, {
+          houses: houses,
           onShowHomeownerDetails: handleShowHomeownerDetails,
           onUpdateSpeechBubble: handleUpdateSpeechBubble
         }),
-        // Render the speech bubble with more explicit styles for visibility
         createElement(SpeechBubble, {
           content: speechBubbleState.content,
           position: speechBubbleState.position,
