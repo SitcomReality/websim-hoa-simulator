@@ -5,12 +5,14 @@
     background-image: linear-gradient(to bottom, #87CEEB, #b3d9ff);
     padding: 1.5rem 1rem 1rem;
     border-radius: 10px;
-    margin-bottom: 1rem; 
+    margin-bottom: 1rem;
     box-shadow: var(--shadow);
-    flex-shrink: 0; 
+    flex-shrink: 0;
     border: 1px solid var(--border-color);
     position: relative;
-    overflow: hidden; 
+    overflow: hidden;
+    /* Need position relative for absolute positioning of speech bubbles */
+    position: relative;
 }
 
 /* NIGHT: dark sky for dark mode: aurora blues, deep blues/purples */
@@ -23,14 +25,14 @@
 .street-view-container .animated-cloud {
     position: absolute;
     top: 2%;
-    left: 65%; 
+    left: 65%;
     width: 120px;
     height: 48px;
     z-index: 2; /* Cloud above sun/moon */
     pointer-events: none;
     opacity: 0.90;
     filter: drop-shadow(0 3px 8px rgba(255,255,255,0.12));
-    animation: cloud-sway 90s linear infinite; 
+    animation: cloud-sway 90s linear infinite;
 }
 
 .animated-cloud .cloud-svg-shape {
@@ -41,7 +43,7 @@
 
 @keyframes cloud-sway {
     0% {
-        left: 110%; 
+        left: 110%;
         top: 2%;
     }
     50% {
@@ -77,26 +79,28 @@
 .street-view {
     display: flex;
     flex-direction: row;
-    justify-content: space-between; 
+    justify-content: space-between;
     align-items: flex-end;
-    overflow-x: auto; 
-    min-height: 300px; 
-    position: relative;
-    width: 100%; 
-    padding-bottom: 50px; 
+    overflow-x: auto;
+    min-height: 300px;
+    position: relative; /* Changed from relative to allow bubble positioning relative to street-view-container */
+    width: 100%;
+    padding-bottom: 50px;
+    /* Add some padding top to give space for speech bubbles */
+    padding-top: 60px;
 }
 
 /* Road */
-.street-view::after { 
+.street-view::after {
     content: "";
     position: absolute;
     bottom: 0;
     left: 0;
     right: 0;
     height: 50px;
-    background-color: var(--road-color); 
+    background-color: var(--road-color);
     background-image: linear-gradient(to bottom, #888, #666);
-    z-index: 3; 
+    z-index: 3;
 }
 [data-theme="dark"] .street-view::after {
     background-color: #212429;
@@ -106,15 +110,19 @@
 .house-container {
     position: relative;
     z-index: 4; /* Houses above cloud */
-    margin: 0 10px; 
+    margin: 0 10px;
     display: flex;
     flex-direction: column;
     align-items: center;
     transition: transform 0.2s ease-in-out;
+    /* Remove inline styles */
+    cursor: pointer;
+    user-select: none;
+    /* position: relative; Removed - no longer needed for speech bubble */
 }
 
 .house-container:hover {
-    transform: translateY(-5px); 
+    transform: translateY(-5px);
 }
 
 /* New styles for label with portrait */
@@ -247,9 +255,52 @@
   background: #d32f2f;
 }
 
-/* Speech bubble animation */
+/* --- Speech Bubble Styles --- */
 .speech-bubble {
-  animation: speech-bubble-pop 0.3s ease-out;
+    position: absolute; /* Position relative to street-view-container */
+    max-width: 300px; /* Allow wider bubbles */
+    padding: 10px 15px;
+    border-radius: 15px;
+    background-color: white;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+    font-size: 0.85rem;
+    z-index: 5; /* Above houses */
+    color: #2c3e50; /* Default dark text */
+    /* Animation */
+    animation: speech-bubble-pop 0.3s ease-out;
+    /* Default position (will be overridden by JS) */
+    top: 10px;
+    left: 10px;
+    opacity: 0; /* Start hidden */
+    transition: opacity 0.2s ease-in-out, top 0.2s ease-in-out, left 0.2s ease-in-out;
+    pointer-events: none; /* Don't block clicks on houses */
+}
+
+.speech-bubble.visible {
+    opacity: 1;
+}
+
+.speech-bubble-tail {
+    position: absolute;
+    width: 0;
+    height: 0;
+    border-left: 8px solid transparent;
+    border-right: 8px solid transparent;
+    border-top: 10px solid white;
+    /* Position the tail at the bottom, slightly offset */
+    bottom: -9px; /* Overlap slightly */
+    left: 25px; /* Adjust as needed */
+    transform: translateX(-50%); /* Center the tail */
+}
+
+[data-theme="dark"] .speech-bubble {
+    background-color: #232843;
+    color: #2c3e50; /* Keep text dark in dark mode */
+    box-shadow: 0 4px 12px rgba(0,0,0,0.25);
+}
+
+[data-theme="dark"] .speech-bubble-tail {
+    border-top-color: #232843;
 }
 
 @keyframes speech-bubble-pop {
@@ -257,6 +308,7 @@
   70% { opacity: 1; transform: scale(1.05) translateY(-2px); }
   100% { opacity: 1; transform: scale(1) translateY(0); }
 }
+/* --- End Speech Bubble Styles --- */
 
 @media (max-width: 800px) {
   .homeowner-tooltip-panel {

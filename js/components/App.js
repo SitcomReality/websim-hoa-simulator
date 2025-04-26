@@ -8,7 +8,8 @@ import MainContent from './ui/MainContent.js';
 import Footer from './ui/Footer.js';
 import LoadingScreen from './ui/LoadingScreen.js';
 import GameSetup from './screens/GameSetup.js';
-import StreetViewWithCloud from './features/street/StreetView.js';
+// Rename import to avoid conflict
+import StreetViewComponent from './features/street/StreetView.js';
 // Import the tooltip component
 import HomeownerTooltip from './features/homeowners/HomeownerTooltip.js';
 
@@ -87,8 +88,9 @@ const App = () => {
       createElement(
         'div',
         { className: 'street-view-container' },
-        // Pass the show details handler to the StreetView
-        createElement(StreetViewWithCloud, { houses: houses, onShowHomeownerDetails: handleShowHomeownerDetails })
+        // Pass the show details handler to the StreetViewComponent
+        // StreetViewComponent now handles speech bubbles internally
+        createElement(StreetViewComponent, { houses: houses, onShowHomeownerDetails: handleShowHomeownerDetails })
       ),
       createElement(
         'div',
