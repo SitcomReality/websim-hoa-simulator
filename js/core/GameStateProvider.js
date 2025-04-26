@@ -76,6 +76,46 @@ const GameStateProvider = ({ children }) => {
     return true;
   };
 
+  // New function to advance to the next homeowner's turn
+  const advanceToNextTurn = useCallback(() => {
+    setGameState(prevState => {
+      // Only advance turn during CUSTOMIZATION phase
+      if (prevState.currentPhase !== 'CUSTOMIZATION') {
+        return prevState;
+      }
+
+      const { homeowners, currentTurn } = prevState;
+      
+      // Find the index of the current homeowner
+      const currentIndex = homeowners.findIndex(h => h.id === currentTurn.homeowner.id);
+      
+      // Get the next homeowner (or go back to the first if we're at the end)
+      const nextIndex = (currentIndex + 1) % homeowners.length;
+      const nextHomeowner = homeowners[nextIndex];
+      
+      // Determine if this completes a full rotation of turns
+      const isLastHomeowner = nextIndex === 0;
+      const nextTurnNumber = isLastHomeowner ? 1 : currentTurn.number + 1;
+      
+      // Add gossip about the turn change
+      const gossips = [...prevState.gossips];
+      gossips.push({
+        day: prevState.currentDay,
+        time: 'Afternoon',
+        content: `${nextHomeowner.name}'s turn to customize their property.`
+      });
+
+      return {
+        ...prevState,
+        currentTurn: {
+          homeowner: nextHomeowner,
+          number: nextTurnNumber
+        },
+        gossips
+      };
+    });
+  }, []);
+
   const advancePhase = useCallback(async () => { // Use React.useCallback
     setGameState(prevState => {
       const { currentPhase, currentDay, homeowners } = prevState;
@@ -234,6 +274,7 @@ const GameStateProvider = ({ children }) => {
     initializeGame,
     startGame,
     advancePhase,
+    advanceToNextTurn, // Add the new function to the context value
     supportArgument,
     influenceVote,
     submitSuggestion

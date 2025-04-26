@@ -3,7 +3,7 @@ import HomeownerGoals from '../homeowners/HomeownerGoals.js';
 import HomeownerHouseCustomization from './HomeownerHouseCustomization.js';
 
 const TurnPanel = ({ currentHomeowner, turnNumber, totalTurns }) => {
-  const { gameState } = useGameState();
+  const { gameState, advanceToNextTurn } = useGameState();
 
   if (!currentHomeowner) {
     return React.createElement(
@@ -90,10 +90,29 @@ const TurnPanel = ({ currentHomeowner, turnNumber, totalTurns }) => {
           'Customization Preview:'
         ),
         React.createElement(HomeownerHouseCustomization, { homeowner: currentHomeowner })
+      ),
+      
+      // Add Next Turn button
+      React.createElement(
+        'div',
+        { className: "turn-actions" },
+        React.createElement(
+          'button',
+          { 
+            className: "btn btn-primary next-turn-btn",
+            onClick: advanceToNextTurn,
+            style: {
+              marginTop: '20px',
+              backgroundColor: 'var(--accent-color)',
+              width: '100%',
+              padding: '10px'
+            }
+          },
+          '⏭️ Next Turn (DEV)'
+        )
       )
     )
   );
 };
 
 export default TurnPanel;
-
