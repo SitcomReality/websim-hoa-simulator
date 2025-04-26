@@ -12,6 +12,8 @@ import GameSetup from './screens/GameSetup.js';
 import StreetViewComponent from './features/street/StreetView.js';
 // Import the tooltip component
 import HomeownerTooltip from './features/homeowners/HomeownerTooltip.js';
+// Import speech bubble component
+import SpeechBubble from './features/speech/SpeechBubble.js';
 
 // Our own context for theme
 const ThemeContext = createContext();
@@ -44,8 +46,14 @@ const App = () => {
   const [isLoading, setIsLoading] = useState(true); // useState comes from React global
   // State for the tooltip
   const [tooltipData, setTooltipData] = useState({ homeowner: null, position: null });
+  // State for speech bubble
+  const [speechBubbleState, setSpeechBubbleState] = useState({
+    content: null,
+    visible: false,
+    position: { top: 0, left: 0 },
+  });
 
-  useEffect(() => { // useEffect comes from React global
+  useEffect(() => {
     const loadGame = async () => {
       setIsLoading(true);
       try {
@@ -60,6 +68,25 @@ const App = () => {
     loadGame();
   }, []);
 
+  // Update speech bubble state based on current homeowner's thought
+  useEffect(() => {
+    const currentTurnHomeowner = gameState.currentTurn?.homeowner;
+    const thought = currentTurnHomeowner?.currentThought;
+    
+    if (currentTurnHomeowner && thought) {
+      // This will be updated by StreetView component
+      setSpeechBubbleState(prevState => ({
+        ...prevState,
+        content: thought,
+      }));
+    } else {
+      setSpeechBubbleState(prevState => ({
+        ...prevState,
+        visible: false,
+      }));
+    }
+  }, [gameState.currentTurn?.homeowner?.id, gameState.currentTurn?.homeowner?.currentThought]);
+
   // Function to show the tooltip
   const handleShowHomeownerDetails = (homeowner, position) => {
     setTooltipData({ homeowner, position });
@@ -68,6 +95,11 @@ const App = () => {
   // Function to close the tooltip
   const handleCloseTooltip = () => {
     setTooltipData({ homeowner: null, position: null });
+  };
+
+  // Function to update speech bubble position
+  const handleUpdateSpeechBubble = (bubbleState) => {
+    setSpeechBubbleState(bubbleState);
   };
 
   if (isLoading) {
@@ -88,9 +120,18 @@ const App = () => {
       createElement(
         'div',
         { className: 'street-view-container' },
-        // Pass the show details handler to the StreetViewComponent
-        // StreetViewComponent now handles speech bubbles internally
-        createElement(StreetViewComponent, { houses: houses, onShowHomeownerDetails: handleShowHomeownerDetails })
+        // Pass the speech bubble state updater to StreetView
+        createElement(StreetViewComponent, { 
+          houses: houses, 
+          onShowHomeownerDetails: handleShowHomeownerDetails,
+          onUpdateSpeechBubble: handleUpdateSpeechBubble
+        }),
+        // Render the speech bubble as a direct child of street-view-container
+        createElement(SpeechBubble, {
+          content: speechBubbleState.content,
+          position: speechBubbleState.position,
+          visible: speechBubbleState.visible
+        })
       ),
       createElement(
         'div',
