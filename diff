@@ -1,0 +1,406 @@
+--- a/js/components/features/street/StreetView.js
++++ b/js/components/features/street/StreetViewCore.js
+@@ -1,12 +1,10 @@
+-// No React import needed - use global React
++import React from 'react'; // Import React
+ import House from './House.js';
+-import HomeownerTooltip from '../homeowners/HomeownerTooltip.js';
+ 
+-const StreetView = ({ houses, onShowHomeownerDetails }) => {
++const StreetViewCore = ({ houses, onShowHomeownerDetails }) => {
+   return React.createElement(
+     'div',
+     { className: "street-view" },
+-    houses.map((house, index) =>
+-      React.createElement(House, { key: index, house: house, position: index, onShowHomeownerDetails })
+-    )
++    houses.map((house, index) => React.createElement(House, { key: house.id || index, house: house, position: index, onShowHomeownerDetails }))
+   );
+ };
++export default StreetViewCore;
+-export default StreetView;
+-
+
+--- a/js/components/features/street/House.js
++++ b/js/components/features/street/House.js
+@@ -1,4 +1,4 @@
+-// No React import needed - use global React
++import React from 'react'; // Import React
+ import { useGameState } from '../../../core/GameStateProvider.js';
+ import HouseRoof from './HouseRoof.js';
+ import HouseWalls from './HouseWalls.js';
+@@ -23,12 +23,19 @@
+   // Wrap the whole house-container with a clickable div for the tooltip
+   const handleClick = (e) => {
+     // Find bounding rect for positioning
+-    const rect = e.currentTarget.getBoundingClientRect();
+-    // Place the tooltip near the mouse, but favor the right/below the house
+-    const offsetX = rect.left + rect.width / 2;
+-    const offsetY = rect.top + rect.height * 0.5;
+-    if (onShowHomeownerDetails) onShowHomeownerDetails(homeowner, { x: offsetX, y: offsetY });
++    const houseElement = e.currentTarget;
++    const rect = houseElement.getBoundingClientRect();
++
++    // Calculate a position slightly below and centered relative to the house label
++    const labelElement = houseElement.querySelector('.house-label-container');
++    const labelRect = labelElement ? labelElement.getBoundingClientRect() : rect;
++
++    const position = {
++        x: labelRect.left + labelRect.width / 2, // Center horizontally
++        y: labelRect.bottom + 10 // Position below the label
++    };
++
++    if (onShowHomeownerDetails) onShowHomeownerDetails(homeowner, position);
+   };
+ 
+   return React.createElement(
+@@ -63,7 +70,7 @@
+         { className: 'house-label-text' },
+         React.createElement('strong', null, homeowner.name),
+-        React.createElement('div', { className: 'equity-text' }, `Equity: ${homeowner.equity}`)
++        React.createElement('div', { className: 'equity-text' }, `Equity: ${homeowner.equity}`)
+       )
+     ),
+     React.createElement(
+@@ -102,7 +109,7 @@
+   );
+ };
+-export default House;
++export default House;
+
+--- a/js/components/App.js
++++ b/js/components/App.js
+@@ -9,7 +9,7 @@
+ import Footer from './ui/Footer.js';
+ import LoadingScreen from './ui/LoadingScreen.js';
+ import GameSetup from './screens/GameSetup.js';
+-import StreetViewWithCloud from './features/street/StreetView.js';
++import StreetView from './features/street/StreetView.js'; // Updated import
+ 
+ // Our own context for theme
+ const ThemeContext = createContext();
+@@ -64,11 +64,7 @@
+     ThemeProvider,
+     null,
+     createElement('div', { className: 'app-container' },
+-      createElement(Header, {}),
+-      createElement(
+-        'div',
+-        { className: 'street-view-container' },
+-        createElement(StreetViewWithCloud, { houses: houses })
+-      ),
++      createElement(Header, {}), // Header remains
++      createElement(StreetView, { houses: houses }), // Use the new StreetView wrapper
+       createElement(
+         'div',
+         { className: 'columns-container' },
+@@ -94,7 +90,7 @@
+         'div',
+         { className: 'right-column' },
+         createElement(MainContent, {})
+       )
+-    )
++    )
+   );
+ };
+ export default App;
+
+--- a/js/components/features/homeowners/HomeownerTooltip.js
++++ b/js/components/features/homeowners/HomeownerTooltip.js
+@@ -1,5 +1,6 @@
+ // Module: HomeownerTooltip.js
+ // Purpose: Tooltip panel for showing homeowner details on house click
++import React from 'react'; // Import React
+ 
+ import HomeownerCard from './HomeownerCard.js';
+ 
+@@ -8,9 +9,10 @@
+   // World position for tooltip: position { x, y } relative to window/document, or fallback to center
+   // We'll use absolute positioning via style.
+   const style = {
+-    position: 'fixed',
+-    top: (position?.y ?? window.innerHeight / 2) + 12,
+-    left: (position?.x ?? window.innerWidth / 2) + 12,
++    position: 'fixed', // Use fixed to position relative to viewport
++    top: `${position?.y ?? window.innerHeight / 2}px`, // Use pixel values
++    left: `${position?.x ?? window.innerWidth / 2}px`, // Use pixel values
++    transform: 'translateX(-50%)', // Center the tooltip horizontally on the calculated 'x'
+     zIndex: 50,
+     background: 'none',
+   };
+@@ -36,16 +37,16 @@
+     };
+   }, [onClose]);
+ 
+-  // Render an "arrow" with SVG
++  // Render an "arrow" pointing upwards
+   const Arrow = React.createElement(
+     'svg',
+-    { width: 22, height: 13, style: { display: 'block', position: 'absolute', top: -12, left: 30 }, viewBox: '0 0 22 13' },
+-    React.createElement('polygon', { points: '10,0 22,13 0,13', fill: 'white', stroke: 'var(--border-color)', strokeWidth: 1 }),
+-    React.createElement('style', null, `
+-      [data-theme="dark"] .homeowner-tooltip-panel-arrow polygon { fill: #232843; }
+-    `)
++    { width: 22, height: 13, viewBox: '0 0 22 13' }, // Removed inline style
++    React.createElement('polygon', { points: '11,0 22,13 0,13' }) // Adjusted points for centering
+   );
+ 
++  // Don't render if no homeowner
++  if (!homeowner) return null;
++
+   return React.createElement(
+     'div',
+     { style, className: 'homeowner-tooltip-container' },
+@@ -53,20 +54,22 @@
+       'div',
+       {
+         className: 'homeowner-tooltip-panel content-block',
+-        style: { minWidth: 280, minHeight: 180, position: 'relative', boxShadow: '0 8px 32px rgba(0,0,0,0.24)' }
++        // Removed inline styles, rely on CSS
+       },
++      // Arrow goes here, positioned by CSS
++      React.createElement('div', { className: 'homeowner-tooltip-panel-arrow' }, Arrow),
+       React.createElement(
+         'button',
+         {
+           onClick: onClose,
+-          className: 'btn btn-danger',
++          className: 'btn btn-danger homeowner-tooltip-close-button',
+           tabIndex: 0,
+-          style: {
+-            position: 'absolute', top: 8, right: 8, zIndex: 2, fontSize: '1.2rem', lineHeight: 1, padding: '0 8px',
+-            borderRadius: '50%' }
++          // Removed inline styles, rely on CSS
+         },
+         '×'
+       ),
+-      React.createElement('div', { className: 'homeowner-tooltip-panel-arrow', style: { position: 'absolute', top: -12, left: 22 } }, Arrow),
++      // Make the HomeownerCard take up the body padding
++      // Note: HomeownerCard already has padding internally which might be too much now
++      // Consider adjusting HomeownerCard styles or wrapping it differently if needed.
+       React.createElement(HomeownerCard, { homeowner }),
+     )
+   );
+@@ -75,7 +78,7 @@
+   );
+ };
+ export default HomeownerTooltip;
+
+--- a/css/_street-view.css
++++ b/css/_street-view.css
+@@ -189,7 +189,7 @@
+   min-width: 280px;
+   max-width: 340px;
+   background: white;
+-  border-radius: 12px;
++  border-radius: 8px; /* Match other cards */
+   box-shadow: 0 8px 32px rgba(0,0,0,0.19);
+   padding-top: 18px;
+   animation: tooltip-flyin 0.15s cubic-bezier(0.41, 1.34, 0.51, 0.98);
+@@ -210,25 +210,31 @@
+ }
+ 
+ .homeowner-tooltip-panel-arrow {
+-  width: 28px;
+-  height: 16px;
+-  display: block;
++  width: 22px; /* Match SVG width */
++  height: 13px; /* Match SVG height */
++  position: absolute;
++  top: -12px; /* Position above the panel */
++  left: 50%; /* Center horizontally */
++  transform: translateX(-50%); /* Adjust for centering */
++  z-index: 1; /* Below close button, above content */
+ }
+ 
+-.homeowner-tooltip-panel .btn.btn-danger {
++.homeowner-tooltip-panel-arrow svg polygon {
++  fill: white;
++  stroke: var(--border-color);
++  stroke-width: 1;
++}
++[data-theme="dark"] .homeowner-tooltip-panel-arrow svg polygon {
++  fill: #232843; /* Dark mode background */
++}
++
++.homeowner-tooltip-close-button {
+   position: absolute;
+   right: 10px;
+   top: 8px;
+-  font-size: 1.1em;
+-  background: var(--danger-color);
+-  color: white;
+   border-radius: 50%;
+-  width: 31px;
+-  height: 31px;
+-  padding: 0;
+-  line-height: 1;
+-  text-align: center;
+-  box-shadow: 0 1px 6px rgba(100,0,0,0.08);
++  padding: 3px 8px; /* Adjust padding */
++  z-index: 2; /* Ensure button is above arrow */
+ }
+ 
+ .homeowner-tooltip-panel .btn.btn-danger:hover {
+@@ -246,7 +252,7 @@
+ }
+ 
+ @media (max-width: 800px) {
+-  .homeowner-tooltip-panel {
++  .homeowner-tooltip-panel {
+     max-width: 96vw !important;
+   }
+ }
+@@ -246,7 +252,7 @@
+ }
+ 
+ @media (max-width: 800px) {
+-  .homeowner-tooltip-panel {
++  .homeowner-tooltip-panel {
+     max-width: 96vw !important;
+   }
+ }
+
+--- a/js/components/features/homeowners/HomeownerTooltip.js
++++ b/js/components/features/homeowners/HomeownerTooltip.js
+@@ -10,9 +10,10 @@
+   // We'll use absolute positioning via style.
+   const style = {
+     position: 'fixed', // Use fixed to position relative to viewport
+-    top: `${position?.y ?? window.innerHeight / 2}px`, // Use pixel values
++    top: `${(position?.y ?? window.innerHeight / 2)}px`, // Use pixel values
+     left: `${position?.x ?? window.innerWidth / 2}px`, // Use pixel values
+-    transform: 'translateX(-50%)', // Center the tooltip horizontally on the calculated 'x'
++    transform: 'translate(-50%, 0)', // Center the tooltip horizontally, keep vertical
++    paddingTop: '12px', // Add padding to account for the arrow height
+     zIndex: 50,
+     background: 'none',
+   };
+@@ -36,16 +37,16 @@
+     };
+   }, [onClose]);
+ 
+-  // Render an "arrow" with SVG
++  // Render an "arrow" pointing upwards
+   const Arrow = React.createElement(
+     'svg',
+-    { width: 22, height: 13, style: { display: 'block', position: 'absolute', top: -12, left: 30 }, viewBox: '0 0 22 13' },
+-    React.createElement('polygon', { points: '10,0 22,13 0,13', fill: 'white', stroke: 'var(--border-color)', strokeWidth: 1 }),
+-    React.createElement('style', null, `
+-      [data-theme="dark"] .homeowner-tooltip-panel-arrow polygon { fill: #232843; }
+-    `)
++    { width: 22, height: 13, viewBox: '0 0 22 13' }, // Removed inline style
++    React.createElement('polygon', { points: '11,0 22,13 0,13' }) // Adjusted points for centering
+   );
+ 
++  // Don't render if no homeowner
++  if (!homeowner) return null;
++
+   return React.createElement(
+     'div',
+     { style, className: 'homeowner-tooltip-container' },
+@@ -53,20 +54,22 @@
+       'div',
+       {
+         className: 'homeowner-tooltip-panel content-block',
+-        style: { minWidth: 280, minHeight: 180, position: 'relative', boxShadow: '0 8px 32px rgba(0,0,0,0.24)' }
++        // Removed inline styles, rely on CSS
+       },
++      // Arrow goes here, positioned by CSS
++      React.createElement('div', { className: 'homeowner-tooltip-panel-arrow' }, Arrow),
+       React.createElement(
+         'button',
+         {
+           onClick: onClose,
+-          className: 'btn btn-danger',
++          className: 'btn btn-danger homeowner-tooltip-close-button',
+           tabIndex: 0,
+-          style: {
+-            position: 'absolute', top: 8, right: 8, zIndex: 2, fontSize: '1.2rem', lineHeight: 1, padding: '0 8px',
+-            borderRadius: '50%' }
++          // Removed inline styles, rely on CSS
+         },
+         '×'
+       ),
+-      React.createElement('div', { className: 'homeowner-tooltip-panel-arrow', style: { position: 'absolute', top: -12, left: 22 } }, Arrow),
++      // Make the HomeownerCard take up the body padding
++      // Note: HomeownerCard already has padding internally which might be too much now
++      // Consider adjusting HomeownerCard styles or wrapping it differently if needed.
+       React.createElement(HomeownerCard, { homeowner }),
+     )
+   );
+@@ -75,7 +78,7 @@
+   );
+ };
+ export default HomeownerTooltip;
+
+--- a/js/components/features/homeowners/HomeownerCard.js
++++ b/js/components/features/homeowners/HomeownerCard.js
+@@ -1,7 +1,7 @@
+-// No React import needed - use global React
++import React from 'react'; // Import React
++const { useState } = React; // Use hooks from React global
+ import { useGameState } from '../../../core/GameStateProvider.js';
+-import HomeownerGoals from './HomeownerGoals.js';
++import HomeownerGoals from '../homeowners/HomeownerGoals.js'; // Corrected path
+ import { useTheme } from '../../App.js'; // For dark mode detection
+ 
+ const HomeownerCard = ({ homeowner }) => {
+@@ -18,7 +18,11 @@
+ 
+   return React.createElement(
+     'div',
+-    { className: "homeowner-card" },
++    {
++      // Removed inline padding/margin from CSS, let the tooltip panel control it
++      className: "homeowner-card",
++      style: { border: 'none', marginBottom: 0, boxShadow: 'none' } // Override base card styles for tooltip use
++    },
+     React.createElement(
+       'div',
+       { style: { display: 'flex', justifyContent: 'space-between', alignItems: 'center' } },
+@@ -31,7 +35,7 @@
+       ),
+       React.createElement(
+         'button',
+         {
+           onClick: () => setShowDetails(!showDetails),
+-          className: "btn",
++          className: "btn btn-sm", // Reduced size for tooltip
+           style: {
+             padding: '3px 12px',
+             fontSize: '0.82rem',
+             backgroundColor: detailsBtnBg,
+@@ -43,7 +47,7 @@
+         },
+         showDetails ? 'Hide' : 'Details'
+       )
+-    ),
++    ),
+     showDetails && React.createElement(
+       'div',
+       { className: 'homeowner-details' },
+@@ -66,7 +70,7 @@
+       )
+     )
+   );
+ };
+-export default HomeownerCard;
++export default HomeownerCard;
+
+--- a/css/_sidebar.css
++++ b/css/_sidebar.css
+@@ -4,10 +4,11 @@
+ /* Homeowner List / Card */
+ .homeowner-card {
+     background-color: white;
+-    border-radius: 8px;
+-    padding: 1rem !important;
+-    margin-bottom: 0.8rem !important;
+-    border: 1px solid var(--border-color) !important;
++    border-radius: 8px; /* Keep radius */
++    padding: 1rem; /* Use standard padding */
++    margin-bottom: 0.8rem; /* Use standard margin */
++    border: 1px solid var(--border-color); /* Use standard border */
+     transition: all 0.2s ease;
+ }
