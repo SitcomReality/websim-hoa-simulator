@@ -1,6 +1,7 @@
 import { useGameState } from '../../../core/GameStateProvider.js';
 import HomeownerGoals from '../homeowners/HomeownerGoals.js';
 import HomeownerHouseCustomization from './HomeownerHouseCustomization.js';
+import HomeownerPortrait from '../homeowners/HomeownerPortrait.js';
 
 const TurnPanel = ({ currentHomeowner, turnNumber, totalTurns }) => {
   const { gameState, advanceToNextTurn } = useGameState();
@@ -59,7 +60,14 @@ const TurnPanel = ({ currentHomeowner, turnNumber, totalTurns }) => {
       React.createElement(
         'div',
         { className: "turn-header" },
-        React.createElement('div', { className: "turn-avatar" }, '👤'),
+        // Use HomeownerPortrait in the turn avatar div
+        React.createElement(
+          'div', 
+          { className: "turn-avatar" }, 
+          currentHomeowner.portrait 
+            ? React.createElement(HomeownerPortrait, { portrait: currentHomeowner.portrait, size: 40 })
+            : '👤' // Fallback icon
+        ),
         React.createElement(
           'div',
           null,

@@ -16,13 +16,14 @@ const House = ({ house, position }) => {
     equity: '?',
     portrait: null
   };
+  const isCurrentTurn = gameState.currentTurn?.homeowner?.id === homeowner.id;
 
   return React.createElement(
     'div',
     { className: "house-container" },
     React.createElement(
       'div',
-      { className: 'house-label-container' },
+      { className: `house-label-container ${isCurrentTurn ? 'current-turn' : ''}` },
       homeowner.portrait && React.createElement(HomeownerPortrait, { portrait: homeowner.portrait, size: 30 }),
       React.createElement(
         'div',
