@@ -3,8 +3,6 @@
 const { useEffect, useState, createContext, useContext, createElement, useCallback, useMemo } = React;
 import { useGameState } from '../core/GameStateProvider.js';
 import Header from './ui/Header.js';
-import Sidebar from './ui/Sidebar.js';
-import MainContent from './ui/MainContent.js';
 import Footer from './ui/Footer.js';
 import LoadingScreen from './ui/LoadingScreen.js';
 import GameSetup from './screens/GameSetup.js';
@@ -14,6 +12,13 @@ import StreetViewComponent from './features/street/StreetView.js';
 import HomeownerTooltip from './features/homeowners/HomeownerTooltip.js';
 // Import speech bubble component
 import SpeechBubble from './features/speech/SpeechBubble.js';
+// Import renamed MainContent component
+import GameContent from './ui/GameContent.js';
+// Import components for the bottom section
+import GossipFeed from './features/gossip/GossipFeed.js';
+import BylawsList from './features/bylaws/BylawsList.js';
+// Import suggestion box panel
+import SuggestionBoxPanel from './features/suggestions/SuggestionBoxPanel.js';
 
 // Our own context for theme
 const ThemeContext = createContext();
@@ -52,6 +57,8 @@ const App = () => {
     visible: false,
     position: { top: 0, left: 0 },
   });
+  // State for suggestion box panel visibility
+  const [suggestionPanelVisible, setSuggestionPanelVisible] = useState(false);
 
   // --- Hooks must be called unconditionally at the top ---
   useEffect(() => {
@@ -72,7 +79,6 @@ const App = () => {
   // Memoize the houses array to prevent unnecessary re-renders
   // Moved before conditional returns
   const houses = useMemo(() => {
-    // console.log("App: Recalculating houses array"); // Debug log
     // Access gameState directly, it will update when needed
     return gameState.homeowners.map(h => h.house);
   }, [gameState.homeowners]); // Only recalculate when the homeowners array reference changes
@@ -82,16 +88,6 @@ const App = () => {
     // Use functional update to avoid stale state issues if updates happen quickly
     setSpeechBubbleState(prevState => ({ ...prevState, ...bubbleState }));
   }, []); // Empty dependency array means this function is stable
-
-  // Add a log to see when speechBubbleState changes in App
-  useEffect(() => {
-     if (speechBubbleState.visible && speechBubbleState.content) {
-        // console.log("App: speechBubbleState updated:", speechBubbleState);
-     } else {
-        // console.log("App: speechBubbleState cleared (no content or not visible)");
-     }
-  }, [speechBubbleState]); // Depend on the entire state object
-  // --- End of Hooks ---
 
   // Function to show the tooltip
   const handleShowHomeownerDetails = (homeowner, position) => {
@@ -103,6 +99,10 @@ const App = () => {
     setTooltipData({ homeowner: null, position: null });
   };
 
+  // Toggle suggestion panel visibility
+  const toggleSuggestionPanel = () => {
+    setSuggestionPanelVisible(prev => !prev);
+  };
 
   if (isLoading) {
     return createElement(ThemeProvider, null, createElement(LoadingScreen, {}));
@@ -112,18 +112,18 @@ const App = () => {
     return createElement(ThemeProvider, null, createElement(GameSetup, {}));
   }
 
-  // Main component render logic (now safe to access `houses`)
+  // Main component render logic
   return createElement(
     ThemeProvider,
     null,
     createElement('div', { className: 'app-container' },
       createElement(Header, {}),
-      // street-view-container now rendered here, containing StreetViewComponent and SpeechBubble
+      // street-view-container
       createElement(
         'div',
         { className: 'street-view-container' },
         createElement(StreetViewComponent, {
-          houses: houses, // Pass the memoized array
+          houses: houses,
           onShowHomeownerDetails: handleShowHomeownerDetails,
           onUpdateSpeechBubble: handleUpdateSpeechBubble
         }),
@@ -133,13 +133,45 @@ const App = () => {
           visible: speechBubbleState.visible
         })
       ),
+      
+      // Full-width game content section (formerly right column)
+      createElement(GameContent, { className: 'game-content-section' }),
+      
+      // Bottom two-column layout
       createElement(
         'div',
-        { className: 'columns-container' },
-        createElement(Sidebar, {}),
-        createElement(MainContent, {})
+        { className: 'bottom-columns-container' },
+        // Left column - Gossip Feed
+        createElement(
+          'div',
+          { className: 'bottom-column' },
+          createElement(GossipFeed, { gossips: gameState.gossips })
+        ),
+        // Right column - Bylaws List
+        createElement(
+          'div',
+          { className: 'bottom-column' },
+          createElement(BylawsList, { bylaws: gameState.bylaws })
+        )
       ),
+      
+      // Suggestion box button
+      createElement(
+        'button',
+        { 
+          className: 'suggestion-toggle-btn',
+          onClick: toggleSuggestionPanel 
+        },
+        '💡 Suggestions'
+      ),
+      
+      // Conditionally render suggestion box panel
+      suggestionPanelVisible && createElement(SuggestionBoxPanel, {
+        onClose: () => setSuggestionPanelVisible(false)
+      }),
+      
       createElement(Footer, {}),
+      
       // Conditionally render the tooltip
       tooltipData.homeowner && createElement(HomeownerTooltip, {
         homeowner: tooltipData.homeowner,
