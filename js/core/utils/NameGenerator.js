@@ -1,14 +1,14 @@
 export const generateName = () => {
   const firstNames = [
-    'Karen', 'Bob', 'Susan', 'Richard', 'Margaret', 'David', 'Linda', 'Michael', 
-    'Patricia', 'William', 'Barbara', 'James', 'Elizabeth', 'John', 'Jennifer', 
-    'Robert', 'Mary', 'Thomas', 'Dorothy', 'Charles'
+    'Gilgamesh', 'Borlack', 'Shuvero', 'Hilch', 'Mape', 'Vone', 'Linpel', 'Mimmo', 
+    'Plaitry', 'Wilgo', 'Barmbar', 'Juzzet', 'Elopole', 'Jozzo', 'Jennifer', 
+    'Roogeff', 'Marzria', 'Thumk', 'Dort', 'Larchen'
   ];
   
   const lastNames = [
-    'Smith', 'Johnson', 'Williams', 'Jones', 'Brown', 'Davis', 'Miller', 'Wilson', 
-    'Moore', 'Taylor', 'Anderson', 'Thomas', 'Jackson', 'White', 'Harris', 
-    'Martin', 'Thompson', 'Garcia', 'Martinez', 'Robinson'
+    'Smoth', 'Jootablia', 'Wug', 'Quoneson', 'Brapartio', 'Daptren', 'Milviols', 'Anderwiljack', 
+    'Mool', 'Taylyat', 'Bunderbon', 'Thapley', 'Crackson', 'Flubber', 'Capulet', 
+    'Murtin', 'Thompo', 'Garglia', 'Fartinez', 'Lubinstant'
   ];
   
   const firstName = firstNames[Math.floor(Math.random() * firstNames.length)];
