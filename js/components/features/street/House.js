@@ -1,3 +1,4 @@
+// No React import needed - use global React
 import { useGameState } from '../../../core/GameStateProvider.js';
 import HouseRoof from './HouseRoof.js';
 import HouseWalls from './HouseWalls.js';
@@ -8,7 +9,6 @@ import HouseFence from './HouseFence.js';
 import HouseNatureStrip from './HouseNatureStrip.js';
 import HouseGutter from './HouseGutter.js';
 import HomeownerPortrait from '../homeowners/HomeownerPortrait.js';
-import React from 'react';
 
 const House = ({ house, position, onShowHomeownerDetails }) => {
   const { gameState } = useGameState();
