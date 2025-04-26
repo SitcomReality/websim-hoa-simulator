@@ -1,5 +1,4 @@
 import { useGameState } from '../../../core/GameStateProvider.js';
-import HomeownerGoals from '../homeowners/HomeownerGoals.js';
 import HomeownerHouseCustomization from './HomeownerHouseCustomization.js';
 import HomeownerPortrait from '../homeowners/HomeownerPortrait.js';
 import HomeownerAction from './HomeownerAction.js';
@@ -81,16 +80,6 @@ const TurnPanel = ({ currentHomeowner, turnNumber, totalTurns }) => {
             'This homeowner is customizing their property according to their goals.'
           )
         )
-      ),
-
-      React.createElement(
-        'div',
-        { className: "turn-section" },
-        React.createElement('h4', { className: "section-heading" },
-          React.createElement('span', { className: "section-heading-icon" }, '🎯'),
-          'Homeowner Goals:'
-        ),
-        React.createElement(HomeownerGoals, { homeowner: currentHomeowner })
       ),
 
       // Replace HomeownerHouseCustomization with HomeownerAction
