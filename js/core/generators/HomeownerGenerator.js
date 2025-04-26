@@ -1,6 +1,7 @@
 import { generateHouse } from './HouseGenerator.js';
 import { generateName } from '../utils/NameGenerator.js';
 import { generateSpecialAbilities } from './SpecialAbilityGenerator.js';
+import { generatePortrait } from './PortraitGenerator.js';
 
 export const generateHomeowners = async (count = 7) => {
   // In a real implementation, this would use LLM to generate diverse personalities and goals
@@ -10,7 +11,8 @@ export const generateHomeowners = async (count = 7) => {
     const name = generateName();
     const house = generateHouse();
     const specialAbilities = generateSpecialAbilities(1 + Math.floor(Math.random() * 2)); // 1-2 abilities
-    
+    const portrait = generatePortrait();
+
     const homeowner = {
       id: `homeowner-${i + 1}`,
       name,
@@ -19,6 +21,7 @@ export const generateHomeowners = async (count = 7) => {
         id: `house-${i + 1}`,
         ...house
       },
+      portrait,
       persistentGoals: [
         {
           id: `pg-${i}-1`,
@@ -56,4 +59,3 @@ export const generateHomeowners = async (count = 7) => {
   
   return homeowners;
 };
-

@@ -26,7 +26,7 @@
     left: 65%; 
     width: 120px;
     height: 48px;
-    z-index: 2; 
+    z-index: 2; /* Cloud above sun/moon */
     pointer-events: none;
     opacity: 0.90;
     filter: drop-shadow(0 3px 8px rgba(255,255,255,0.12));
@@ -59,7 +59,7 @@
     position: absolute;
     top: 21px;
     right: 40px;
-    z-index: 1; 
+    z-index: 1; /* Sun/moon below cloud */
     width: 34px;
     height: 34px;
     /* pointer-events: none; */
@@ -105,7 +105,7 @@
 
 .house-container {
     position: relative;
-    z-index: 4; 
+    z-index: 4; /* Houses above cloud */
     margin: 0 10px; 
     display: flex;
     flex-direction: column;
@@ -117,7 +117,11 @@
     transform: translateY(-5px); 
 }
 
-.house-container > div { 
+/* New styles for label with portrait */
+.house-label-container {
+    display: flex;
+    align-items: center; /* Vertically align portrait and text */
+    gap: 8px; /* Space between portrait and text */
     background-color: rgba(255, 255, 255, 0.8);
     padding: 5px 10px;
     border-radius: 15px;
@@ -126,7 +130,41 @@
     box-shadow: var(--shadow);
     color: #2c3e50;
 }
-[data-theme="dark"] .house-container > div {
+
+.house-label-text {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start; /* Align text lines to the left */
+    line-height: 1.2;
+}
+
+.house-label-text strong {
+    font-weight: bold;
+}
+
+.equity-text {
+    font-size: 0.8rem;
+    opacity: 0.8;
+}
+
+.homeowner-portrait-svg {
+    border-radius: 50%; /* Make the SVG container round */
+    overflow: hidden; /* Clip contents to the circle */
+    background-color: #eee; /* Fallback background */
+    border: 1px solid rgba(0,0,0,0.1);
+    flex-shrink: 0; /* Prevent portrait from shrinking */
+}
+
+
+[data-theme="dark"] .house-label-container {
     background-color: rgba(40, 48, 67, 0.88);
     color: #eee;
+}
+[data-theme="dark"] .homeowner-portrait-svg {
+    background-color: #333;
+    border-color: rgba(255,255,255,0.1);
+}
+
+.house-svg {
+    display: block; /* Remove extra space below SVG */
 }

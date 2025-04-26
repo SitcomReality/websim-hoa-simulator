@@ -7,6 +7,7 @@ import HouseFrontYard from './HouseFrontYard.js';
 import HouseFence from './HouseFence.js';
 import HouseNatureStrip from './HouseNatureStrip.js';
 import HouseGutter from './HouseGutter.js';
+import HomeownerPortrait from '../homeowners/HomeownerPortrait.js';
 
 const House = ({ house, position }) => {
   const { gameState } = useGameState();
@@ -17,13 +18,18 @@ const House = ({ house, position }) => {
     { className: "house-container" },
     React.createElement(
       'div',
-      { style: { textAlign: 'center', marginBottom: '5px' } },
-      React.createElement('strong', null, homeowner.name),
-      React.createElement('div', null, `Equity: ${homeowner.equity}`)
+      { className: 'house-label-container' },
+      React.createElement(HomeownerPortrait, { portrait: homeowner.portrait, size: 30 }),
+      React.createElement(
+        'div',
+        { className: 'house-label-text' },
+        React.createElement('strong', null, homeowner.name),
+        React.createElement('div', { className: 'equity-text' }, `Equity: ${homeowner.equity}`)
+      )
     ),
     React.createElement(
       'svg',
-      { width: "150", height: "200", viewBox: "0 0 150 200" },
+      { width: "150", height: "200", viewBox: "0 0 150 200", className: 'house-svg' },
       React.createElement(HouseRoof, { 
         color: house.roofColor, 
         style: house.roofStyle
