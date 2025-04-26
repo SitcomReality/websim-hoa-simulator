@@ -9,6 +9,7 @@ import { simulateHouseCustomization } from './managers/HouseCustomizationManager
 import { addGossip } from './managers/GossipManager.js';
 import { determineHomeownerAction } from './managers/HomeownerActionManager.js';
 import { applyHouseAction, updateGoalProgress } from './utils/HouseUpdateUtils.js';
+import { generateHomeownerThought } from './managers/homeowner-actions/ThoughtGenerator.js';
 
 const GameStateContext = createContext(); // Use React.createContext
 
@@ -89,13 +90,50 @@ const GameStateProvider = ({ children }) => {
         gameState.homeowners
       );
       
-      setGameState(prevState => ({
-        ...prevState,
-        currentTurn: {
-          ...prevState.currentTurn,
-          action: action
+      // Generate a thought for the homeowner
+      const generateAndSetThought = async () => {
+        try {
+          const thought = await generateHomeownerThought(
+            gameState.currentTurn.homeowner,
+            action,
+            gameState.bylaws
+          );
+          
+          // Update homeowner with their thought
+          setGameState(prevState => {
+            const updatedHomeowners = [...prevState.homeowners];
+            const index = updatedHomeowners.findIndex(h => h.id === prevState.currentTurn.homeowner.id);
+            
+            if (index !== -1) {
+              updatedHomeowners[index] = {
+                ...updatedHomeowners[index],
+                currentThought: thought
+              };
+            }
+            
+            return {
+              ...prevState,
+              homeowners: updatedHomeowners,
+              currentTurn: {
+                ...prevState.currentTurn,
+                action: action
+              }
+            };
+          });
+        } catch (error) {
+          console.error("Error generating homeowner thought:", error);
+          // If thought generation fails, still update the action
+          setGameState(prevState => ({
+            ...prevState,
+            currentTurn: {
+              ...prevState.currentTurn,
+              action: action
+            }
+          }));
         }
-      }));
+      };
+      
+      generateAndSetThought();
     }
   }, [gameState.currentPhase, gameState.currentTurn.homeowner?.id]);
 
@@ -129,8 +167,17 @@ const GameStateProvider = ({ children }) => {
           updatedHomeowners
         );
         
+        // Clear the current thought
+        updatedHomeowner.currentThought = null;
+        
         // Replace the homeowner in the array
         updatedHomeowners[homeownerIndex] = updatedHomeowner;
+      } else if (homeownerIndex !== -1) {
+        // Just clear the thought if no action was taken
+        updatedHomeowners[homeownerIndex] = {
+          ...updatedHomeowners[homeownerIndex],
+          currentThought: null
+        };
       }
       
       // Find the index of the current homeowner
