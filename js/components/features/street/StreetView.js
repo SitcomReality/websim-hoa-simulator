@@ -29,30 +29,35 @@ const CloudSVG = () =>
     })
   );
 
-// Crescent moon SVG for dark mode, simple, stylized
+// Crescent moon SVG for dark mode
 const MoonSVG = () => React.createElement(
   "svg", {
-    viewBox: "0 0 60 60",
+    viewBox: "0 0 100 100", 
     width: "32",
     height: "32",
     xmlns: "http://www.w3.org/2000/svg",
     style: { verticalAlign: 'middle' }
   },
+  // Draw the full moon circle
   React.createElement("circle", {
-    cx: "30", cy: "30", r: "18",
-    fill: "#efeac7" // soft moonlight yellow
+    cx: "50", cy: "50", r: "40",
+    fill: "#F0EAD6" 
   }),
-  React.createElement("path", {
-    d: "M42 12 A18 18 0 0 1 30 48 A17 17 0 0 0 42 12 Z",
-    fill: "#27283b" // night sky so crescent is visible
+  // Draw a slightly offset circle with the sky color to "cut out" the crescent shape
+  React.createElement("circle", {
+    cx: "65", 
+    cy: "45",
+    r: "38", 
+    fill: "var(--sky-color)" 
   })
 );
+
 
 const StreetView = ({ houses }) => {
   return React.createElement(
     'div',
     { className: "street-view" },
-    houses.map((house, index) => 
+    houses.map((house, index) =>
       React.createElement(House, { key: index, house: house, position: index })
     )
   );
