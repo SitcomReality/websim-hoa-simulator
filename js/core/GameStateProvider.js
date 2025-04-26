@@ -84,10 +84,12 @@ const GameStateProvider = ({ children }) => {
     return true;
   };
 
+  // Effect to determine action and generate thought when a new homeowner's turn starts
   useEffect(() => {
     const currentHomeownerId = gameState.currentTurn.homeowner?.id;
 
-    if (gameState.currentPhase === 'CUSTOMIZATION' && currentHomeownerId && !gameState.currentTurn.action) {
+    // Only run if it's the customization phase, there's a homeowner, and no action/thought has been set yet
+    if (gameState.currentPhase === 'CUSTOMIZATION' && currentHomeownerId && !gameState.currentTurn.action && !gameState.currentTurn.homeowner?.currentThought) {
       console.log("GameStateProvider: Determining action for homeowner ID:", currentHomeownerId);
 
       const action = determineHomeownerAction(
@@ -106,40 +108,41 @@ const GameStateProvider = ({ children }) => {
           );
           console.log("GameStateProvider: Generated thought:", thought);
 
+          // Update state with both the action and the thought
           setGameState(prevState => {
+            // Safety check: Ensure the state hasn't advanced past this homeowner's turn
             if (prevState.currentPhase !== 'CUSTOMIZATION' || prevState.currentTurn.homeowner?.id !== currentHomeownerId) {
               console.warn("GameStateProvider: State changed before thought could be set. Aborting thought/action update.", {
                   currentPhase: prevState.currentPhase,
                   turnHomeownerId: prevState.currentTurn.homeowner?.id,
                   expectedHomeownerId: currentHomeownerId
               });
-              return prevState;
+              return prevState; // Don't update if state is stale
             }
 
-            const updatedHomeowners = [...prevState.homeowners];
-            const index = updatedHomeowners.findIndex(h => h.id === currentHomeownerId);
-            let updatedCurrentHomeownerInTurn = null;
-
-            if (index !== -1) {
-                updatedHomeowners[index] = { ...updatedHomeowners[index], currentThought: thought };
-                updatedCurrentHomeownerInTurn = updatedHomeowners[index];
-            }
+            // Find the homeowner in the main array and update their thought
+            const updatedHomeowners = prevState.homeowners.map(h =>
+              h.id === currentHomeownerId ? { ...h, currentThought: thought } : h
+            );
+            // Ensure the homeowner object within currentTurn also gets the thought
+            const updatedTurnHomeowner = updatedHomeowners.find(h => h.id === currentHomeownerId);
 
             return {
                 ...prevState,
-                homeowners: updatedHomeowners,
+                homeowners: updatedHomeowners, // Update the main list
                 currentTurn: {
                     ...prevState.currentTurn,
-                    action: action,
-                    homeowner: updatedCurrentHomeownerInTurn || prevState.currentTurn.homeowner
+                    action: action, // Set the determined action
+                    homeowner: updatedTurnHomeowner // Update the homeowner ref in currentTurn
                 }
             };
-
           });
 
         } catch (error) {
           console.error("Error generating homeowner thought:", error);
+          // If thought generation fails, still set the action
           setGameState(prevState => {
+             // Safety check
              if (prevState.currentPhase !== 'CUSTOMIZATION' || prevState.currentTurn.homeowner?.id !== currentHomeownerId) {
                 console.warn("GameStateProvider: State changed before fallback action update. Aborting.");
                 return prevState;
@@ -154,50 +157,28 @@ const GameStateProvider = ({ children }) => {
 
       generateAndSetThought();
     }
-
-    return () => {
-        if (currentHomeownerId) {
-            setGameState(prevState => {
-                if (prevState.currentTurn.homeowner?.id !== currentHomeownerId) {
-                    return prevState;
-                }
-                const updatedHomeowners = prevState.homeowners.map(h =>
-                    h.id === currentHomeownerId ? { ...h, currentThought: null } : h
-                );
-                const updatedTurnHomeowner = prevState.currentTurn.homeowner ? { ...prevState.currentTurn.homeowner, currentThought: null } : null;
-
-                return {
-                    ...prevState,
-                    homeowners: updatedHomeowners,
-                    currentTurn: {
-                        ...prevState.currentTurn,
-                        homeowner: updatedTurnHomeowner
-                    }
-                };
-            });
-        }
-    };
-  }, [gameState.currentPhase, gameState.currentTurn.homeowner?.id, gameState.currentTurn.action]);
+    // No cleanup function here - thought is cleared in handleNextTurn
+  }, [gameState.currentPhase, gameState.currentTurn.homeowner?.id, gameState.currentTurn.action, gameState.currentTurn.homeowner?.currentThought]); // Add currentThought dependency
 
   const advanceToNextTurn = useCallback(() => {
     setGameState(prevState => handleNextTurn(prevState));
-  }, [handleNextTurn]);
+  }, [handleNextTurn]); // Ensure handleNextTurn is stable or included if needed
 
   const advancePhase = useCallback(async () => {
     setGameState(prevState => handleAdvancePhase(prevState));
-  }, [handleAdvancePhase]);
+  }, [handleAdvancePhase]); // Ensure handleAdvancePhase is stable or included if needed
 
   const supportArgument = useCallback((homeownerId, influenceAmount) => {
     setGameState(prevState => handleSupportArgument(prevState, homeownerId, influenceAmount));
-  }, [handleSupportArgument]);
+  }, []); // Dependencies should include manager functions if they aren't stable
 
   const influenceVote = useCallback((homeownerId, optionId, influenceAmount) => {
     setGameState(prevState => handleInfluenceVote(prevState, homeownerId, optionId, influenceAmount));
-  }, [handleInfluenceVote]);
+  }, []); // Dependencies should include manager functions if they aren't stable
 
   const submitSuggestion = useCallback(({ content, influenceAmount, isAnonymous }) => {
     setGameState(prevState => handleSubmitSuggestion(prevState, { content, influenceAmount, isAnonymous }));
-  }, [handleSubmitSuggestion]);
+  }, []); // Dependencies should include manager functions if they aren't stable
 
   const value = {
     gameState,
