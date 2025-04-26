@@ -1,4 +1,4 @@
-import React from 'react';
+// Remove React import - rely on global React
 import { ensureLightColor } from '../../../core/utils/ColorUtils.js';
 
 const HomeownerPortrait = ({ portrait, size = 40 }) => {
@@ -55,8 +55,8 @@ const HomeownerPortrait = ({ portrait, size = 40 }) => {
         break;
      case 'bun':
         hair = React.createElement(React.Fragment, null,
-            React.createElement('path', { d: "M20,30 Q50,20 80,30 L80,45 Q50,40 20,45 Z", fill: hairColor }), 
-            React.createElement('circle', { cx: 50, cy: 20, r: 10, fill: hairColor }) 
+            React.createElement('path', { d: "M20,30 Q50,20 80,30 L80,45 Q50,40 20,45 Z", fill: hairColor }),
+            React.createElement('circle', { cx: 50, cy: 20, r: 10, fill: hairColor })
         );
         break;
     case 'bald':
@@ -173,3 +173,4 @@ const HomeownerPortrait = ({ portrait, size = 40 }) => {
 };
 
 export default HomeownerPortrait;
+
