@@ -19,14 +19,14 @@
     border-color: #232843;
 }
 
-/* Animated cloud sweeps by, same as before */
+/* Animated cloud sweeps by */
 .street-view-container .animated-cloud {
     position: absolute;
     top: 2%;
     left: 65%; 
     width: 120px;
     height: 48px;
-    z-index: 2;
+    z-index: 2; 
     pointer-events: none;
     opacity: 0.90;
     filter: drop-shadow(0 3px 8px rgba(255,255,255,0.12));
@@ -54,16 +54,12 @@
     }
 }
 
-.street-view-container::after { 
-    content: "";
-    /* sun/moon handled as inline SVG in the React component, so we don't use ::after/::before */
-}
-
+/* Sun/moon wrapper */
 .sky-orb-wrapper {
     position: absolute;
     top: 21px;
     right: 40px;
-    z-index: 4;
+    z-index: 1; 
     width: 34px;
     height: 34px;
     /* pointer-events: none; */
@@ -90,6 +86,7 @@
     padding-bottom: 50px; 
 }
 
+/* Road */
 .street-view::after { 
     content: "";
     position: absolute;
@@ -99,7 +96,7 @@
     height: 50px;
     background-color: var(--road-color); 
     background-image: linear-gradient(to bottom, #888, #666);
-    z-index: 1;
+    z-index: 3; 
 }
 [data-theme="dark"] .street-view::after {
     background-color: #212429;
@@ -108,7 +105,7 @@
 
 .house-container {
     position: relative;
-    z-index: 2; 
+    z-index: 4; 
     margin: 0 10px; 
     display: flex;
     flex-direction: column;
