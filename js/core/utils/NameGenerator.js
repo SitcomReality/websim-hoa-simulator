@@ -17,7 +17,7 @@ const nameSyllables = [
   'smoth', 'joo', 'ta', 'blia', 'wug', 'quo', 'ne', 'son', 'bra', 'par', 'tio', 'dap', 'tren', 'mil', 'vi', 'ols', 'an', 'der', 'wil', 'jack',
   'mool', 'tay', 'lyat', 'bun', 'der', 'bon', 'thap', 'ley', 'crack', 'son', 'flub', 'ber', 'cap', 'u', 'let', 'mur', 'tin', 'thom', 'po',
   'gar', 'glia', 'far', 'ti', 'nez', 'lub', 'in', 'stant', 'gil', 'ga', 'mesh', 'bor', 'lack', 'shu', 've', 'ro', 'hilch', 'ma', 'pe', 'vo',
-  'lin', 'pel', 'mim', 'mo', 'plai', 'try', 'go', 'barm', 'bar', 'juz', 'zet', 'elo', 'pole', 'joz', 'zo', 'jen', 'ni', 'fer', 'roo', 'geff',
+  'lin', 'pel', 'mim', 'mo', 'plai', 'try', 'go', 'barm', 'bar', 'juz', 'zet', 'elo', 'pole', 'joz', 'zo', 'jen', 'no', 'fer', 'roo', 'geff',
   'marz', 'ria', 'thumk', 'dort', 'lar', 'chen'
 ];
 
