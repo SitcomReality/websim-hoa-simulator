@@ -84,43 +84,58 @@ const GameStateProvider = ({ children }) => {
   // When current turn homeowner changes, determine their action
   useEffect(() => {
     if (gameState.currentPhase === 'CUSTOMIZATION' && gameState.currentTurn.homeowner && !gameState.currentTurn.action) {
-      console.log("Determining action for homeowner:", gameState.currentTurn.homeowner.name);
-      
+      console.log("GameStateProvider: Determining action for homeowner:", gameState.currentTurn.homeowner.name);
+
       const action = determineHomeownerAction(
-        gameState.currentTurn.homeowner, 
-        gameState.bylaws, 
+        gameState.currentTurn.homeowner,
+        gameState.bylaws,
         gameState.homeowners
       );
-      
+
       // Generate a thought for the homeowner
       const generateAndSetThought = async () => {
         try {
-          console.log("Generating thought for action:", action?.type);
+          console.log("GameStateProvider: Generating thought for action:", action?.type);
           const thought = await generateHomeownerThought(
             gameState.currentTurn.homeowner,
             action,
             gameState.bylaws
           );
-          console.log("Generated thought:", thought);
-          
-          // Update homeowner with their thought
+          console.log("GameStateProvider: Generated thought:", thought);
+
+          // Update homeowner with their thought - **CRITICAL FIX**
           setGameState(prevState => {
+            // Ensure we only proceed if the current turn homeowner is still the same
+            if (prevState.currentTurn.homeowner?.id !== gameState.currentTurn.homeowner.id) {
+              console.warn("GameStateProvider: Homeowner changed before thought could be set. Aborting thought update.");
+              return prevState;
+            }
+
             const updatedHomeowners = [...prevState.homeowners];
             const index = updatedHomeowners.findIndex(h => h.id === prevState.currentTurn.homeowner.id);
-            
+            let updatedCurrentHomeownerInTurn = null;
+
             if (index !== -1) {
-              updatedHomeowners[index] = {
-                ...updatedHomeowners[index],
-                currentThought: thought
+              // Create the updated homeowner object WITH the thought
+              const updatedHomeownerInArray = {
+                ...updatedHomeowners[index], // Start with existing data in the array
+                currentThought: thought // Add the new thought
               };
+              // Put the updated object back into the array
+              updatedHomeowners[index] = updatedHomeownerInArray;
+              // Also prepare the updated object for currentTurn.homeowner
+              updatedCurrentHomeownerInTurn = updatedHomeownerInArray;
             }
-            
+
+            // Return the updated state, including the updated currentTurn.homeowner
             return {
               ...prevState,
               homeowners: updatedHomeowners,
               currentTurn: {
                 ...prevState.currentTurn,
-                action: action
+                action: action,
+                // *** Update currentTurn.homeowner to reference the object with the thought ***
+                homeowner: updatedCurrentHomeownerInTurn || prevState.currentTurn.homeowner
               }
             };
           });
@@ -136,10 +151,10 @@ const GameStateProvider = ({ children }) => {
           }));
         }
       };
-      
+
       generateAndSetThought();
     }
-  }, [gameState.currentPhase, gameState.currentTurn.homeowner?.id]);
+  }, [gameState.currentPhase, gameState.currentTurn.homeowner?.id]); // Rerun when homeowner ID changes
 
   // Apply house customization changes when advancing turn
   const advanceToNextTurn = useCallback(() => {
@@ -150,54 +165,55 @@ const GameStateProvider = ({ children }) => {
       }
 
       const { homeowners, currentTurn, bylaws } = prevState;
-      const { homeowner, action } = currentTurn;
-      
-      if (!homeowner) {
+      const { homeowner: currentHomeownerObject, action } = currentTurn; // Rename to avoid confusion
+
+      if (!currentHomeownerObject) {
         return prevState; // Safety check
       }
-      
+
       // Apply the action to update the house (if not a SKIP action)
       const updatedHomeowners = [...homeowners];
-      const homeownerIndex = updatedHomeowners.findIndex(h => h.id === homeowner.id);
-      
-      if (homeownerIndex !== -1 && action && action.type !== 'SKIP') {
-        // Update the house based on the action
-        const updatedHouse = applyHouseAction(homeowner.house, action);
-        
-        // Update the homeowner's goals progress
-        const updatedHomeowner = updateGoalProgress(
-          { ...homeowner, house: updatedHouse },
-          action,
-          updatedHomeowners
-        );
-        
-        // Clear the current thought
-        updatedHomeowner.currentThought = null;
-        
+      const homeownerIndex = updatedHomeowners.findIndex(h => h.id === currentHomeownerObject.id);
+
+      if (homeownerIndex !== -1) {
+        let homeownerToUpdate = updatedHomeowners[homeownerIndex];
+
+        // Apply house changes if an action was taken
+        if (action && action.type !== 'SKIP') {
+            const updatedHouse = applyHouseAction(homeownerToUpdate.house, action);
+            homeownerToUpdate = { ...homeownerToUpdate, house: updatedHouse };
+
+            // Update the homeowner's goals progress
+            homeownerToUpdate = updateGoalProgress(
+              homeownerToUpdate,
+              action,
+              updatedHomeowners
+            );
+        }
+
+        // **Clear the current thought from the homeowner object in the array**
+        homeownerToUpdate = { ...homeownerToUpdate, currentThought: null };
+
         // Replace the homeowner in the array
-        updatedHomeowners[homeownerIndex] = updatedHomeowner;
-      } else if (homeownerIndex !== -1) {
-        // Just clear the thought if no action was taken
-        updatedHomeowners[homeownerIndex] = {
-          ...updatedHomeowners[homeownerIndex],
-          currentThought: null
-        };
+        updatedHomeowners[homeownerIndex] = homeownerToUpdate;
+
       }
-      
+
       // Find the index of the current homeowner
       const currentIndex = homeowners.findIndex(h => h.id === currentTurn.homeowner.id);
-      
+
       // Get the next homeowner (or go back to the first if we're at the end)
       const nextIndex = (currentIndex + 1) % homeowners.length;
+      // Get the *potentially* updated homeowner object from the array for the next turn
       const nextHomeowner = updatedHomeowners[nextIndex];
-      
+
       // Determine if this completes a full rotation of turns
       const isLastHomeowner = nextIndex === 0;
       const nextTurnNumber = isLastHomeowner ? 1 : currentTurn.number + 1;
-      
+
       // Add gossip about the action and turn change
       const gossips = [...prevState.gossips];
-      
+
       // Add gossip about the action if one was taken
       if (action && action.type !== 'SKIP') {
         gossips.push({
@@ -205,24 +221,24 @@ const GameStateProvider = ({ children }) => {
           time: 'Customization',
           content: action.description
         });
-        
+
         // Add gossip about bylaw violation if applicable
         if (action.violatesBylaw) {
           const violatedBylaw = bylaws.find(b => b.id === action.violatesBylaw);
           gossips.push({
             day: prevState.currentDay,
             time: 'Violation',
-            content: `${homeowner.name} may have violated bylaw §${violatedBylaw?.text || 'unknown'}.`
+            content: `${currentHomeownerObject.name} may have violated bylaw §${violatedBylaw?.id || 'unknown'}: "${violatedBylaw?.text || 'details missing'}".`
           });
         }
       } else if (action && action.type === 'SKIP') {
         gossips.push({
           day: prevState.currentDay,
           time: 'Customization',
-          content: `${homeowner.name} decided not to make any changes today.`
+          content: `${currentHomeownerObject.name} decided not to make any changes today.`
         });
       }
-      
+
       // Add gossip about the next homeowner's turn
       gossips.push({
         day: prevState.currentDay,
@@ -234,7 +250,7 @@ const GameStateProvider = ({ children }) => {
         ...prevState,
         homeowners: updatedHomeowners,
         currentTurn: {
-          homeowner: nextHomeowner,
+          homeowner: nextHomeowner, // Use the object from the updated array
           number: nextTurnNumber,
           action: null, // Reset action for the next homeowner
         },
@@ -248,8 +264,14 @@ const GameStateProvider = ({ children }) => {
       const { currentPhase, currentDay, homeowners } = prevState;
       switch (currentPhase) {
         case 'CUSTOMIZATION':
+          // Clear any lingering thought from the last homeowner of the customization phase
+          const updatedHomeownersCustomization = prevState.homeowners.map(h => ({
+            ...h,
+            currentThought: null
+          }));
           return {
             ...prevState,
+            homeowners: updatedHomeownersCustomization,
             currentPhase: 'DEBATE',
             currentDebate: {
               topic: 'Today\'s property changes',
@@ -273,15 +295,15 @@ const GameStateProvider = ({ children }) => {
           };
         case 'VOTING':
           // Check for any homeowners who have completed all goals
-          const completedHomeowners = homeowners.filter(h => 
-            h.persistentGoals.every(g => g.completed) && 
+          const completedHomeowners = homeowners.filter(h =>
+            h.persistentGoals.every(g => g.completed) &&
             h.flexibleGoals.every(g => g.completed)
           );
-          
+
           // Add completed homeowners to hall of fame
           const updatedHallOfFame = [...prevState.hallOfFame];
-          const updatedHomeowners = [...homeowners];
-          
+          const updatedHomeownersVoting = [...homeowners];
+
           completedHomeowners.forEach(h => {
             updatedHallOfFame.push({
               id: h.id,
@@ -289,19 +311,19 @@ const GameStateProvider = ({ children }) => {
               portrait: h.portrait,
               completedDay: currentDay
             });
-            
+
             // In a real implementation, would generate a new homeowner to replace them
             // For now, just reset their goals
-            const index = updatedHomeowners.findIndex(homeowner => homeowner.id === h.id);
+            const index = updatedHomeownersVoting.findIndex(homeowner => homeowner.id === h.id);
             if (index !== -1) {
-              updatedHomeowners[index] = {
-                ...updatedHomeowners[index],
-                persistentGoals: updatedHomeowners[index].persistentGoals.map(g => ({
+              updatedHomeownersVoting[index] = {
+                ...updatedHomeownersVoting[index],
+                persistentGoals: updatedHomeownersVoting[index].persistentGoals.map(g => ({
                   ...g,
                   completed: false,
                   progress: 0
                 })),
-                flexibleGoals: updatedHomeowners[index].flexibleGoals.map(g => ({
+                flexibleGoals: updatedHomeownersVoting[index].flexibleGoals.map(g => ({
                   ...g,
                   completed: false,
                   progress: 0
@@ -309,7 +331,7 @@ const GameStateProvider = ({ children }) => {
               };
             }
           });
-          
+
           const nextDay = currentDay + 1;
           return {
             ...prevState,
@@ -317,11 +339,11 @@ const GameStateProvider = ({ children }) => {
             currentPhase: 'CUSTOMIZATION',
             playerInfluence: prevState.playerInfluence + 5,
             currentTurn: {
-              homeowner: updatedHomeowners[0],
+              homeowner: updatedHomeownersVoting[0], // Start next day with first homeowner
               number: 1,
               action: null,
             },
-            homeowners: updatedHomeowners,
+            homeowners: updatedHomeownersVoting,
             hallOfFame: updatedHallOfFame,
             gossips: [
               ...prevState.gossips,
@@ -374,7 +396,7 @@ const GameStateProvider = ({ children }) => {
           {
             day: prevState.currentDay,
             time: 'During debate',
-            content: `You supported ${supportedHomeowner.name}'s argument with ${influenceAmount} influence.`
+            content: `You supported ${supportedHomeowner?.name || 'Unknown'}'s argument with ${influenceAmount} influence.`
           }
         ]
       };
