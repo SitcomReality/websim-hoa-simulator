@@ -1,6 +1,6 @@
 // No React import needed - use global React
 // Destructure necessary hooks from global React
-const { useEffect, useState, createContext, useContext, createElement, useCallback } = React;
+const { useEffect, useState, createContext, useContext, createElement, useCallback, useMemo } = React;
 import { useGameState } from '../core/GameStateProvider.js';
 import Header from './ui/Header.js';
 import Sidebar from './ui/Sidebar.js';
@@ -102,7 +102,11 @@ const App = () => {
     return createElement(ThemeProvider, null, createElement(GameSetup, {}));
   }
 
-  const houses = gameState.homeowners.map(h => h.house);
+  // Memoize the houses array to prevent unnecessary re-renders
+  const houses = useMemo(() => {
+    // console.log("App: Recalculating houses array"); // Debug log
+    return gameState.homeowners.map(h => h.house);
+  }, [gameState.homeowners]); // Only recalculate when the homeowners array reference changes
 
   return createElement(
     ThemeProvider,
@@ -114,7 +118,7 @@ const App = () => {
         'div',
         { className: 'street-view-container' },
         createElement(StreetViewComponent, {
-          houses: houses,
+          houses: houses, // Pass the memoized array
           onShowHomeownerDetails: handleShowHomeownerDetails,
           onUpdateSpeechBubble: handleUpdateSpeechBubble
         }),
