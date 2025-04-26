@@ -5,7 +5,7 @@ import House from './House.js';
 
 const StreetView = ({ houses, onShowHomeownerDetails, onUpdateSpeechBubble }) => {
   const { gameState } = useGameState(); // Access game state
-  const [debugMessage, setDebugMessage] = useState('No current thought'); // For debugging
+  const [debugMessage, setDebugMessage] = useState('StreetView Initialized'); // For debugging
 
   // Create refs for each house label
   const houseLabelRefs = useRef([]);
@@ -18,15 +18,19 @@ const StreetView = ({ houses, onShowHomeownerDetails, onUpdateSpeechBubble }) =>
 
   // Effect to update speech bubble based on current turn
   useEffect(() => {
+    console.log("StreetView: useEffect triggered. Checking for thought..."); // Log 1: Effect start
     // We need to check for the current homeowner on their turn
     const currentHomeowner = gameState.currentTurn?.homeowner;
     const currentThought = currentHomeowner?.currentThought;
     
     // For debugging
-    setDebugMessage(`Homeowner: ${currentHomeowner?.name}, Thought: ${currentThought || 'none'}`);
+    const debugMsg = `SV useEffect: Homeowner: ${currentHomeowner?.name || 'none'}, Thought: ${currentThought || 'none'}`;
+    console.log(debugMsg); // Log 2: Current state
+    setDebugMessage(debugMsg);
     
     // If no homeowner or no thought, hide the bubble
     if (!currentHomeowner || !currentThought) {
+      console.log("StreetView: No current thought or homeowner. Hiding bubble."); // Log 3a: Hiding bubble
       onUpdateSpeechBubble({ 
         content: null, 
         visible: false, 
@@ -36,11 +40,12 @@ const StreetView = ({ houses, onShowHomeownerDetails, onUpdateSpeechBubble }) =>
     }
     
     // Find the index of the current homeowner in the array
+    // Use gameState.homeowners directly as houses prop might not be updated yet
     const homeownerIndex = gameState.homeowners.findIndex(h => h.id === currentHomeowner.id);
     
     // Ensure we have a valid index and ref
     if (homeownerIndex < 0 || !houseLabelRefs.current[homeownerIndex]?.current) {
-      console.warn("Invalid homeowner index or missing ref:", homeownerIndex);
+      console.warn("StreetView: Invalid homeowner index or missing ref. Index:", homeownerIndex, "Ref available:", !!houseLabelRefs.current[homeownerIndex]?.current); // Log 3b: Missing ref
       onUpdateSpeechBubble({ 
         content: null, 
         visible: false, 
@@ -55,7 +60,7 @@ const StreetView = ({ houses, onShowHomeownerDetails, onUpdateSpeechBubble }) =>
     // Get container for relative positioning 
     const container = document.querySelector('.street-view-container');
     if (!labelElement || !container) {
-      console.warn("Missing elements for positioning:", { labelElement, container });
+      console.warn("StreetView: Missing elements for positioning.", { labelElement, container }); // Log 3c: Missing elements
       return;
     }
     
@@ -67,8 +72,7 @@ const StreetView = ({ houses, onShowHomeownerDetails, onUpdateSpeechBubble }) =>
     const bubbleTop = Math.max(20, labelRect.top - containerRect.top - 10); // Keep at least 20px from top
     const bubbleLeft = labelRect.left - containerRect.left + (labelRect.width / 2);
     
-    // Update bubble state
-    onUpdateSpeechBubble({
+    const bubbleState = {
       content: currentThought,
       visible: true,
       position: {
@@ -78,12 +82,17 @@ const StreetView = ({ houses, onShowHomeownerDetails, onUpdateSpeechBubble }) =>
         maxWidth: '300px', // Allow wider bubbles
         zIndex: 100, // Ensure it's above other elements
       }
-    });
+    };
+    
+    console.log("StreetView: Calculated bubble state. Calling onUpdateSpeechBubble:", bubbleState); // Log 4: Calling callback
+    // Update bubble state
+    onUpdateSpeechBubble(bubbleState);
     
   }, [
     gameState.currentTurn?.homeowner?.id, 
     gameState.currentTurn?.homeowner?.currentThought,
-    onUpdateSpeechBubble // Keep this dependency
+    onUpdateSpeechBubble,
+    gameState.homeowners // Add homeowners as dependency in case order changes
   ]);
 
   return React.createElement(
@@ -99,7 +108,7 @@ const StreetView = ({ houses, onShowHomeownerDetails, onUpdateSpeechBubble }) =>
         labelRef: houseLabelRefs.current[index]
       })
     )
-    // Debug element (comment out in production)
+    // Debug element (Uncomment for debugging)
     /*,
     React.createElement('div', {
       style: {
@@ -109,7 +118,8 @@ const StreetView = ({ houses, onShowHomeownerDetails, onUpdateSpeechBubble }) =>
         background: 'rgba(0,0,0,0.5)',
         color: 'white',
         padding: '5px',
-        zIndex: 999
+        zIndex: 999,
+        fontSize: '10px'
       }
     }, debugMessage)*/
   );

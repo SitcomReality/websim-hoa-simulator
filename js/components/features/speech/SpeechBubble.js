@@ -6,8 +6,11 @@ const SpeechBubble = ({ content, position, visible }) => {
   const hasContent = !!content;
   const isVisible = !!visible;
   
-  // Only render if we should be visible
+  console.log("SpeechBubble: Rendering with props:", { content, position, visible, hasContent, isVisible }); // Log props received
+
+  // Only render if we should be visible AND have content
   if (!hasContent || !isVisible) {
+    console.log("SpeechBubble: Not rendering (no content or not visible).");
     return null;
   }
 
@@ -22,11 +25,13 @@ const SpeechBubble = ({ content, position, visible }) => {
     // Add any explicit position provided
     ...position
   };
+  
+  console.log("SpeechBubble: Rendering element with style:", bubbleStyle);
 
   return React.createElement(
     'div',
     {
-      className: 'speech-bubble visible',
+      className: 'speech-bubble visible', // Ensure 'visible' class is always added when rendered
       style: bubbleStyle
     },
     React.createElement('div', { className: 'speech-bubble-content' }, content),
