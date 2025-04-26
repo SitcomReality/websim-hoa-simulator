@@ -53,6 +53,7 @@ const App = () => {
     position: { top: 0, left: 0 },
   });
 
+  // --- Hooks must be called unconditionally at the top ---
   useEffect(() => {
     const loadGame = async () => {
       setIsLoading(true);
@@ -68,15 +69,13 @@ const App = () => {
     loadGame();
   }, []); // Removed initializeGame from dependencies
 
-  // Function to show the tooltip
-  const handleShowHomeownerDetails = (homeowner, position) => {
-    setTooltipData({ homeowner, position });
-  };
-
-  // Function to close the tooltip
-  const handleCloseTooltip = () => {
-    setTooltipData({ homeowner: null, position: null });
-  };
+  // Memoize the houses array to prevent unnecessary re-renders
+  // Moved before conditional returns
+  const houses = useMemo(() => {
+    // console.log("App: Recalculating houses array"); // Debug log
+    // Access gameState directly, it will update when needed
+    return gameState.homeowners.map(h => h.house);
+  }, [gameState.homeowners]); // Only recalculate when the homeowners array reference changes
 
   // Callback for StreetView to update the bubble state in App
   const handleUpdateSpeechBubble = useCallback((bubbleState) => {
@@ -92,6 +91,17 @@ const App = () => {
         // console.log("App: speechBubbleState cleared (no content or not visible)");
      }
   }, [speechBubbleState]); // Depend on the entire state object
+  // --- End of Hooks ---
+
+  // Function to show the tooltip
+  const handleShowHomeownerDetails = (homeowner, position) => {
+    setTooltipData({ homeowner, position });
+  };
+
+  // Function to close the tooltip
+  const handleCloseTooltip = () => {
+    setTooltipData({ homeowner: null, position: null });
+  };
 
 
   if (isLoading) {
@@ -102,12 +112,7 @@ const App = () => {
     return createElement(ThemeProvider, null, createElement(GameSetup, {}));
   }
 
-  // Memoize the houses array to prevent unnecessary re-renders
-  const houses = useMemo(() => {
-    // console.log("App: Recalculating houses array"); // Debug log
-    return gameState.homeowners.map(h => h.house);
-  }, [gameState.homeowners]); // Only recalculate when the homeowners array reference changes
-
+  // Main component render logic (now safe to access `houses`)
   return createElement(
     ThemeProvider,
     null,
