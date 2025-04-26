@@ -46,7 +46,7 @@ const App = () => {
   const [isLoading, setIsLoading] = useState(true); // useState comes from React global
   // State for the tooltip
   const [tooltipData, setTooltipData] = useState({ homeowner: null, position: null });
-  // State for speech bubble
+  // State for speech bubble - managed here in App
   const [speechBubbleState, setSpeechBubbleState] = useState({
     content: null,
     visible: false,
@@ -66,7 +66,7 @@ const App = () => {
     };
 
     loadGame();
-  }, []);
+  }, []); // Removed initializeGame from dependencies
 
   // Function to show the tooltip
   const handleShowHomeownerDetails = (homeowner, position) => {
@@ -78,16 +78,22 @@ const App = () => {
     setTooltipData({ homeowner: null, position: null });
   };
 
-  // Function to update speech bubble position - memoized with useCallback
+  // Callback for StreetView to update the bubble state in App
   const handleUpdateSpeechBubble = useCallback((bubbleState) => {
+    // Add log to confirm this is being called
+    // console.log("App: handleUpdateSpeechBubble called with:", bubbleState);
     setSpeechBubbleState(bubbleState);
-  }, []);  // Empty dependency array means this function never changes
+  }, []); // Empty dependency array means this function is stable
 
+  // Add a log to see when speechBubbleState changes in App
   useEffect(() => {
-    if (speechBubbleState.content) {
-      console.log("Speech bubble state updated:", speechBubbleState);
-    }
-  }, [speechBubbleState]);
+     if (speechBubbleState.visible && speechBubbleState.content) {
+        // console.log("App: speechBubbleState updated:", speechBubbleState);
+     } else {
+        // console.log("App: speechBubbleState cleared (no content or not visible)");
+     }
+  }, [speechBubbleState]); // Depend on the entire state object
+
 
   if (isLoading) {
     return createElement(ThemeProvider, null, createElement(LoadingScreen, {}));
