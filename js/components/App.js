@@ -1,6 +1,6 @@
 // No React import needed - use global React
 // Destructure necessary hooks from global React
-const { useEffect, useState, createContext, useContext, createElement } = React;
+const { useEffect, useState, createContext, useContext, createElement, useCallback } = React;
 import { useGameState } from '../core/GameStateProvider.js';
 import Header from './ui/Header.js';
 import Sidebar from './ui/Sidebar.js';
@@ -68,25 +68,6 @@ const App = () => {
     loadGame();
   }, []);
 
-  // Update speech bubble state based on current homeowner's thought
-  useEffect(() => {
-    const currentTurnHomeowner = gameState.currentTurn?.homeowner;
-    const thought = currentTurnHomeowner?.currentThought;
-    
-    if (currentTurnHomeowner && thought) {
-      // This will be updated by StreetView component
-      setSpeechBubbleState(prevState => ({
-        ...prevState,
-        content: thought,
-      }));
-    } else {
-      setSpeechBubbleState(prevState => ({
-        ...prevState,
-        visible: false,
-      }));
-    }
-  }, [gameState.currentTurn?.homeowner?.id, gameState.currentTurn?.homeowner?.currentThought]);
-
   // Function to show the tooltip
   const handleShowHomeownerDetails = (homeowner, position) => {
     setTooltipData({ homeowner, position });
@@ -97,10 +78,10 @@ const App = () => {
     setTooltipData({ homeowner: null, position: null });
   };
 
-  // Function to update speech bubble position
-  const handleUpdateSpeechBubble = (bubbleState) => {
+  // Function to update speech bubble position - memoized with useCallback
+  const handleUpdateSpeechBubble = useCallback((bubbleState) => {
     setSpeechBubbleState(bubbleState);
-  };
+  }, []);  // Empty dependency array means this function never changes
 
   if (isLoading) {
     return createElement(ThemeProvider, null, createElement(LoadingScreen, {}));
