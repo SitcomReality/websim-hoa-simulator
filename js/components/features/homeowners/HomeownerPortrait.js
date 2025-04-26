@@ -8,14 +8,15 @@ const HomeownerPortrait = ({ portrait, size = 40 }) => {
   } = portrait;
 
   const viewBoxSize = 100;
-  const scale = size / viewBoxSize;
+  // Remove scale calculation, viewBox handles scaling
+  // const scale = size / viewBoxSize;
 
   // --- Define SVG components based on portrait data ---
 
   // Head Shape (simple ellipse)
   const head = React.createElement('ellipse', {
     cx: 50, cy: 50, rx: 40, ry: 45,
-    fill: skinColor, stroke: '#333', strokeWidth: 1 / scale
+    fill: skinColor, stroke: '#333', strokeWidth: 1 // Adjusted strokeWidth
   });
 
   // Hair
@@ -80,8 +81,8 @@ const HomeownerPortrait = ({ portrait, size = 40 }) => {
   const ebColor = eyebrowColor || hairColor; // Fallback to hair color
   switch (eyebrowStyle) {
     case 'thin':
-      eyebrowLeft = React.createElement('path', { d: "M28,35 Q35,32 42,35", stroke: ebColor, strokeWidth: 1.5 / scale, fill: "none" });
-      eyebrowRight = React.createElement('path', { d: "M58,35 Q65,32 72,35", stroke: ebColor, strokeWidth: 1.5 / scale, fill: "none" });
+      eyebrowLeft = React.createElement('path', { d: "M28,35 Q35,32 42,35", stroke: ebColor, strokeWidth: 1.5, fill: "none" }); // Adjusted strokeWidth
+      eyebrowRight = React.createElement('path', { d: "M58,35 Q65,32 72,35", stroke: ebColor, strokeWidth: 1.5, fill: "none" }); // Adjusted strokeWidth
       break;
     case 'thick':
       eyebrowLeft = React.createElement('path', { d: "M27,36 Q35,31 43,36 Z", fill: ebColor });
@@ -89,8 +90,8 @@ const HomeownerPortrait = ({ portrait, size = 40 }) => {
       break;
     case 'medium':
     default:
-      eyebrowLeft = React.createElement('path', { d: "M28,36 Q35,33 42,36", stroke: ebColor, strokeWidth: 2.5 / scale, fill: "none", strokeLinecap: "round" });
-      eyebrowRight = React.createElement('path', { d: "M58,36 Q65,33 72,36", stroke: ebColor, strokeWidth: 2.5 / scale, fill: "none", strokeLinecap: "round" });
+      eyebrowLeft = React.createElement('path', { d: "M28,36 Q35,33 42,36", stroke: ebColor, strokeWidth: 2.5, fill: "none", strokeLinecap: "round" }); // Adjusted strokeWidth
+      eyebrowRight = React.createElement('path', { d: "M58,36 Q65,33 72,36", stroke: ebColor, strokeWidth: 2.5, fill: "none", strokeLinecap: "round" }); // Adjusted strokeWidth
       break;
   }
   const eyebrows = React.createElement(React.Fragment, null, eyebrowLeft, eyebrowRight);
@@ -100,14 +101,14 @@ const HomeownerPortrait = ({ portrait, size = 40 }) => {
   const noseY = 60;
   switch (noseShape) {
     case 'large-hook':
-      nose = React.createElement('path', { d: `M50,${noseY-5} Q45,${noseY+5} 50,${noseY+10} Q55,${noseY+5} 50,${noseY-5}`, fill: skinColor, stroke: '#555', strokeWidth: 0.5 / scale });
+      nose = React.createElement('path', { d: `M50,${noseY-5} Q45,${noseY+5} 50,${noseY+10} Q55,${noseY+5} 50,${noseY-5}`, fill: skinColor, stroke: '#555', strokeWidth: 0.5 }); // Adjusted strokeWidth
       break;
     case 'medium-straight':
-      nose = React.createElement('path', { d: `M48,${noseY} L52,${noseY} L50,${noseY+8} Z`, fill: skinColor, stroke: '#555', strokeWidth: 0.5 / scale });
+      nose = React.createElement('path', { d: `M48,${noseY} L52,${noseY} L50,${noseY+8} Z`, fill: skinColor, stroke: '#555', strokeWidth: 0.5 }); // Adjusted strokeWidth
       break;
     case 'small-round':
     default:
-      nose = React.createElement('path', { d: `M47,${noseY+2} Q50,${noseY+5} 53,${noseY+2}`, stroke: '#555', strokeWidth: 1 / scale, fill: "none" });
+      nose = React.createElement('path', { d: `M47,${noseY+2} Q50,${noseY+5} 53,${noseY+2}`, stroke: '#555', strokeWidth: 1, fill: "none" }); // Adjusted strokeWidth
       break;
   }
 
@@ -116,14 +117,14 @@ const HomeownerPortrait = ({ portrait, size = 40 }) => {
   const mouthY = 75;
   switch (mouthShape) {
     case 'medium-smile':
-      mouth = React.createElement('path', { d: `M35,${mouthY} Q50,${mouthY+7} 65,${mouthY}`, stroke: lipColor, strokeWidth: 2 / scale, fill: "none" });
+      mouth = React.createElement('path', { d: `M35,${mouthY} Q50,${mouthY+7} 65,${mouthY}`, stroke: lipColor, strokeWidth: 2, fill: "none" }); // Adjusted strokeWidth
       break;
     case 'full-neutral':
       mouth = React.createElement('ellipse', { cx: 50, cy: mouthY, rx: 12, ry: 4, fill: lipColor });
       break;
     case 'thin-line':
     default:
-      mouth = React.createElement('line', { x1: 38, y1: mouthY, x2: 62, y2: mouthY, stroke: lipColor, strokeWidth: 1.5 / scale });
+      mouth = React.createElement('line', { x1: 38, y1: mouthY, x2: 62, y2: mouthY, stroke: lipColor, strokeWidth: 1.5 }); // Adjusted strokeWidth
       break;
   }
 
@@ -135,14 +136,13 @@ const HomeownerPortrait = ({ portrait, size = 40 }) => {
       viewBox: `0 0 ${viewBoxSize} ${viewBoxSize}`,
       className: 'homeowner-portrait-svg'
     },
-    React.createElement('g', { transform: `scale(${scale})` },
-      head,
-      hair, // Render hair under features
-      eyes,
-      eyebrows,
-      nose,
-      mouth
-    )
+    // Remove the wrapping <g> with transform
+    head,
+    hair, // Render hair under features
+    eyes,
+    eyebrows,
+    nose,
+    mouth
   );
 };
 
