@@ -1,4 +1,3 @@
-// No React needed globally
 const HomeownerPortrait = ({ portrait, size = 40 }) => {
   if (!portrait) return null;
 
@@ -67,10 +66,10 @@ const HomeownerPortrait = ({ portrait, size = 40 }) => {
       break;
   }
 
-  // Eyes - Increased size
+  // Eyes - Significantly increased size and adjusted position
   let eyeLeft, eyeRight;
-  const eyeY = 48; // Slightly lower
-  const eyeSizeFactor = 1.4; // Increase size
+  const eyeY = 55; // Moved down considerably
+  const eyeSizeFactor = 2.8; // DOUBLE the previous factor (1.4 * 2)
   switch (eyeShape) {
     case 'oval':
       eyeLeft = React.createElement('ellipse', { cx: 35, cy: eyeY, rx: 5 * eyeSizeFactor, ry: 7 * eyeSizeFactor, fill: eyeColor });
@@ -87,16 +86,16 @@ const HomeownerPortrait = ({ portrait, size = 40 }) => {
       eyeRight = React.createElement('circle', { cx: 65, cy: eyeY, r: 5 * eyeSizeFactor, fill: eyeColor });
       break;
   }
-  // Add pupils for expressiveness
-   const pupilLeft = React.createElement('circle', { cx: 35, cy: eyeY + 1, r: 2 * eyeSizeFactor * 0.6, fill: '#000' });
-   const pupilRight = React.createElement('circle', { cx: 65, cy: eyeY + 1, r: 2 * eyeSizeFactor * 0.6, fill: '#000' });
+  // Add pupils, scaled proportionally
+   const pupilLeft = React.createElement('circle', { cx: 35, cy: eyeY + 2, r: 2 * eyeSizeFactor * 0.6, fill: '#000' }); // Adjusted y offset slightly
+   const pupilRight = React.createElement('circle', { cx: 65, cy: eyeY + 2, r: 2 * eyeSizeFactor * 0.6, fill: '#000' }); // Adjusted y offset slightly
 
   const eyes = React.createElement(React.Fragment, null, eyeLeft, eyeRight, pupilLeft, pupilRight);
 
 
-  // Eyebrows - Adjusted position slightly for bigger eyes
+  // Eyebrows - Adjusted position significantly for much bigger eyes
   let eyebrowLeft, eyebrowRight;
-  const ebY = 38; // Slightly lower
+  const ebY = 32; // Moved up significantly to clear large eyes
   const ebColor = eyebrowColor || hairColor; // Fallback to hair color
   switch (eyebrowStyle) {
     case 'thin':
@@ -119,9 +118,9 @@ const HomeownerPortrait = ({ portrait, size = 40 }) => {
   }
   const eyebrows = React.createElement(React.Fragment, null, eyebrowLeft, eyebrowRight);
 
-  // Nose - Adjusted position slightly
+  // Nose - Adjusted position significantly lower
   let nose;
-  const noseY = 62; // Slightly lower
+  const noseY = 75; // Moved down significantly
   switch (noseShape) {
     case 'large-hook':
       nose = React.createElement('path', { d: `M50,${noseY-5} Q45,${noseY+5} 50,${noseY+10} Q55,${noseY+5} 50,${noseY-5}`, fill: skinColor, stroke: '#555', strokeWidth: 0.5 }); // Adjusted strokeWidth
@@ -141,9 +140,9 @@ const HomeownerPortrait = ({ portrait, size = 40 }) => {
       break;
   }
 
-  // Mouth - Adjusted position slightly
+  // Mouth - Adjusted position lower
   let mouth;
-  const mouthY = 78; // Slightly lower
+  const mouthY = 88; // Moved down significantly
   switch (mouthShape) {
     case 'medium-smile':
       mouth = React.createElement('path', { d: `M35,${mouthY} Q50,${mouthY+7} 65,${mouthY}`, stroke: lipColor, strokeWidth: 2, fill: "none" }); // Adjusted strokeWidth
