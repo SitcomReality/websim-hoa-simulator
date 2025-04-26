@@ -25,18 +25,32 @@ const StreetView = ({ houses, onShowHomeownerDetails }) => {
 
     if (currentTurnHomeowner && thought) {
       const homeownerIndex = gameState.homeowners.findIndex(h => h.id === currentTurnHomeowner.id);
+      // Ensure index is valid before accessing ref
+      if (homeownerIndex < 0 || homeownerIndex >= houseLabelRefs.current.length) {
+         setSpeechBubbleState(prev => ({ ...prev, visible: false }));
+         return;
+      }
+      
       const labelRef = houseLabelRefs.current[homeownerIndex];
 
       if (labelRef?.current) {
-        const streetViewContainer = labelRef.current.closest('.street-view-container');
-        if (!streetViewContainer) return; // Exit if container not found
+        // Find the container relative to which the bubble should be positioned
+        // This should be the element with class="street-view"
+        const streetViewElement = labelRef.current.closest('.street-view'); 
+        if (!streetViewElement) {
+            console.warn("Could not find .street-view parent for positioning speech bubble.");
+            setSpeechBubbleState(prev => ({ ...prev, visible: false }));
+            return; // Exit if container not found
+        }
 
         const labelRect = labelRef.current.getBoundingClientRect();
-        const containerRect = streetViewContainer.getBoundingClientRect();
+        const containerRect = streetViewElement.getBoundingClientRect();
 
-        // Calculate position relative to the street-view-container
-        const bubbleTop = labelRect.top - containerRect.top - 80; // Adjust Y offset (lower)
-        const bubbleLeft = labelRect.left - containerRect.left + labelRect.width / 2; // Center horizontally relative to label
+        // Calculate position relative to the street-view container
+        // Position the bubble's top edge relative to the label's top edge within the container
+        const bubbleTop = labelRect.top - containerRect.top;
+        // Position the bubble horizontally centered above the label
+        const bubbleLeft = labelRect.left - containerRect.left + labelRect.width / 2;
 
         setSpeechBubbleState({
           content: thought,
@@ -44,8 +58,9 @@ const StreetView = ({ houses, onShowHomeownerDetails }) => {
           position: {
              top: `${bubbleTop}px`,
              left: `${bubbleLeft}px`,
-             transform: 'translateX(-50%)', // Center bubble above the label
-             // Adjust max-width if needed via CSS class
+             // Use transform to shift the bubble up by its own height + a gap, and center horizontally
+             transform: 'translate(-50%, calc(-100% - 10px))', 
+             // max-width is set via CSS class
           }
         });
       } else {
@@ -56,6 +71,7 @@ const StreetView = ({ houses, onShowHomeownerDetails }) => {
       // Hide bubble if no thought or no current homeowner
       setSpeechBubbleState(prev => ({ ...prev, visible: false }));
     }
+    // Added gameState.homeowners to dependency array in case the order/content changes
   }, [gameState.currentTurn?.homeowner?.id, gameState.currentTurn?.homeowner?.currentThought, gameState.homeowners]);
 
 
@@ -65,7 +81,7 @@ const StreetView = ({ houses, onShowHomeownerDetails }) => {
     // Render houses and pass down refs
     houses.map((house, index) =>
       React.createElement(House, {
-        key: index,
+        key: house.id, // Use house.id for a stable key
         house: house,
         position: index,
         onShowHomeownerDetails,
